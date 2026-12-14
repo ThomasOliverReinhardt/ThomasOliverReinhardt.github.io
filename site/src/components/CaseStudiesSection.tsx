@@ -341,6 +341,69 @@ export function CaseStudiesSection({ activeId, onSelect, onOpenLightbox }: CaseS
                   ))}
                 </div>
 
+                {study.campaignShowcase ? (
+                  <div className="overflow-hidden rounded-xl border border-black/10 bg-[#0A0B0E] p-6 text-white sm:p-7">
+                    <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onOpenLightbox(study.campaignShowcase!.image, study.campaignShowcase!.imageAlt)
+                        }
+                        className="tactile-press group relative overflow-hidden rounded-lg border border-white/10 bg-[#020B1C] text-left lg:col-span-7"
+                        aria-label={`Open full preview: ${study.campaignShowcase.imageAlt}`}
+                      >
+                        <img
+                          src={study.campaignShowcase.image}
+                          alt={study.campaignShowcase.imageAlt}
+                          width={study.campaignShowcase.imageWidth}
+                          height={study.campaignShowcase.imageHeight}
+                          loading="lazy"
+                          decoding="async"
+                          className="aspect-[16/9] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                        />
+                        <div className="flex w-full items-center justify-between border-t border-white/10 bg-[#12141A] px-4 py-2 text-xs text-[#9CA3B2]">
+                          <span>{study.campaignShowcase.caption}</span>
+                          <Maximize2 className="h-3.5 w-3.5 shrink-0 text-white/80" aria-hidden="true" />
+                        </div>
+                      </button>
+
+                      <div className="lg:col-span-5">
+                        <h4 className="text-xl font-bold text-white">{study.campaignShowcase.title}</h4>
+                        <p className="mt-2 text-sm leading-6 text-[#9CA3B2]">
+                          <RichText
+                            text={study.campaignShowcase.subtitle}
+                            strongClassName="font-semibold text-white"
+                          />
+                        </p>
+                        <ul className="mt-4 space-y-2.5">
+                          {study.campaignShowcase.highlights.map((item) => (
+                            <li key={item} className="flex items-start gap-2.5 text-sm leading-6 text-[#D1D5DB]">
+                              <span
+                                className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#34D399]"
+                                aria-hidden="true"
+                              />
+                              <span>
+                                <RichText text={item} strongClassName="font-semibold text-white" />
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                        <div className="mt-5">
+                          <a
+                            href={study.campaignShowcase.liveUrl}
+                            target="_blank"
+                            rel="noreferrer noopener"
+                            className="tactile-press inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-white px-4 py-2 text-xs font-semibold text-[#0A0B0E] hover:bg-[#E5E7EE]"
+                          >
+                            {study.campaignShowcase.liveLabel}
+                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ) : null}
+
                 {study.departments && study.departments.length > 0 ? (
                   <div className="rounded-xl border border-black/10 bg-white p-6 sm:p-7">
                     <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">

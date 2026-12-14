@@ -107,6 +107,18 @@ export interface CaseStudy {
     highlights: string[];
     videos: UgcVideoItem[];
   };
+  campaignShowcase?: {
+    title: string;
+    subtitle: string;
+    image: string;
+    imageAlt: string;
+    imageWidth: number;
+    imageHeight: number;
+    caption: string;
+    highlights: string[];
+    liveUrl: string;
+    liveLabel: string;
+  };
   links?: { label: string; href: string }[];
 }
 
@@ -577,6 +589,24 @@ export const CASE_STUDIES: CaseStudy[] = [
       { name: "Regional Marketing", scope: "7-market APAC plans, weekly draws & Remotion video automation" },
     ],
     highlights: [],
+    campaignShowcase: {
+      title: "Festive Quest live campaign page redesign",
+      subtitle:
+        "Hands-on HTML/CSS iteration and conversion copy rewrite for an **8-language WordPress** rollout.",
+      image: "./images/m4markets-festive-quest.webp",
+      imageAlt:
+        "M4Markets Festive Quest landing page redesign showing desktop and mobile daily M4Coins tier cards (Earn 50, 180, and 400 M4Coins)",
+      imageWidth: 1600,
+      imageHeight: 900,
+      caption: "Desktop & mobile v3 redesign · Reward-first M4Coins hierarchy",
+      highlights: [
+        "**Conversion-first copy:** Replaced intimidating trading-volume thresholds on the main cards with **reward-first M4Coins framing** (**50 / 180 / 400 M4Coins**), keeping detailed thresholds scoped to the FAQ.",
+        "**Responsive HTML & visual polish:** Rebuilt card alignment, centered tier labels, balanced 3D coin artwork, and verified equal card heights across desktop and mobile.",
+        "**Pre-launch QA:** Flagged a conflicting daily reset/cutoff timezone rule before rollout so campaign mechanics matched terms.",
+      ],
+      liveUrl: "https://m4markets.com/promotions/festive-rewards/",
+      liveLabel: "View live Festive Quest page",
+    },
     lesson:
       "Traders open their tools every day. Meet them there with compliant copy-trading flows, then align every internal department behind the scenes.",
   },
@@ -718,6 +748,22 @@ export const PROOF_CARDS: ProofCard[] = [
     detail:
       "Built the **Telegram community bot and copy-trading Mini App MVP** (**Python/FastAPI + React/Cloudflare Workers**) featuring trader performance cards, risk disclosures, **KOL partner entry doors**, account linking, leaderboards, and fair lucky draws (**internal rollout**).",
     metrics: ["Copy-trading Mini App", "8 compliant locales", "Pilot in 4 weeks"],
+  },
+  {
+    id: "proof-m4-festive-quest",
+    category: "Brand, SEO & video",
+    title: "M4Markets Festive Quest landing page redesign",
+    subtitle: "Live 8-language campaign · Reward-first UX copy · Desktop & mobile HTML",
+    image: "./images/m4markets-festive-quest.webp",
+    imageAlt:
+      "M4Markets Festive Quest responsive desktop and mobile landing page tier cards showing Earn 50, 180, and 400 M4Coins",
+    imageAspect: "landscape",
+    imageWidth: 1600,
+    imageHeight: 900,
+    detail:
+      "Redesigned the live **M4Markets Festive Quest** campaign section (**8-language WordPress rollout**), pivoting tier cards from intimidating trading-volume figures to **reward-first M4Coins framing (50 / 180 / 400)** with aligned 3D coin art, responsive mobile parity, and rules/timezone QA.",
+    metrics: ["Live on m4markets.com", "8-language campaign", "Conversion UX & HTML"],
+    links: [{ label: "View Live Page", href: "https://m4markets.com/promotions/festive-rewards/" }],
   },
   {
     id: "proof-covesight-app",
