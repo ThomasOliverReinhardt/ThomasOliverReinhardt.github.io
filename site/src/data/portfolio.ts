@@ -590,19 +590,19 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     highlights: [],
     campaignShowcase: {
-      title: "Festive Quest live campaign page redesign",
+      title: "Festive Quest live campaign & 12-size banner system",
       subtitle:
-        "Hands-on HTML/CSS iteration and conversion copy rewrite for an **8-language WordPress** rollout.",
+        "Built end-to-end for **8 APAC markets**: interactive WordPress landing page, 12 recolored 3D brand assets, and a single-source **12-size / 13-placement** banner generator.",
       image: "./images/m4markets-festive-quest.webp",
       imageAlt:
-        "M4Markets Festive Quest landing page redesign showing desktop and mobile daily M4Coins tier cards (Earn 50, 180, and 400 M4Coins)",
+        "M4Markets Festive Quest landing page hero showing Trade the day. Open your gift., 3D Mystery Gift Box, live GMT+2 countdown, and Unlock your Mystery Gift Box call to action",
       imageWidth: 1600,
-      imageHeight: 900,
-      caption: "Desktop & mobile v3 redesign · Reward-first M4Coins hierarchy",
+      imageHeight: 1014,
+      caption: "Festive Quest hero · Live GMT+2 countdown, 3D Mystery Gift Box & 8-language WordPress handoff",
       highlights: [
-        "**Conversion-first copy:** Replaced intimidating trading-volume thresholds on the main cards with **reward-first M4Coins framing** (**50 / 180 / 400 M4Coins**), keeping detailed thresholds scoped to the FAQ.",
-        "**Responsive HTML & visual polish:** Rebuilt card alignment, centered tier labels, balanced 3D coin artwork, and verified equal card heights across desktop and mobile.",
-        "**Pre-launch QA:** Flagged a conflicting daily reset/cutoff timezone rule before rollout so campaign mechanics matched terms.",
+        "**Interactive WordPress landing page:** Built the full handoff with live **GMT+2 countdown**, interactive **31-day Mystery Gift Box calendar**, daily & 7-platform social quests, **14-prize Lucky Draw**, and developer hooks for the client area.",
+        "**Localization & conversion UX:** Renamed Mystery Box to **Mystery Gift Box** for clean translation across **8 Asian languages**, reframed tier cards to **reward-first M4Coins (50 / 180 / 400)**, and caught a pre-launch daily reset timezone conflict.",
+        "**Programmatic 12-size banner kit:** Recolored **12 3D assets** to exact M4Markets brand blue and built an HTML banner system outputting **13 placements** (Reels, Feed, LinkedIn, Email, CRM pop-up, Sticky bar) from one copy block per language.",
       ],
       liveUrl: "https://m4markets.com/promotions/festive-rewards/",
       liveLabel: "View live Festive Quest page",
@@ -752,17 +752,17 @@ export const PROOF_CARDS: ProofCard[] = [
   {
     id: "proof-m4-festive-quest",
     category: "Brand, SEO & video",
-    title: "M4Markets Festive Quest landing page redesign",
-    subtitle: "Live 8-language campaign · Reward-first UX copy · Desktop & mobile HTML",
-    image: "./images/m4markets-festive-quest.webp",
+    title: "M4Markets Festive Quest landing page & 12-size banner kit",
+    subtitle: "Live on m4markets.com · 8 APAC markets · HTML landing page & 13 placements",
+    image: "./images/m4markets-festive-banners.webp",
     imageAlt:
-      "M4Markets Festive Quest responsive desktop and mobile landing page tier cards showing Earn 50, 180, and 400 M4Coins",
+      "M4Markets Festive Quest omnichannel banner suite showcasing LinkedIn, WhatsApp/Telegram/X, Reels, CRM pop-up, Email, News, and Sticky Bar formats",
     imageAspect: "landscape",
     imageWidth: 1600,
-    imageHeight: 900,
+    imageHeight: 1000,
     detail:
-      "Redesigned the live **M4Markets Festive Quest** campaign section (**8-language WordPress rollout**), pivoting tier cards from intimidating trading-volume figures to **reward-first M4Coins framing (50 / 180 / 400)** with aligned 3D coin art, responsive mobile parity, and rules/timezone QA.",
-    metrics: ["Live on m4markets.com", "8-language campaign", "Conversion UX & HTML"],
+      "Built the **Festive Quest** campaign system end-to-end for **8 APAC markets**: interactive **31-day Mystery Gift Box** WordPress landing page with **reward-first M4Coins (50 / 180 / 400)** copy, **12 recolored 3D brand assets**, and a single-source HTML generator exporting all **12 banner sizes across 13 placements**.",
+    metrics: ["Live on m4markets.com", "12 sizes · 13 placements", "8 APAC markets · HTML"],
     links: [{ label: "View Live Page", href: "https://m4markets.com/promotions/festive-rewards/" }],
   },
   {
