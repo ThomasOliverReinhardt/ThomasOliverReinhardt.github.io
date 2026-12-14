@@ -54,6 +54,21 @@ export interface VoiceStandardExample {
   why: string;
 }
 
+export interface CaseStudyTrack {
+  title: string;
+  subtitle: string;
+  points: string[];
+}
+
+export interface UgcVideoItem {
+  id: string;
+  title: string;
+  format: string;
+  hook: string;
+  src: string;
+  poster: string;
+}
+
 export interface CaseStudy {
   id: CaseStudyId;
   name: string;
@@ -73,12 +88,25 @@ export interface CaseStudy {
   secondaryFit?: "cover" | "contain";
   secondaryWidth?: number;
   secondaryHeight?: number;
-  diagramMode?: "m4-architecture" | "covesight-mobile" | "milio-ecosystem";
+  diagramMode?: "m4-crossfunctional" | "milio-ecosystem";
   stats: string[];
   problem: string;
+  tracks?: CaseStudyTrack[];
   builtAndChanged: string[];
   outcomes: string[];
   lesson: string;
+  youtubeTrailer?: {
+    videoId: string;
+    poster: string;
+    title: string;
+    watchUrl: string;
+  };
+  ugcShowcase?: {
+    title: string;
+    subtitle: string;
+    highlights: string[];
+    videos: UgcVideoItem[];
+  };
   links?: { label: string; href: string }[];
 }
 
@@ -92,6 +120,8 @@ export interface ProofCard {
   imageAspect: "portrait" | "square" | "landscape";
   imageWidth: number;
   imageHeight: number;
+  videoSrc?: string;
+  videoPoster?: string;
   detail: string;
   metrics: string[];
   links?: { label: string; href: string }[];
@@ -137,47 +167,47 @@ export const SITE_META = {
 
 export const HERO_CONTENT = {
   subhead:
-    "8 years in crypto and fintech communities. I held a community together through a co-founder’s exit and a rebrand, and grew Aya to 292k users before its app existed. These days I build the bots, dashboards, and apps myself with AI coding agents. Community is where I started, and it’s still where I’m sharpest.",
+    "**8 years** leading crypto, fintech, and consumer communities. I held brands steady through a co-founder’s exit and a public rebrand, scaled **Aya to 292k+ users** pre-launch, and now build bots, apps, paid Meta campaigns, and **AI workflows** myself.",
 };
 
 export const ROLE_LENSES: RoleLens[] = [
   {
     id: "operator",
     label: "Full-stack operator",
-    headline: "One operator across community, reputation, attribution, agencies, and AI tooling.",
+    headline: "One operator across community, Online Reputation Management, attribution, agencies, and AI builds.",
     summary:
-      "At M4Markets, I started by scoping a 7-market APAC community plan and weekly trader campaigns. Because traders spend most of their time inside product tools, I also stepped across the wider marketing org to build the Telegram Mini App, write a 3-layer attribution spec, draft S1-S4 reputation playbooks, review agencies, and automate explainer video workflows.",
+      "At **M4Markets**, I started with a **7-market APAC community plan** and expanded into cross-functional marketing: scoping the **Telegram Mini App**, writing one **3-layer attribution spec**, auditing agencies, and automating video production.",
     whatIOwn: [
-      "Build Telegram bots, mobile apps, Discord bots, MCP servers, and local ops dashboards solo with AI coding agents.",
-      "Run community channels, sentiment tracking, Reddit/Discord ops, and crisis escalation alongside Legal, Compliance, Product, and Support.",
-      "Connect paid and organic growth: Meta CAPI, Apple Search Ads, 14-language ASO, technical SEO audits, and clean-room AEO checks.",
-      "Review external ORM, SEO, and analytics agencies on accuracy and compliance before bringing core execution in-house.",
+      "Build **Telegram bots, mobile apps, Discord bots, and ops dashboards** solo with AI coding agents.",
+      "Run **Reddit, Discord, and Telegram ops** with Legal, Compliance, Product, and Support alignment.",
+      "Manage **Meta Ads (AI UGC creative testing), Meta CAPI, Apple Search Ads, 14-language ASO, SEO audits, and AEO tracking**.",
+      "Audit external **ORM and SEO agencies** for compliance accuracy and move core replies in-house.",
     ],
     toolsUsed: [
       "Telegram Bot API & Mini Apps",
-      "Discord & Reddit ops",
+      "Meta Ads & AI UGC",
       "PostHog & SQL",
-      "Meta & Apple Search Ads",
-      "OpenAEO & SEMrush",
+      "Apple Search Ads & ASO",
+      "OpenSEO & OpenAEO",
       "Claude Code, Remotion & ffmpeg",
     ],
     linkedStudies: [
       { id: "m4markets", label: "M4Markets" },
-      { id: "covesight", label: "CoveSight" },
+      { id: "covesight", label: "Covesight" },
       { id: "aya", label: "AyaGames" },
     ],
   },
   {
     id: "reputation",
-    label: "Reputation, crisis & VoC",
-    headline: "Spot brand risk early in real threads, then feed user friction back into Product.",
+    label: "Reputation, crisis & Voice of Customer",
+    headline: "Catch reputation risk in real threads early, then turn Voice of Customer friction into product fixes.",
     summary:
-      "Most reputation problems show up in Reddit, Discord, or review threads long before leadership sees a ticket spike. From holding TenX and Mimo steady through a co-founder’s exit and rebrand to writing a 26-page S1-S4 ORM playbook at a regulated broker, I keep public responses plain-spoken and backed by clear internal rules.",
+      "Brand issues surface in Reddit, Discord, and app reviews weeks before support tickets spike. From the **TenX-to-Mimo rebrand and co-founder exit** to a **26-page S1-S4 Online Reputation Management playbook**, I keep public replies direct and backed by clear internal owners.",
     whatIOwn: [
-      "Authored a 26-page ORM governance framework with S1-S4 severity tiers, channel SLAs, and Legal/Compliance/Support sign-off paths.",
-      "Built the TypeScript Reddit source-layer MCP server for a financial services client with disclosed replies and human review.",
-      "Handled public crisis comms through the TenX-to-Mimo rebrand and co-founder exit using Sprinklr, Hootsuite, Support, and Legal workflows.",
-      "Turned player friction into Figma UX specs (Aya), traced smart-contract bugs on block explorers (Parallel/Kuma), and localized Onfido KYC flows in German.",
+      "Authored a **26-page Online Reputation Management playbook** defining S1-S4 severity rules, channel SLAs, and Legal/Compliance sign-off.",
+      "Built the **TypeScript Reddit MCP (`reddit-source-layer`)** for a financial client using strictly disclosed accounts and human approval.",
+      "Led public crisis comms during **TenX’s co-founder departure and rebrand** alongside PR, Legal, and Support.",
+      "Turned **Voice of Customer** complaints into Figma specs (Aya), block-explorer bug reports (Parallel/Kuma), and German KYC flows.",
     ],
     toolsUsed: [
       "Reddit & Discord moderation",
@@ -185,7 +215,7 @@ export const ROLE_LENSES: RoleLens[] = [
       "Sprinklr & Hootsuite",
       "Reddit citation MCP",
       "Figma UX handoffs",
-      "Release-blocking CI checks",
+      "Compliance copy gates",
     ],
     linkedStudies: [
       { id: "m4markets", label: "M4Markets" },
@@ -195,26 +225,26 @@ export const ROLE_LENSES: RoleLens[] = [
   },
   {
     id: "growth",
-    label: "Growth, attribution & paid/organic",
-    headline: "Tie every channel to the people who stay.",
+    label: "Growth, ads & paid/organic",
+    headline: "Connect paid hooks and organic channels to verified signups and real unit economics.",
     summary:
-      "Vanity traffic hides unit-economics problems fast. Across client and solo builds, I’ve scaled pre-launch funnels, lifted App Store ratings from 3.3 to 4.6 in two weeks, wired Meta CAPI and Apple Search Ads, caught 3.5x scraper inflation in PostHog, and mapped cross-channel UTM and revenue attribution.",
+      "I run structured **Meta Ads hook tests using AI UGC creators**, wire **Meta CAPI and Apple Search Ads**, catch bot inflation in **PostHog**, lift App Store ratings (**3.3 to 4.6 in two weeks**), and write cross-channel attribution specs.",
     whatIOwn: [
-      "Wrote M4Markets’ 3-layer attribution and UTM spec connecting paid ads, web events, CRM deposits, and messaging retention (agreed in principle; build next).",
-      "Built CoveSight’s 8-source local Ops Dashboard (Stripe, PostHog HogQL, Meta Ads, Apple Search Ads, Cloudflare, Neon Postgres, Worker API, nightly scans).",
-      "Audited CoveSight funnel data: caught ~1,000 scrapers in ~1,700 monthly PostHog web visitors (3.5x inflation) and measured $2.89 Meta registrations.",
-      "Executed 100+ coordinated X campaigns (+400% interactions), a 2,044-URL 11-language SEO audit, 14-language ASO, and 25-prompt OpenAEO reviews.",
+      "Wrote M4Markets’ **3-layer attribution and UTM spec** uniting Paid, Web, CRM, and Telegram under one client ID.",
+      "Ran Covesight Meta Ads tests hitting **$2.89 per Meta registration** (**20.8% US/Canada signup rate**) using Testing vs Scaling creative sets.",
+      "Built an **8-source local Ops Dashboard** and stripped **~1,000 scrapers out of ~1,700 PostHog visitors (3.5x inflation)**.",
+      "Delivered **100+ X campaigns (+400% interactions)**, a **2,044-URL 11-language SEO audit**, and **14-language ASO**.",
     ],
     toolsUsed: [
+      "Meta Ads & Conversions API",
       "PostHog (HogQL)",
-      "Meta Ads & CAPI",
-      "TikTok Events API",
       "Apple Search Ads",
+      "TikTok Events API",
       "Search Console & OpenSEO",
       "OpenAEO & Schema / llms.txt",
     ],
     linkedStudies: [
-      { id: "covesight", label: "CoveSight" },
+      { id: "covesight", label: "Covesight" },
       { id: "aya", label: "AyaGames" },
       { id: "m4markets", label: "M4Markets" },
     ],
@@ -222,40 +252,40 @@ export const ROLE_LENSES: RoleLens[] = [
   {
     id: "ai",
     label: "AI workflows & built products",
-    headline: "From scoping external devs to building apps, bots, and media pipelines myself.",
+    headline: "From scoping external devs to building apps, bots, and AI UGC pipelines myself.",
     summary:
-      "I still scope and manage external engineers when needed, and I now build production bots, mobile apps, and automated creative pipelines directly with AI coding agents. That lets teams validate working software in weeks and gives me direct fluency with engineering, design, and IT security.",
+      "I still scope and manage engineers when needed, and I now build working software and video pipelines directly with **AI coding agents** so teams can validate products in days.",
     whatIOwn: [
-      "Built the M4Markets Telegram bot and Mini App direction with AI coding agents (Python/FastAPI + React/Cloudflare Workers, 4,800+ automated CI tests).",
-      "Built CoveSight solo: web, iOS, and Android apps, Linux VPS collector checking 100k+ monthly remote listings, AI resume scoring (24h auto-delete), and weekly OpenAEO runs.",
-      "Built Milio (Expo React Native iOS/Android app with encrypted on-device diary, Cloudflare AI proxy, Discord bot, and a 73s Blender + Kling trailer).",
-      "Built an unattended Remotion + ElevenLabs + ffmpeg explainer pipeline for regulated financial video, plus AI-cinema UGC ads with Whisper caption QA.",
+      "Built the **M4Markets Telegram bot and Mini App MVP** (Python/FastAPI + React/Cloudflare Workers) in internal rollout.",
+      "Built **Covesight solo** across Web, iOS, and Android: Linux VPS pipeline scanning **100k+ monthly jobs across 3,300+ boards**.",
+      "Built and shipped **Milio** on the iOS App Store (**encrypted on-device diary**, Cloudflare AI proxy, Discord bot, Blender trailer).",
+      "Built automated **Remotion + ElevenLabs** explainers plus **AI UGC Meta Ad pipelines** with Whisper caption checks.",
     ],
     toolsUsed: [
       "Claude Code & Codex",
       "React, TypeScript & Expo",
       "Python, FastAPI & Postgres",
-      "Cloudflare Workers & Durable Objects",
+      "Cloudflare Workers & D1",
       "Remotion, Blender & ffmpeg",
       "ElevenLabs & Higgsfield",
     ],
     linkedStudies: [
       { id: "m4markets", label: "M4Markets" },
-      { id: "covesight", label: "CoveSight" },
+      { id: "covesight", label: "Covesight" },
       { id: "milio", label: "Milio" },
     ],
   },
   {
     id: "community",
     label: "Multi-market community & events",
-    headline: "Launch communities from zero across regions, then tie IRL energy back into owned rooms.",
+    headline: "Build regional communities from zero, then bring IRL energy back to owned channels.",
     summary:
-      "I managed a distributed team of 6 at Mimo Capital (4 regional community managers, a social manager, and a designer), built 4 APAC market engines with local leaders, and scaled IRL fitness-and-crypto activations to 7,000+ participants. Good communities rely on clear onboarding, custom bots, fair rules, and local cultural context.",
+      "I managed a **distributed team of 6 at Mimo Capital**, built **4 APAC community hubs** with local leads, and scaled **ONE OF US.fit** fitness events to **7,000+ participants in 2025**.",
     whatIOwn: [
-      "Managed 4 regional Community Managers, a Social Media Manager, and a Designer across X, Discord, Telegram, Reddit, YouTube, and Instagram.",
-      "Built AyaCommunity across India, Indonesia, Vietnam, and the Philippines with local leads, GitBook onboarding guides, and local events (running Manila ops myself).",
-      "Scaled ONE OF US.fit to 7,000+ event participants in 2025 alongside creator/KOL partnerships and a 2,500+ Telegram community.",
-      "Structured Discord servers and moderation tooling across Kuma (5.3k Discord), Parallel (1.5k Discord), and Milio (trimmed from 54 rooms to 19).",
+      "Led **4 regional Community Managers, a Social Media Manager, and a Designer** across X, Discord, Telegram, Reddit, and YouTube.",
+      "Built **AyaCommunity** across India, Indonesia, Vietnam, and the Philippines, running Manila ground ops personally.",
+      "Grew **ONE OF US.fit** to **7,000+ IRL participants** and a **2,500+ Telegram community** through creator partnerships.",
+      "Managed Discord architecture and custom raffle bots for **Kuma (5.3k Discord)**, **Parallel (1.5k Discord)**, and **Milio**.",
     ],
     toolsUsed: [
       "Telegram forums & bots",
@@ -263,7 +293,7 @@ export const ROLE_LENSES: RoleLens[] = [
       "Luma event ops",
       "KOL & ambassador programs",
       "Regional playbooks (APAC + DACH)",
-      "DAO governance & proposals",
+      "DAO governance",
     ],
     linkedStudies: [
       { id: "oneofus", label: "ONE OF US.fit" },
@@ -274,14 +304,14 @@ export const ROLE_LENSES: RoleLens[] = [
   {
     id: "brand",
     label: "Brand, agencies & cross-functional",
-    headline: "Align external agencies, product copy, and brand direction across teams.",
+    headline: "Coordinate agencies, compliance, product copy, and brand direction across teams.",
     summary:
-      "Cross-functional work usually breaks in the handoffs between vendors, localization, creative, and data. I’ve reviewed external ORM and SEO vendors, worked on broker brand and 11-language site IA direction, referred a senior creative director, and translated regulated KYC and app copy into native German.",
+      "Handoffs break between external agencies, compliance, localization, and data. I review vendor output directly, bridge Marketing with Engineering and Legal, and localize regulated flows into **native German**.",
     whatIOwn: [
-      "Reviewed ORM and SEO agency work for accuracy and compliance before it went out, then moved ORM replies in-house.",
-      "Wrote one cross-channel UTM and attribution tracking spec for Marketing, CRM, and Data engineering (agreed in principle; build next).",
-      "Contributed to broker brand direction, 11-language website IA restructuring, and referred a senior creative director.",
-      "Translated apps, websites, FAQs, compliance notices, and Onfido KYC flows into native German alongside PR, Legal, Support, and partner teams.",
+      "Audited external **ORM and SEO agencies** for regulatory accuracy before publishing and moved ORM responses in-house.",
+      "Aligned **Marketing, Data, and CRM** around one shared cross-channel **UTM and attribution spec**.",
+      "Advised on **broker rebrand direction, 11-language site IA**, and referred a senior creative director.",
+      "Localized apps, compliance notices, and **Onfido KYC flows** into native German alongside PR and Legal.",
     ],
     toolsUsed: [
       "Vendor & agency reviews",
@@ -289,12 +319,12 @@ export const ROLE_LENSES: RoleLens[] = [
       "11-language site architecture",
       "German / English localization",
       "Executive briefings & RACI",
-      "Compliance copy systems",
+      "Regulated copy systems",
     ],
     linkedStudies: [
       { id: "m4markets", label: "M4Markets" },
       { id: "mimo", label: "TenX Localization" },
-      { id: "covesight", label: "CoveSight" },
+      { id: "covesight", label: "Covesight" },
     ],
   },
 ];
@@ -304,44 +334,44 @@ export const REPUTATION_SYSTEM: ReputationPillar[] = [
     index: "01",
     title: "Monitor & spot risk early",
     description:
-      "Track brand sentiment where users actually compare notes so emerging product or policy issues surface before they compound.",
+      "Track sentiment in public threads before complaints compound into churn or public escalations.",
     practices: [
-      "Continuous listening across Reddit, Discord, X, Telegram, App Store, and Google Play.",
-      "Custom Telegram sentiment/thread analysis scripts alongside Sprinklr, Hootsuite, and agency listening tools.",
-      "Separate isolated frustrations from coordinated misinformation, policy confusion, or real outages.",
+      "Daily monitoring across **Reddit, Discord, X, Telegram, App Store, and Google Play**.",
+      "Custom Telegram thread scripts paired with **Sprinklr, Hootsuite**, and agency reports.",
+      "Separate isolated frustration from real outages, policy confusion, or coordinated misinformation.",
     ],
   },
   {
     index: "02",
     title: "Escalate with clear rules",
     description:
-      "When a thread spikes or a regulator-sensitive question lands, teams move faster when severity tiers and owners exist before the incident.",
+      "Teams respond faster when severity tiers and owners are locked in before an incident hits.",
     practices: [
-      "S1-S4 severity matrix with named owners across Community, Support, PR, Legal, Compliance, and Leadership.",
-      "Release-blocking automated no-advice text filters covering member-facing copy across 8 locales.",
-      "Authenticity-only review posture: zero fake reviews or sockpuppets, clear official verification and hand-off to Support.",
+      "**S1-S4 escalation matrix** with clear sign-off across Support, PR, Legal, Compliance, and Leadership.",
+      "Collaborated with **Legal & Compliance across 8 locales**, backed by automated no-advice checks before release.",
+      "**Zero fake reviews or astroturfing**: only verified, disclosed official replies.",
     ],
   },
   {
     index: "03",
     title: "Show up like a human",
     description:
-      "Online communities spot canned PR copy immediately. I respect each room’s culture, answer directly, and stay quiet when jumping in makes it worse.",
+      "Communities reject canned PR templates on sight. Answer plainly or hold fire until Support has the facts.",
     practices: [
-      "Long-time Reddit & Discord operator fluent in moderation rules, disclosure expectations, and thread pacing.",
-      "Handled public communications through a co-founder’s exit and a high-scrutiny corporate rebrand.",
-      "Native German and fluent English tone guidelines and coaching for regional managers.",
+      "Native **Reddit and Discord** fluency covering subreddit rules, disclosure standards, and thread pacing.",
+      "Led frontline comms during **TenX’s co-founder departure and corporate rebrand**.",
+      "Clear **German and English** tone guides and coaching for regional managers.",
     ],
   },
   {
     index: "04",
     title: "Close the loop into Product",
     description:
-      "Monitoring only pays off when recurring friction turns into shipped fixes and public follow-through once the bug or policy is resolved.",
+      "Turn Voice of Customer friction into shipped fixes and follow back up in public once resolved.",
     practices: [
-      "Converted Aya user friction directly into Figma-ready UX specs ahead of wallet launch.",
-      "Traced live DeFi protocol bugs on block explorers and escalated reproducible steps to developers.",
-      "Analyzed 65,010 competitor app reviews (9,013 low-star) to shape Milio’s no-surprise-paywall onboarding.",
+      "Converted Aya onboarding drop-offs directly into **Figma UX specs** prior to wallet launch.",
+      "Traced **on-chain transaction failures on block explorers** to give engineers reproducible bug tickets.",
+      "Studied **65,010 competitor reviews** to design Milio’s no-surprise-paywall onboarding.",
     ],
   },
 ];
@@ -362,7 +392,7 @@ export const ORM_TIERS: OrmTier[] = [
   {
     tier: "S3",
     scope: "Recurring onboarding or UX friction",
-    owners: "VoC to Product & Engineering",
+    owners: "Voice of Customer to Product & Engineering",
     sla: "Same day",
   },
   {
@@ -375,14 +405,14 @@ export const ORM_TIERS: OrmTier[] = [
 
 export const VOICE_STANDARD_EXAMPLE: VoiceStandardExample = {
   scenario:
-    "How my response style compares against standard corporate templates when a skeptical user asks a tough question in a public thread (illustrative example, not a pasted transcript).",
+    "How my reply style compares against standard corporate boilerplate on a tough public thread (illustrative example, not a pasted transcript).",
   templateLabel: "Generic corporate reply",
   templateCopy:
     "Thank you for sharing your valuable feedback with us! Our team is committed to delivering a best-in-class experience and we appreciate your patience while we look into this matter. Please reach out to support@company.com so our dedicated specialists can assist you further.",
   humanLabel: "Plain-spoken response standard",
   humanCopy:
     "That card restriction caught people off guard and we didn’t explain it cleanly upfront. Here’s what changed and which countries are unaffected: [link]. If your transfer is still stuck after 24 hours, drop the ticket ID here or DM me directly on my verified handle and I’ll chase Support today.",
-  why: "Own what went wrong, state the specific scope clearly, link to the answer, and give a real escalation path without PR filler.",
+  why: "Own the mistake directly, state the exact scope, link the answer, and give a real escalation path without filler.",
 };
 
 export const CASE_STUDIES: CaseStudy[] = [
@@ -390,121 +420,173 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: "m4markets",
     name: "M4Markets",
     period: "Aug 2026 - Present",
-    shortScope: "APAC community, Mini App, ORM, attribution & AI video",
-    ledgerOutcome: "4,800+ CI tests · 1,800+ compliance texts · 7 markets",
-    subtitle: "Regulated CFD broker · Growth, community & marketing systems",
-    statusTag: "Telegram Mini App in internal rollout · Attribution spec agreed in principle",
-    primaryImage: "./images/m4markets-share-card.jpg",
-    primaryAlt: "Sample trade summary share card generated by the M4Markets Telegram bot",
-    primaryFit: "contain",
-    primaryWidth: 720,
-    primaryHeight: 900,
-    primaryCaption: "Sample trader data · QR blurred",
-    diagramMode: "m4-architecture",
+    shortScope: "Telegram Mini App, cross-functional marketing, agencies & ORM",
+    ledgerOutcome: "7 APAC markets · Mini App pilot in 4 wks · 2,044 URLs audited",
+    subtitle: "Regulated CFD broker · Community product build & cross-functional marketing",
+    statusTag: "Mini App in internal rollout · Attribution spec agreed in principle",
+    primaryImage: "./images/m4markets-miniapp-flow.webp",
+    primaryAlt: "M4Markets copy-trading Telegram Mini App design flow showing trader cards, worst drop explanations, and sample performance screens",
+    primaryFit: "cover",
+    primaryWidth: 1600,
+    primaryHeight: 889,
+    primaryCaption: "Copy-trading Mini App UX flow · Sample traders & figures shown",
+    diagramMode: "m4-crossfunctional",
     stats: [
-      "7-country APAC strategy",
-      "Weekly competitions & draws",
-      "1,800+ compliance texts",
-      "4,800+ automated CI tests",
+      "**7-country** APAC strategy",
+      "Bot pilot shipped in **4 weeks**",
+      "**26-page** S1-S4 ORM playbook",
+      "**2,044-URL / 11-language** SEO audit",
     ],
     problem:
-      "Hired as Community Engagement Lead to build a trader community from zero across 7 Asian markets at a regulated CFD broker. Traders spend their time in trading tools, so that’s where I put the community, and I picked up the attribution, reputation, and agency work around it.",
+      "Joined as **Community Engagement Lead** for **7 APAC markets** at a regulated broker. Because active traders live inside trading tools and Telegram rather than passive social feeds, I split my work across **building a compliant Telegram Mini App** and driving **cross-functional attribution, Online Reputation Management (ORM), and agency alignment**.",
+    tracks: [
+      {
+        title: "Track 01 · Telegram Bot & Copy-Trading Mini App",
+        subtitle: "Product direction, KOL entry paths & compliance-ready UX",
+        points: [
+          "Built the **Telegram community bot and copy-trading Mini App MVP** from concept to pilot in **4 weeks** with AI coding agents (**Python/FastAPI + React/Cloudflare Workers**).",
+          "Designed **two entry doors** (channel CTA and **influencer/KOL partner links**), trader performance pages, transparent fee/drawdown sheets, account linking, leaderboards, and fair lucky draws.",
+          "Worked directly with **Compliance and Legal across 8 locales** so every automated message and risk disclaimer passed release-blocking **no-advice policy checks**.",
+        ],
+      },
+      {
+        title: "Track 02 · Cross-Functional Marketing, ORM & Agency Ops",
+        subtitle: "Project coordination across Data, CRM, agencies & creative",
+        points: [
+          "Delivered the **7-market APAC master plan** plus weekly trading competitions and draws while moving public **ORM replies in-house** under a **26-page S1-S4 playbook**.",
+          "Aligned **Marketing, Data, and CRM** around one **3-layer attribution and UTM spec** linking paid ads, web, CRM deposits, and Telegram retention (build next).",
+          "Audited external **ORM and SEO agencies** across **2,044 URLs (11 languages)** for technical SEO and GEO accuracy, contributed to **rebrand IA**, and built an unattended **Remotion + ElevenLabs** video workflow.",
+        ],
+      },
+    ],
     builtAndChanged: [
-      "Run the weekly and monthly APAC campaign calendar (trading competitions, leaderboards, lucky draws, results reviews) across seven markets, and brought ORM replies in-house.",
-      "Built the Telegram bot and Mini App direction with AI coding agents (Python/FastAPI + React/Cloudflare Workers): account linking, leaderboards, provably fair lucky draws, share cards, partner hand-offs, and automated CI tests (internal rollout).",
-      "Authored 1,800+ member-facing compliance texts across 8 locales alongside a release-blocking no-advice filter.",
-      "Wrote the 3-layer attribution and UTM spec (paid, website, CRM, and Telegram under one client ID). Marketing and Data agreed it in principle; the build is next.",
-      "Audited ORM/SEO agencies, reviewed 2,044 URLs across 11 languages for technical SEO and GEO accuracy, contributed to brand/site IA, and built an unattended Remotion + ElevenLabs + ffmpeg video pipeline.",
+      "Ran the 7-market APAC competition and draw calendar while coordinating product specs between Engineering, Compliance, Marketing, and Data.",
+      "Reviewed external ORM and SEO vendors for factual accuracy and compliance before publication.",
     ],
     outcomes: [
-      "Delivered the 7-market APAC master strategy built on competitor teardowns and client cohort data, then shipped the Telegram bot from concept to pilot in 4 weeks.",
-      "Established a 26-page S1-S4 ORM governance playbook and moved public community replies in-house.",
-      "Aligned Marketing, CRM, and Data around one shared UTM spec and took an automated branded video workflow to house-style sign-off.",
+      "**Shipped Telegram bot pilot in 4 weeks** and aligned Legal, Compliance, Marketing, Data, and CRM around clear internal workflows.",
+      "Replaced inconsistent agency replies with a **26-page S1-S4 Online Reputation Management playbook** and brought core moderation in-house.",
+      "Established **one agreed attribution spec** and a house-style-approved automated video workflow.",
     ],
     lesson:
-      "Traders open their trading tools every day. Put the community there: competitions, leaderboards, and share cards, with every line checked by Compliance.",
+      "Traders open their tools every day. Meet them there with compliant copy-trading and community loops, then connect Data, Agencies, and Compliance behind the scenes.",
   },
   {
     id: "covesight",
-    name: "CoveSight",
+    name: "Covesight",
     period: "Jun 2026 - Present",
-    shortScope: "Solo product build, Meta/ASA ads, scraper audit & AEO",
-    ledgerOutcome: "$2.89 Meta reg · 3.5x scraper audit · 100% free pivot",
-    subtitle: "Solo side project · Web, iOS, Android, paid ads, AI UGC & OpenAEO",
-    statusTag: "Live on Web, iOS & Android · Pivoted 100% free Nov 2026 after unit-economics audit",
-    primaryImage: "./images/covesight-matches-ui.jpg",
-    primaryAlt: "CoveSight free remote jobs match feed showing eligibility scores and verified country filters",
+    shortScope: "Solo product, Meta AI UGC ads, Apple Search Ads & analytics audit",
+    ledgerOutcome: "$2.89 Meta reg · 3.5x scraper audit · 8.5% AI citations",
+    subtitle: "Solo side project · Web, iOS, Android, Meta AI UGC ads & OpenAEO",
+    statusTag: "Live on Web, iOS & Android · 100% free since Nov 2026",
+    primaryImage: "./images/covesight-web-hero.webp",
+    primaryAlt: "Covesight dark-mode cove homepage with resume drop and 7-question eligibility quiz",
     primaryFit: "cover",
-    primaryWidth: 1345,
-    primaryHeight: 960,
-    secondaryImage: "./images/covesight-app-score.jpg",
-    secondaryAlt: "CoveSight mobile app onboarding screen showing instant match scoring",
-    secondaryFit: "contain",
-    secondaryWidth: 900,
-    secondaryHeight: 1951,
-    diagramMode: "covesight-mobile",
+    primaryWidth: 1600,
+    primaryHeight: 765,
+    secondaryImage: "./images/covesight-appstore-strip.webp",
+    secondaryAlt: "Three dark-mode Covesight iOS App Store frames highlighting Remote jobs you can actually get, Country Check, and resume matching",
+    secondaryFit: "cover",
+    secondaryWidth: 1600,
+    secondaryHeight: 1145,
     stats: [
-      "100k+ monthly jobs checked",
-      "3,300+ hiring systems",
-      "$2.89 Meta reg (20.8% US/CA)",
-      "8-source live Ops Dashboard",
+      "**100k+** monthly jobs verified",
+      "**$2.89** Meta registration (**20.8% US/CA**)",
+      "**3.5x** PostHog scraper audit",
+      "**8.5%** tracked AI search citations",
     ],
     problem:
-      "Most ’remote’ job boards bury US-only or country restrictions inside fine print. I built CoveSight alone with AI coding agents as a side project under Covesight Limited to test product building, mobile store releases, paid acquisition, AI UGC video, analytics auditing, and AEO/SEO end-to-end.",
+      "Most ‘remote’ boards hide US-only rules in fine print. I built **Covesight solo** under Covesight Limited to ship a full product across Web/iOS/Android and directly master **Meta Ads, AI UGC creative testing, Apple Search Ads, analytics auditing, and Answer Engine Optimization (AEO)**.",
     builtAndChanged: [
-      "Built the nightly Python verification pipeline on a Linux VPS checking 100k+ monthly postings across 3,300+ hiring systems, Cloudflare Worker + D1 edge routing, Neon Postgres, Web/iOS/Android apps, and AI resume scoring (24h auto-delete).",
-      "Wired Meta CAPI, TikTok Events API, and Apple Search Ads, hitting $2.89 per Meta registration and a 20.8% signup rate on clean paid US/CA visitors.",
-      "Built an 8-source local Ops Dashboard (Stripe, PostHog HogQL, Meta Ads, Apple Search Ads, Cloudflare, Neon Postgres, Worker API, nightly scans) plus an AI-cinema UGC video pipeline (never fake testimonials).",
-      "Audited analytics and AI search: caught ~1,000 automated scrapers among ~1,700 monthly PostHog web visitors (3.5x inflation), added JSON-LD + llms.txt, and ran weekly 25-prompt OpenAEO + OpenSEO checks.",
+      "Built the **Linux VPS Python pipeline scanning 100k+ monthly jobs across 3,300+ hiring systems**, Cloudflare Worker/D1 edge routing, Neon Postgres, Web/iOS/Android apps, and AI resume matching.",
+      "Launched **Meta Ads + Conversions API, TikTok Events API, and Apple Search Ads** tests (**$2.89 per Meta registration**, **20.8% US/Canada signup rate**).",
+      "Built an **8-source Ops Dashboard** (Stripe, PostHog HogQL, Meta Ads, Apple Search Ads, Cloudflare, Neon, Worker API, nightly scans).",
+      "Audited traffic integrity (**~1,000 automated scrapers in ~1,700 PostHog visitors = 3.5x inflation**) and implemented **JSON-LD, llms.txt, and weekly 25-prompt OpenAEO checks**.",
     ],
     outcomes: [
-      "Shipped across Web, iOS App Store, and Google Play under an incorporated HK entity (Covesight Limited).",
-      "Ran the unit-economics math ($30-$45 LTV vs $206+ cost per payer at $0.72 CPC), refunded the paying subscribers, and pivoted CoveSight to 100% free on Nov 3, 2026.",
-      "8.5% of tracked AI answers cited CoveSight (30 Nov run). In the week to 12 Dec, 4 of 7 web sign-ups came from AI assistants (13/13 AI crawlers returning 200 OK).",
+      "Shipped across **Web, iOS App Store, and Google Play**.",
+      "Proved the unit-economics math (**$30-$45 LTV vs $206+ cost per payer**), refunded subscribers cleanly, and pivoted Covesight to **100% free on Nov 3, 2026**.",
+      "Reached **8.5% AI answer citations** (Nov 30 run); **4 of 7 web sign-ups** in the week to Dec 12 arrived from AI assistants.",
     ],
+    ugcShowcase: {
+      title: "Paid acquisition, Meta Ads & AI UGC creative system",
+      subtitle:
+        "Created the ad accounts, structured **Testing vs Scaling campaigns**, wrote **Sabri-style hook variations**, and produced AI-disclosed UGC videos judged on **3,000-impression equal exposure**, **stop-rate CTR (all)**, and **link CTR**.",
+      highlights: [
+        "**Ad Ops & Compliance:** Dedicated Testing ad sets (equal-impression pacing, no Advantage+ overrides), Employment special ad category, explicit AI disclosure enabled.",
+        "**Hook & Copy Testing:** Separated scroll-stopping hooks (country limits, remote frustration, app proof in first 3 seconds) over a locked body to isolate winning angles.",
+        "**Production Quality:** Real phone recordings composited onto clean AI creator footage (**Seedance / Google Flow**) with **Whisper word-level caption verification**.",
+      ],
+      videos: [
+        {
+          id: "theo-app",
+          title: "Theo · Bali Poolside App Proof",
+          format: "App Promotion · 9:16",
+          hook: "“Quickest way to find a remote job in 2026” + live App Store & quiz demo",
+          src: "./videos/covesight-meta-theo-app.mp4",
+          poster: "./images/ugc-poster-theo-app.webp",
+        },
+        {
+          id: "christina-app",
+          title: "Christina · Native Creator Hook",
+          format: "App Promotion · 9:16",
+          hook: "Pain-point hook contrasted against live Covesight country filtering",
+          src: "./videos/covesight-meta-christina-app.mp4",
+          poster: "./images/ugc-poster-christina-app.webp",
+        },
+        {
+          id: "t07-hook",
+          title: "T07 · Street Interview Opener",
+          format: "Motion Creative Test · 9:16",
+          hook: "Pattern-interrupt kinetic text hook testing remote job-search frustration",
+          src: "./videos/covesight-meta-hook-t07.mp4",
+          poster: "./images/ugc-poster-t07-hook.webp",
+        },
+      ],
+    },
     lesson:
-      "Measurement was the hard part. Once I’d stripped out the scrapers, the numbers said paid ads couldn’t pay for themselves, so I stopped them.",
+      "Clean data saves budget faster than optimistic reporting. Once I stripped scrapers out of PostHog, the unit economics clearly showed paid ads couldn’t break even on consumer job-search LTV, so I stopped them.",
     links: [{ label: "Visit covesight.com", href: "https://covesight.com" }],
   },
   {
     id: "milio",
     name: "Milio",
     period: "Nov 2026 - Present",
-    shortScope: "iOS app, 65k-review study, 14-lang ASO & Blender trailer",
-    ledgerOutcome: "Live on iOS · 65,010 reviews studied · 14 languages",
-    subtitle: "Solo side project · Live iOS app, 65k-review research, 14-lang ASO & Discord",
-    statusTag: "Live on iOS App Store (v1.0.0) · v1.0.1 in review · Android closed test",
-    primaryImage: "./images/milio-overview.jpg",
-    primaryAlt: "Milio overview showcasing the iOS private diary interface and calm visual aesthetic",
-    primaryFit: "contain",
-    primaryWidth: 1600,
-    primaryHeight: 957,
-    secondaryImage: "./images/milio-hero.jpg",
-    secondaryAlt: "Milio branded fennec fox companion artwork from the 73-second launch trailer",
-    secondaryFit: "cover",
-    secondaryWidth: 1344,
-    secondaryHeight: 756,
-    diagramMode: "milio-ecosystem",
+    shortScope: "iOS app, 65k-review research, 14-language ASO & YouTube trailer",
+    ledgerOutcome: "Live on iOS · 65,010 reviews studied · 14-language ASO",
+    subtitle: "Solo side project · Encrypted iOS diary, App Store Optimization & Blender launch",
+    statusTag: "Live on iOS App Store (v1.0.0) · Android closed test",
+    primaryImage: "./images/milio-appstore-5.webp",
+    primaryAlt: "First five Milio iOS App Store screenshots: encrypted diary, AI chat companion, PIN lock, burrow room, and non-punishing bulb habits",
+    primaryFit: "cover",
+    primaryWidth: 1800,
+    primaryHeight: 779,
+    primaryCaption: "App Store screenshots 01 to 05 · Encrypted diary, companion chat, PIN lock, burrow home, and bulb habits",
+    youtubeTrailer: {
+      videoId: "2q3znY2bdtc",
+      poster: "./images/milio-trailer-poster.webp",
+      title: "Milio 73-second Blender & AI launch trailer",
+      watchUrl: "https://www.youtube.com/watch?v=2q3znY2bdtc",
+    },
     stats: [
-      "65,010 reviews analyzed",
-      "14 App Store languages",
-      "470+ automated tests",
-      "73s Blender + AI trailer",
+      "**65,010** competitor reviews studied",
+      "**14-language** App Store localization",
+      "**73s Blender + AI** launch trailer",
+      "Shipped **concept to iOS in <1 month**",
     ],
     problem:
-      "Adults looking for a low-pressure diary and habit tracker often churn from guilt-inducing streaks, surprise paywalls, and cloud-stored private journals. I wanted to test review-led consumer positioning and launch execution from zero.",
+      "Self-care apps burn trust with guilt streaks, cloud snooping, and hidden paywalls. I built **Milio** to test review-led consumer positioning and global **App Store Optimization (ASO)** from zero.",
     builtAndChanged: [
-      "Analyzed 65,010 App Store & Google Play reviews across 20 competitors (including 9,013 1- and 2-star reviews) plus 138 self-care pet apps to find why users quit.",
-      "Built an Expo React Native app with AI coding agents featuring an encrypted on-device diary, passphrase local backup, non-punishing bulb-lighting habits, and a Cloudflare Worker AI proxy with prompt caching and cost caps.",
-      "Localized store metadata into 14 App Store languages, wired privacy-first PostHog + RevenueCat telemetry, and built a scripted Blender + Kling + ffmpeg 73-second trailer in 16:9 and 9:16.",
-      "Structured the ’Milio Burrow’ Discord (trimmed from 54 rooms down to 19 active channels) and shipped a Cloudflare Worker welcome and prompt bot.",
+      "Analyzed **65,010 competitor reviews** (**9,013 1- and 2-star reviews**) plus **138 self-care pet apps** to pinpoint exact churn drivers.",
+      "Built the **Expo React Native** app with **encrypted on-device storage**, passphrase backup, and a Cloudflare Worker AI proxy.",
+      "Localized store metadata across **14 App Store languages**, produced the **73-second Blender + Kling launch trailer**, and streamlined the Discord from **54 channels to 19**.",
     ],
     outcomes: [
-      "Shipped Milio from concept to live iOS App Store release (v1.0.0) and Android closed test in under a month, backed by 470+ automated tests.",
-      "Stated AI limits upfront with zero onboarding paywall, directly addressing the top frustration uncovered across 9,013 critical competitor reviews.",
+      "Shipped **Milio v1.0.0 live on the iOS App Store** (with Android in closed test) in under a month.",
+      "Eliminated surprise onboarding paywalls and disclosed AI limits upfront based directly on user review insights.",
     ],
     lesson:
-      "Start from why real users gave competitors 1 star, and fix that first. Keep the first community rooms small enough to feel alive.",
+      "Start with why users leave competitors 1-star reviews, fix those friction points first, and keep early community channels compact so conversations feel alive.",
     links: [{ label: "Visit getmilio.app", href: "https://getmilio.app" }],
   },
   {
@@ -512,9 +594,9 @@ export const CASE_STUDIES: CaseStudy[] = [
     name: "AyaGames & AyaCommunity",
     period: "Jul 2024 - Apr 2026",
     shortScope: "Pre-launch Telegram acquisition & 4 APAC country engines",
-    ledgerOutcome: "292k+ users · 15k active players · 100k+ TG subs",
-    subtitle: "Under Mimo Capital · Pre-launch acquisition & 4-country APAC engine",
-    statusTag: "292k+ users & 15k active players built before core wallet launch",
+    ledgerOutcome: "292k+ users · 15k active players · 100k+ Telegram subs",
+    subtitle: "Under Mimo Capital · Pre-launch funnel & 4-country APAC engine",
+    statusTag: "292k+ users & 15k active players built pre-launch",
     primaryImage: "./images/ayacommunity-home.png",
     primaryAlt: "AyaCommunity landing page showcasing local APAC ambassador and hackathon tracks",
     primaryFit: "cover",
@@ -526,24 +608,24 @@ export const CASE_STUDIES: CaseStudy[] = [
     secondaryWidth: 1080,
     secondaryHeight: 1080,
     stats: [
-      "292k+ total users",
-      "15k active players",
-      "100k+ Telegram news subs",
-      "4 APAC country engines",
+      "**292k+** pre-launch users",
+      "**15k** active players",
+      "**100k+** Telegram news subs",
+      "**4 APAC** country hubs",
     ],
     problem:
-      "Aya needed an active audience and real product feedback across Southeast Asia and India months before its AI-assisted non-custodial wallet was ready to ship.",
+      "Aya needed qualified regional users and real product feedback across **Southeast Asia and India** months before its non-custodial wallet launched.",
     builtAndChanged: [
-      "Spotted the pre-launch gap, scoped requirements and budget, hired and managed an external developer, and shipped AyaGames: a Telegram mini-game pairing BD partnerships with social quests.",
-      "Built AyaCommunity across India, Indonesia, Vietnam, and the Philippines, hiring local community managers, writing GitBook onboarding guides, and running local events (including Manila ops myself).",
-      "Translated messy player questions and onboarding drop-offs directly into actionable Figma UX specs for core designers and engineers.",
+      "Scoped budget and requirements, hired and managed an external developer, and shipped **AyaGames**: a Telegram mini-game turning **BD partnerships into social quests**.",
+      "Launched **AyaCommunity across India, Indonesia, Vietnam, and the Philippines**, hiring local leads, writing **GitBook onboarding guides**, and running **Manila events** personally.",
+      "Converted **Voice of Customer** onboarding drop-offs directly into **Figma UX specs** for product designers and engineers.",
     ],
     outcomes: [
-      "Scaled AyaGames to 292k+ pre-launch users, 15k active players, and a 100k+ subscriber Telegram news channel (212.9k views on the launch post).",
-      "Built a repeatable 4-country APAC community pipeline that fed structured user friction back into Product and BD.",
+      "Scaled AyaGames to **292k+ pre-launch users**, **15k active players**, and a **100k+ Telegram channel** (**212.9k views** on launch announcement).",
+      "Built a structured **Voice of Customer pipeline** feeding Asian user feedback directly into wallet UX.",
     ],
     lesson:
-      "Strong pre-launch channels do two jobs at once: they pull real users in before launch, and they expose where onboarding breaks while there is still time to fix it.",
+      "Good pre-launch funnels pull real users in early and expose broken onboarding flows while there is still time to fix them.",
     links: [
       { label: "AyaGames Bot", href: "https://t.me/Ayagames_bot" },
       { label: "Aya News Channel", href: "https://t.me/theayawalletnews" },
@@ -555,38 +637,37 @@ export const CASE_STUDIES: CaseStudy[] = [
     period: "Feb 2019 - May 2026",
     shortScope: "Multi-brand growth lead, crisis comms, DAO ops & store recovery",
     ledgerOutcome: "161.8k X followers · $80M TVL · TenX 3.3 to 4.6",
-    subtitle: "7-year core tenure · Ecosystem growth, crisis comms, DAO ops & rating turnaround",
-    statusTag: "Junior Community Manager to Growth & Community Lead (VP of Growth report)",
+    subtitle: "7-year core tenure · Ecosystem growth, crisis comms & rating recovery",
+    statusTag: "Junior CM to Growth & Community Lead (VP of Growth report)",
     primaryImage: "./images/mimo-ecosystem.png",
     primaryAlt: "Mimo Capital ecosystem overview spanning Mimo Labs, Parallel, and Kuma Protocol",
     primaryFit: "cover",
     primaryWidth: 1600,
     primaryHeight: 1000,
     secondaryImage: "./images/tenx-rating-48.jpg",
-    secondaryAlt: "Google Play screenshot showing 4.8 rating from 497 reviews in April 2020 (cropped cleanly)",
+    secondaryAlt: "Google Play screenshot showing 4.8 rating from 497 reviews in April 2020",
     secondaryFit: "contain",
     secondaryWidth: 362,
     secondaryHeight: 264,
     stats: [
-      "161.8k X followers at peak",
-      "$80M peak DeFi TVL",
-      "TenX 3.3 to 4.6 in 2 wks",
-      "100+ campaigns (+400% lift)",
+      "**161.8k** X followers at peak",
+      "**$80M** peak DeFi TVL",
+      "TenX **3.3 to 4.6** in 2 weeks",
+      "**100+** campaigns (**+400%** lift)",
     ],
     problem:
-      "Across 7+ years spanning TenX (crypto card and wallet) and Mimo Capital (Mimo Labs, Parallel stablecoin, Kuma tokenized RWA protocol), the brands faced a co-founder’s exit, a public rebrand, complex DeFi support questions, and a 3.3 App Store rating.",
+      "Over 7 years across **TenX** and **Mimo Capital** (**Parallel**, **Kuma**), our community navigated a **co-founder’s departure**, a high-scrutiny corporate rebrand, DeFi protocol incidents, and a **3.3 App Store rating**.",
     builtAndChanged: [
-      "Acted as main public comms point through a co-founder’s departure and the TenX-to-Mimo rebrand, syncing with PR, Legal, and Support while monitoring channels via Sprinklr and Hootsuite.",
-      "Owned German community and localized the TenX app, website, FAQs, compliance notices, and Onfido KYC flows. Lifted the App Store rating from 3.3 to 4.6 in 2 weeks (2019) by activating German power users on the debit card waitlist.",
-      "Managed a distributed team of 6 (4 local Community Managers, a Social Media Manager, and a Designer) across X, Telegram, Discord, Reddit, YouTube, and forums.",
-      "Scoped a Discord raffle and points bot with an external developer for Parallel and Kuma, managed DAO governance forums, and traced on-chain bugs on block explorers for engineering.",
+      "Served as **frontline public comms point** through a co-founder exit and the TenX-to-Mimo rebrand alongside **PR, Legal, and Support** (**Sprinklr & Hootsuite**).",
+      "Owned German localization (**app, FAQs, compliance notices, Onfido KYC**) and lifted the **TenX App Store score from 3.3 to 4.6 in 2 weeks** by activating waitlist power users.",
+      "Managed a **distributed team of 6** (4 local CMs, Social Media Manager, Designer) and scoped a custom **Discord raffle and points bot** for Parallel & Kuma.",
     ],
     outcomes: [
-      "Grew Mimo ecosystem to 161.8k X followers (Kuma 111.3k X / 5.3k Discord; Parallel 1.5k Discord / 3,079 Telegram), 20k+ peak Telegram members, and supported protocols up to $80M TVL.",
-      "Executed 100+ coordinated campaigns lifting per-post X interactions by over 400%, all from real member activity. Google Play later sat at 4.8 from 497 reviews (Apr 2020).",
+      "Grew reach to **161.8k X followers** (**Kuma 111.3k X / 5.3k Discord**; **Parallel 1.5k Discord / 3,079 Telegram**), **20k+ peak Telegram members**, and **$80M TVL**.",
+      "Delivered **100+ campaigns with +400% interaction lift** from real members; Google Play stood at **4.8 from 497 reviews (Apr 2020)**.",
     ],
     lesson:
-      "Trust in crypto and fintech is built in unglamorous moments: answering tough questions without hiding behind jargon, tracing a user’s failed transaction yourself, and holding one line during a crisis.",
+      "Trust in fintech and crypto is earned in tough threads: trace a stuck user’s transaction on-chain yourself, skip the jargon, and hold one honest line during a crisis.",
     links: [
       { label: "Mimo Labs", href: "https://www.mimo.capital/" },
       { label: "Parallel Docs", href: "https://docs.parallel.best/" },
@@ -600,7 +681,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     shortScope: "Global IRL fitness activations, KOLs & Telegram community",
     ledgerOutcome: "7,000+ 2025 participants · 2,500+ Telegram members",
     subtitle: "Under Mimo Capital · Global fitness x crypto events, KOLs & community",
-    statusTag: "7,000+ unique IRL participants in 2025 · 2,500+ active Telegram members",
+    statusTag: "7,000+ IRL participants in 2025 · 2,500+ Telegram members",
     primaryImage: "./images/five.jpg",
     primaryAlt: "Large outdoor group workout hosted by ONE OF US.fit during an international Web3 event",
     primaryFit: "cover",
@@ -612,24 +693,23 @@ export const CASE_STUDIES: CaseStudy[] = [
     secondaryWidth: 1280,
     secondaryHeight: 960,
     stats: [
-      "7,000+ event participants",
-      "2,500+ Telegram members",
-      "Global conference activations",
-      "KOL & creator partnerships",
+      "**7,000+** 2025 participants",
+      "**2,500+** Telegram members",
+      "Global conference events",
+      "**KOL & creator** partnerships",
     ],
     problem:
-      "ONE OF US.fit had one-off side events. It needed to look and operate like one global fitness-and-crypto movement.",
+      "ONE OF US.fit had isolated conference side workouts and needed a unified community engine retaining attendees online after each event.",
     builtAndChanged: [
-      "Built the community and social channels from zero, coordinating Luma registration flows, event promotion, and post-event follow-ups.",
-      "Managed local KOLs and fitness creators across run clubs, Muay Thai, Pilates, and conference activations, briefing creative and social deliverables.",
-      "Represented the brand on the ground in the Philippines and at international Web3 conferences, funneling attendees into ongoing Telegram discussions.",
+      "Built the **Telegram and social channels from zero**, managing Luma registrations, promotion, and post-workout community loops.",
+      "Coordinated **local fitness creators and KOLs** across run clubs, Muay Thai, Pilates, and conference activations, including on-ground ops in the **Philippines**.",
     ],
     outcomes: [
-      "Drove 7,000+ unique participants across 2025 events while sustaining a 2,500+ active Telegram community.",
-      "Connected offline workouts to repeat creator partnerships and ongoing community participation.",
+      "Drove **7,000+ unique IRL participants in 2025** and built a sticky **2,500+ Telegram community**.",
+      "Turned one-off conference workouts into recurring creator partnerships.",
     ],
     lesson:
-      "Events die when follow-up is an afterthought. I get attendees into an active group chat while the energy’s still warm.",
+      "Events lose momentum fast if follow-up waits. Move attendees into the group chat while the energy is still warm.",
     links: [{ label: "Join Telegram", href: "https://t.me/oneofuscommunity" }],
   },
 ];
@@ -646,88 +726,107 @@ export const PROOF_CARDS: ProofCard[] = [
   {
     id: "proof-m4-bot",
     category: "AI & products",
-    title: "M4Markets Telegram community bot & Mini App",
-    subtitle: "AI-built system · Account linking, draws, leaderboards & compliance",
-    image: "./images/m4markets-share-card.jpg",
-    imageAlt: "Sample trade share card generated by the M4Markets Telegram bot (QR blurred)",
-    imageAspect: "portrait",
-    imageWidth: 720,
-    imageHeight: 900,
+    title: "M4Markets copy-trading Mini App & Telegram bot",
+    subtitle: "Product spec & MVP · KOL flows, leaderboards & compliance UX",
+    image: "./images/m4markets-miniapp-flow.webp",
+    imageAlt: "M4Markets copy-trading Telegram Mini App UI flow showing trader cards and transparent risk drawers",
+    imageAspect: "landscape",
+    imageWidth: 1600,
+    imageHeight: 889,
     detail:
-      "Built with AI coding agents (Python/FastAPI + React/Cloudflare Workers): account linking, competition leaderboards, provably fair lucky draws, sample share cards (QR blurred), and partner/support hand-offs. Currently in internal rollout.",
-    metrics: ["Bot + Mini App", "8 locales", "Internal rollout"],
+      "Built the **Telegram community bot and copy-trading Mini App MVP** (**Python/FastAPI + React/Cloudflare Workers**) featuring trader performance cards, risk disclosures, **KOL partner entry doors**, account linking, leaderboards, and fair lucky draws (**internal rollout**).",
+    metrics: ["Copy-trading Mini App", "8 compliant locales", "Pilot in 4 weeks"],
   },
   {
     id: "proof-covesight-app",
     category: "AI & products",
-    title: "CoveSight: solo web, iOS & Android platform",
-    subtitle: "Side project · Remote jobs eligibility engine",
-    image: "./images/covesight-matches-ui.jpg",
-    imageAlt: "CoveSight web feed showing free remote jobs matched by location and eligibility",
+    title: "Covesight: solo Web, iOS & Android platform",
+    subtitle: "Side project · Remote eligibility engine & daily resume fit",
+    image: "./images/covesight-web-hero.webp",
+    imageAlt: "Covesight dark-mode cove homepage featuring resume matching and 7-question quiz",
     imageAspect: "landscape",
-    imageWidth: 1345,
-    imageHeight: 960,
+    imageWidth: 1600,
+    imageHeight: 765,
     detail:
-      "Built solo with AI coding agents, checking 100k+ monthly postings across 3,300+ hiring systems. Runs on a Linux VPS, Cloudflare Workers/D1, Neon Postgres, React Native/Expo, and AI resume fit scoring.",
-    metrics: ["100k+ jobs/mo", "3,300+ systems", "Free since Nov 2026"],
+      "Built solo across **Web, iOS, and Android**, checking **100k+ monthly postings across 3,300+ hiring systems** on a Linux VPS, Cloudflare Workers/D1, Neon Postgres, and AI resume matching.",
+    metrics: ["100k+ monthly jobs", "3,300+ hiring systems", "Free since Nov 2026"],
     links: [{ label: "covesight.com", href: "https://covesight.com" }],
   },
   {
     id: "proof-milio",
     category: "AI & products",
-    title: "Milio: live iOS app, 65k-review study & trailer",
-    subtitle: "Side project · Mobile, 14-lang ASO & Blender/AI video",
-    image: "./images/milio-overview.jpg",
-    imageAlt: "Milio iOS self-care diary and AI companion app overview",
+    title: "Milio: live iOS app, 65k-review study & 14-language ASO",
+    subtitle: "Side project · Encrypted diary, App Store screens & launch trailer",
+    image: "./images/milio-appstore-5.webp",
+    imageAlt: "First five Milio iOS App Store screens showing diary, AI chat, PIN lock, burrow room, and habit lights",
     imageAspect: "landscape",
-    imageWidth: 1600,
-    imageHeight: 957,
+    imageWidth: 1800,
+    imageHeight: 779,
     detail:
-      "Live on iOS (Android closed test). Anchored by a 65,010-review competitor study (9,013 1- and 2-star reviews), on-device diary encryption, 14-language ASO, a 73s Blender/Kling launch trailer, and a Cloudflare Discord bot.",
-    metrics: ["65,010 reviews studied", "14 App Store langs", "470+ tests"],
-    links: [{ label: "getmilio.app", href: "https://getmilio.app" }],
+      "Live on iOS (**Android closed test**). Guided by a **65,010-review competitor study**, featuring on-device encryption, **14-language App Store localization**, a **73-second Blender launch trailer**, and a streamlined Discord.",
+    metrics: ["65,010 reviews studied", "14-language ASO", "73s Blender trailer"],
+    links: [
+      { label: "getmilio.app", href: "https://getmilio.app" },
+      { label: "Watch Trailer", href: "https://www.youtube.com/watch?v=2q3znY2bdtc" },
+    ],
   },
   {
     id: "proof-covesight-growth",
     category: "Growth & ads",
-    title: "8-source ops dashboard, Meta/ASA ads & OpenAEO",
-    subtitle: "Analytics auditing · $2.89 Meta reg · AEO citation tracking",
-    image: "./images/covesight-app-score.jpg",
-    imageAlt: "CoveSight mobile match scoring flow screen",
-    imageAspect: "portrait",
-    imageWidth: 900,
-    imageHeight: 1951,
+    title: "App Store assets, Apple Search Ads, Ops Dashboard & AEO",
+    subtitle: "Analytics auditing · $2.89 Meta reg · 3.5x scraper detection",
+    image: "./images/covesight-appstore-strip.webp",
+    imageAlt: "Three dark-mode Covesight iOS App Store showcase frames for match feed, Country Check, and resume matching",
+    imageAspect: "landscape",
+    imageWidth: 1600,
+    imageHeight: 1145,
     detail:
-      "Built an 8-source local dashboard (Stripe, PostHog HogQL, Meta Ads, Apple Search Ads, Cloudflare, Neon Postgres, Worker API, nightly scans), hit $2.89 Meta registrations (20.8% US/CA signup), caught 3.5x scraper inflation, and ran OpenAEO checks.",
+      "Built an **8-source Ops Dashboard** (Stripe, PostHog HogQL, Meta Ads, Apple Search Ads, Cloudflare, Neon), caught **3.5x PostHog scraper inflation**, shipped dark-mode store frames, and hit **8.5% AI answer citations**.",
     metrics: ["$2.89 Meta reg", "3.5x scraper audit", "8.5% AI citations"],
+  },
+  {
+    id: "proof-covesight-ugc",
+    category: "Growth & ads",
+    title: "Meta Ads & AI UGC video production pipeline",
+    subtitle: "Hook testing · Ad account structure · Whisper-verified captions",
+    image: "./images/ugc-poster-theo-app.webp",
+    imageAlt: "Playable Meta App Promotion AI UGC video ad featuring host Theo demonstrating Covesight",
+    imageAspect: "portrait",
+    imageWidth: 540,
+    imageHeight: 960,
+    videoSrc: "./videos/covesight-meta-theo-app.mp4",
+    videoPoster: "./images/ugc-poster-theo-app.webp",
+    detail:
+      "Structured dedicated **Testing vs Scaling Meta campaigns**, wrote **hook-isolated scripts**, and generated AI-disclosed creator reels (**20.8% US/Canada signup rate**) validated with **Whisper caption diff checks**.",
+    metrics: ["Testing vs Scaling sets", "20.8% US/CA signup", "AI disclosure compliant"],
   },
   {
     id: "proof-tenx-rating",
     category: "Growth & ads",
     title: "TenX App Store rating turnaround (3.3 to 4.6)",
-    subtitle: "Power-user activation & German KYC/app localization",
+    subtitle: "Power-user activation & German KYC localization",
     image: "./images/tenx-rating-48.jpg",
-    imageAlt: "TenX Google Play rating card at 4.8 from 497 reviews in April 2020 (cropped cleanly)",
+    imageAlt: "TenX Google Play rating card at 4.8 from 497 reviews in April 2020",
     imageAspect: "landscape",
     imageWidth: 362,
     imageHeight: 264,
     detail:
-      "Lifted the TenX App Store rating from 3.3 to 4.6 in 2 weeks (2019) by activating a core cohort of German power users on the debit card waitlist alongside German Onfido KYC and FAQ localization. Google Play sat at 4.8 from 497 reviews (Apr 2020).",
-    metrics: ["3.3 to 4.6 App Store", "4.8 Play Store (497)", "Onfido KYC DE"],
+      "Lifted the **TenX App Store score from 3.3 to 4.6 in 2 weeks (2019)** by activating German waitlist power users alongside native **Onfido KYC localization**. Google Play reached **4.8 across 497 reviews (Apr 2020)**.",
+    metrics: ["3.3 to 4.6 App Store", "4.8 Play Store (497)", "Onfido KYC German"],
   },
   {
     id: "proof-ayagames",
     category: "Growth & ads",
     title: "AyaGames pre-launch funnel & Telegram growth",
-    subtitle: "Gamified acquisition & BD quest loops",
+    subtitle: "Gamified acquisition & BD partner quests",
     image: "./images/AyaOneTwo.png",
     imageAlt: "AyaGames Telegram mini-game campaign artwork",
     imageAspect: "square",
     imageWidth: 1080,
     imageHeight: 1080,
     detail:
-      "Scoped requirements, hired and managed an external developer, and turned BD partnerships into playable quests inside Telegram. Reached 15k active pre-launch players and 212.9k launch post views.",
-    metrics: ["Pre-launch funnel", "15k active players", "100k+ TG channel"],
+      "Scoped and managed an external developer to turn BD partnerships into playable Telegram quests, scaling to **292k+ users**, **15k active players**, and **212.9k launch post views**.",
+    metrics: ["292k+ total users", "15k active players", "100k+ Telegram channel"],
     links: [
       { label: "Open Bot", href: "https://t.me/Ayagames_bot" },
       { label: "News Channel", href: "https://t.me/theayawalletnews" },
@@ -737,14 +836,14 @@ export const PROOF_CARDS: ProofCard[] = [
     id: "proof-ayacommunity",
     category: "Community & bots",
     title: "AyaCommunity 4-country APAC & local events",
-    subtitle: "Local managers · India, Indonesia, Vietnam & Philippines",
+    subtitle: "Regional leads · India, Indonesia, Vietnam & Philippines",
     image: "./images/ayacommunity-home.png",
     imageAlt: "AyaCommunity portal showing regional community tracks in four Asian markets",
     imageAspect: "landscape",
     imageWidth: 1339,
     imageHeight: 742,
     detail:
-      "Built regional communities across India, Indonesia, Vietnam, and the Philippines. Hired local leads, authored GitBook launch onboarding guides, and ran local events (handling Manila ground ops myself).",
+      "Built regional hubs across **4 Asian markets**, hired local managers, wrote **GitBook launch guides**, and ran Manila meetups directly on the ground.",
     metrics: ["4 APAC markets", "Local meetups", "GitBook guides"],
   },
   {
@@ -758,7 +857,7 @@ export const PROOF_CARDS: ProofCard[] = [
     imageWidth: 1034,
     imageHeight: 735,
     detail:
-      "Scoped and shipped a custom Discord points-and-raffle bot with an external developer for Parallel (1.5k Discord) and Kuma (5.3k Discord), paired with 100+ X engagement campaigns that lifted interactions by over 400%.",
+      "Scoped and shipped a custom **Discord points-and-raffle bot** for **Parallel (1.5k Discord)** and **Kuma (5.3k Discord)** paired with **100+ X engagement campaigns (+400% interactions)**.",
     metrics: ["+400% X interactions", "100+ campaigns", "Kuma 5.3k / Parallel 1.5k"],
   },
   {
@@ -772,22 +871,22 @@ export const PROOF_CARDS: ProofCard[] = [
     imageWidth: 1280,
     imageHeight: 960,
     detail:
-      "Turned international conference workouts, Luma events, and local creator/KOL partnerships into a sticky 2,500+ member Telegram community and 7,000+ unique participants across 2025.",
-    metrics: ["2025 IRL events", "2,500+ Telegram", "KOL partnerships"],
+      "Converted international conference workouts and creator/KOL collaborations into **7,000+ unique 2025 participants** and an active **2,500+ Telegram community**.",
+    metrics: ["7,000+ participants", "2,500+ Telegram", "KOL partnerships"],
     links: [{ label: "Open Community", href: "https://t.me/oneofuscommunity" }],
   },
   {
     id: "proof-seo-video",
     category: "Brand, SEO & video",
     title: "Technical SEO, Aya docs & Remotion video pipelines",
-    subtitle: "2,044-URL SEO audit · Remotion + ElevenLabs · GitBook",
+    subtitle: "2,044-URL SEO audit · 11 languages · Remotion + ElevenLabs",
     image: "./images/parallel-kuma-docs.png",
     imageAlt: "Protocol documentation portal maintained during the Mimo Capital ecosystem tenure",
     imageAspect: "landscape",
     imageWidth: 1428,
     imageHeight: 900,
     detail:
-      "Audited 2,044 URLs across 11 languages at M4Markets alongside GEO compliance checks, authored Aya GitBook launch onboarding guides, and built an unattended Remotion + ElevenLabs + ffmpeg explainer pipeline.",
+      "Audited **2,044 URLs across 11 languages** alongside GEO compliance checks, authored Aya **GitBook onboarding docs**, and shipped an unattended **Remotion + ElevenLabs + ffmpeg** video pipeline.",
     metrics: ["2,044 URLs audited", "11 languages", "Remotion + ffmpeg"],
     links: [
       { label: "Parallel Docs", href: "https://docs.parallel.best/" },
@@ -804,24 +903,23 @@ export const TIMELINE_ITEMS: TimelineEntry[] = [
     role: "Community Engagement Lead",
     location: "Global Remote",
     summary:
-      "Building trader engagement across 7 Asian markets while expanding across product bots, attribution, ORM governance, agency reviews, technical SEO, and AI video pipelines.",
+      "Split across building a **compliant Telegram Mini App for 7 APAC markets** and driving **cross-functional marketing, Online Reputation Management, attribution, and agency reviews**.",
     bullets: [
-      "Run the 7-market APAC community strategy and weekly/monthly competitions, leaderboards, and lucky draws while moving public ORM replies in-house.",
-      "Built the Telegram community bot and Mini App direction with AI coding agents (account linking, draws, leaderboards, share cards, compliance copy, CI tests; internal rollout).",
-      "Wrote the 3-layer attribution and UTM spec (agreed in principle; build next), drafted the 26-page S1-S4 ORM framework, audited ORM/SEO agencies across 2,044 URLs, and shipped a Remotion explainer pipeline.",
+      "**Telegram Bot & Copy-Trading Mini App:** Shipped pilot in **4 weeks** with account linking, KOL entry paths, leaderboards, draws, and **Legal/Compliance** checks across **8 locales**.",
+      "**Cross-Functional & Agency Ops:** Aligned Marketing, Data, and CRM on a **3-layer attribution spec**, wrote the **26-page S1-S4 ORM playbook**, audited **2,044 SEO URLs (11 languages)**, and built a **Remotion** video pipeline.",
     ],
   },
   {
     id: "tl-covesight-ltd",
     period: "Jun 2026 - Present",
-    organization: "Covesight Limited (CoveSight & Milio)",
+    organization: "Covesight Limited (Covesight & Milio)",
     role: "Solo side projects (built with AI coding agents)",
     location: "Remote · Hong Kong entity",
     summary:
-      "Two self-funded consumer side projects used to test full-funnel acquisition, store shipping, analytics auditing, and OpenAEO/SEO directly.",
+      "Two live consumer products built end-to-end to execute **Meta AI UGC ads, Apple Search Ads, App Store Optimization, and Answer Engine Optimization** firsthand.",
     bullets: [
-      "CoveSight (covesight.com): Built Web, iOS, and Android apps checking 100k+ monthly remote jobs across 3,300+ systems, plus an 8-source Ops Dashboard, $2.89 Meta reg tests, 3.5x scraper audit, and free pivot.",
-      "Milio (getmilio.app): Shipped an encrypted private-diary & AI companion app on iOS (Android closed test) backed by 65,010 competitor reviews, 14-language ASO, a 73s Blender/AI trailer, and a Discord bot.",
+      "**Covesight (covesight.com):** Live on Web, iOS, and Android (**100k+ monthly jobs**, **3,300+ boards**), **$2.89 Meta reg tests**, AI UGC Reels, **8-source Ops Dashboard**, **3.5x scraper audit**, and **8.5% AI citations**.",
+      "**Milio (getmilio.app):** Live on **iOS App Store** (**65,010 competitor reviews**, **14-language ASO**, **73s Blender trailer**, encrypted on-device diary, and Discord bot).",
     ],
   },
   {
@@ -831,10 +929,10 @@ export const TIMELINE_ITEMS: TimelineEntry[] = [
     role: "Growth & Community Lead",
     location: "Global Remote · Reported to VP of Growth",
     summary:
-      "Led growth and community across Mimo’s multi-brand Web3 ecosystem, managing a distributed team of 6 (4 regional CMs, social media manager, designer) and running multiple brands in parallel.",
+      "Led growth and community across Mimo’s multi-brand Web3 ecosystem, managing a **distributed team of 6** across multiple brands simultaneously.",
     bullets: [
-      "Grew ecosystem reach to 161.8k X followers and 20k+ peak Telegram members while supporting DeFi protocols up to $80M TVL.",
-      "Ran all public crisis comms through the TenX-to-Mimo rebrand alongside PR, Legal, and Support, plus 100+ X campaigns lifting per-post interactions by over 400%.",
+      "Scaled ecosystem reach to **161.8k X followers** and **20k+ Telegram members** supporting DeFi protocols up to **$80M TVL**.",
+      "Directed public crisis comms through the **TenX-to-Mimo rebrand** with PR/Legal/Support and delivered **100+ X campaigns (+400% interactions)**.",
     ],
     nestedBrands: [
       {
@@ -842,21 +940,21 @@ export const TIMELINE_ITEMS: TimelineEntry[] = [
         period: "Jul 2024 - Apr 2026",
         role: "Growth & Community",
         detail:
-          "Scoped and launched the AyaGames Telegram mini-game (15k active players, 100k+ TG channel), turned user friction into Figma specs, and led 4 APAC country communities.",
+          "Scoped and launched **AyaGames** (**292k+ users**, **15k active players**, **100k+ Telegram channel**), converted **Voice of Customer** friction into Figma specs, and led **4 APAC markets**.",
       },
       {
         name: "ONE OF US.fit",
         period: "Aug 2024 - Apr 2026",
         role: "Partnerships, Events & Community",
         detail:
-          "Built social and community from zero, coordinating KOLs and conference fitness activations that drove 7,000+ unique participants in 2025.",
+          "Built social and Telegram from zero (**2,500+ members**), coordinating **KOLs and global workout events** totaling **7,000+ unique participants in 2025**.",
       },
       {
         name: "Parallel & Kuma",
         period: "Jul 2020 - Apr 2026",
         role: "Growth, Community & Support",
         detail:
-          "Sole comms and DAO support owner for ~5 years (Kuma 111.3k X / 5.3k Discord; Parallel 1.5k Discord / 3,079 TG). Shipped a Discord raffle bot and traced bugs on block explorers.",
+          "Sole comms and DAO owner for ~5 years (**Kuma 111.3k X / 5.3k Discord**; **Parallel 1.5k Discord / 3,079 Telegram**). Shipped Discord raffle bot and traced on-chain bugs.",
       },
     ],
   },
@@ -867,10 +965,10 @@ export const TIMELINE_ITEMS: TimelineEntry[] = [
     role: "Junior Community Manager",
     location: "Remote · Singapore HQ",
     summary:
-      "Joined a global crypto payments and Visa card company (later rebranded to Mimo), owning German users, localization, crisis response, and store rating recovery.",
+      "Owned German community, crisis support, and native **Onfido KYC localization** at a global crypto Visa card company.",
     bullets: [
-      "Lifted the TenX App Store rating from 3.3 to 4.6 in 2 weeks (2019) with a targeted campaign activating German power users on the debit card waitlist.",
-      "Handled public community comms after a co-founder’s departure alongside PR/Legal, monitored sentiment with Sprinklr & Hootsuite, and localized the app, FAQs, and Onfido KYC into German.",
+      "Lifted the **TenX App Store rating from 3.3 to 4.6 in 2 weeks (2019)** by mobilizing waitlist German power users; Google Play reached **4.8 across 497 reviews (Apr 2020)**.",
+      "Managed public sentiment through a **co-founder departure** alongside PR and Legal (**Sprinklr & Hootsuite**).",
     ],
   },
   {
@@ -880,9 +978,9 @@ export const TIMELINE_ITEMS: TimelineEntry[] = [
     role: "Electronics Technician Apprenticeship (Elektroniker für Betriebstechnik)",
     location: "Reichshof, Germany",
     summary:
-      "Completed German dual vocational training (grade 1.6), building practical electrical troubleshooting habits before moving full-time into tech and community operations.",
+      "Completed German dual vocational training (**grade 1.6**), forming systematic troubleshooting habits before transitioning into digital communities and growth.",
     bullets: [
-      "Developed the structured debugging mindset I still rely on when reading API docs, block explorers, server logs, and analytics funnels.",
+      "Built the **structured root-cause debugging discipline** I still apply to APIs, block explorers, server logs, and paid funnels.",
     ],
   },
 ];
@@ -905,7 +1003,7 @@ export const TOOL_GROUPS: ToolGroup[] = [
       "PostHog (HogQL & funnels)",
       "Meta Ads & Conversions API",
       "TikTok Events API",
-      "Apple Search Ads & 14-lang ASO",
+      "Apple Search Ads & 14-language ASO",
       "UTM & 3-layer attribution",
       "OpenSEO, GSC & OpenAEO / GEO",
     ],

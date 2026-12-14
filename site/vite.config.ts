@@ -14,6 +14,7 @@ const mimeTypes: Record<string, string> = {
   ".png": "image/png",
   ".webp": "image/webp",
   ".svg": "image/svg+xml",
+  ".mp4": "video/mp4",
   ".pdf": "application/pdf",
   ".woff2": "font/woff2",
 };
@@ -27,6 +28,7 @@ function serveRootStaticAssets(): Plugin {
         if (
           cleanUrl.startsWith("/images/") ||
           cleanUrl.startsWith("/fonts/") ||
+          cleanUrl.startsWith("/videos/") ||
           cleanUrl === "/favicon.svg" ||
           cleanUrl === "/Thomas-Reinhardt-Resume.pdf"
         ) {

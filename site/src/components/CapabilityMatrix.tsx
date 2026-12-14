@@ -2,6 +2,7 @@ import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowDownRight } from "lucide-react";
 import { ROLE_LENSES, type CaseStudyId, type LensId } from "../data/portfolio";
+import { RichText } from "./RichText";
 
 interface CapabilityMatrixProps {
   onSelectStudy: (id: CaseStudyId) => void;
@@ -87,7 +88,7 @@ export function CapabilityMatrix({ onSelectStudy, onNavigateTo }: CapabilityMatr
                     {current.headline}
                   </h3>
                   <p className="mt-4 max-w-[65ch] text-base leading-7 text-[#E5E7EE]">
-                    {current.summary}
+                    <RichText text={current.summary} strongClassName="font-semibold text-white" />
                   </p>
                 </div>
 
@@ -99,7 +100,9 @@ export function CapabilityMatrix({ onSelectStudy, onNavigateTo }: CapabilityMatr
                     {current.whatIOwn.map((point) => (
                       <li key={point} className="flex items-start gap-3 text-sm leading-7 text-[#E5E7EE] sm:text-base">
                         <span className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-[#6B96FF]" aria-hidden="true" />
-                        <span>{point}</span>
+                        <span>
+                          <RichText text={point} strongClassName="font-semibold text-white" />
+                        </span>
                       </li>
                     ))}
                   </ul>

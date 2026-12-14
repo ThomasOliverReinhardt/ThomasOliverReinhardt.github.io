@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ORM_TIERS, REPUTATION_SYSTEM, VOICE_STANDARD_EXAMPLE } from "../data/portfolio";
+import { RichText } from "./RichText";
 import { ProofSchematic } from "./SystemsDiagram";
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
@@ -18,13 +19,13 @@ export function ReputationOpsSection() {
               When brand trust is on the line.
             </h2>
             <p className="mt-5 max-w-[50ch] text-base leading-7 text-[#525866]">
-              Early-warning monitoring across Reddit, Discord, app reviews, and AI search, paired with S1-S4 escalation rules, plain human replies, and closed loops back into Product.
+              Early-warning monitoring across Reddit, Discord, app reviews, and AI search, paired with S1-S4 escalation rules, plain human replies, and Voice of Customer loops back into Product.
             </p>
 
             <div className="mt-8 overflow-hidden rounded-xl border border-black/10 bg-[#0A0B0E] text-white">
               <div className="flex items-center justify-between border-b border-white/10 px-5 py-3">
                 <span className="text-xs font-semibold text-white">Escalation matrix</span>
-                <span className="font-mono text-[11px] text-[#9CA3B2]">26-page ORM playbook</span>
+                <span className="font-mono text-[11px] text-[#9CA3B2]">26-page playbook</span>
               </div>
               <div className="divide-y divide-white/10">
                 {ORM_TIERS.map((row) => (
@@ -62,7 +63,9 @@ export function ReputationOpsSection() {
                     {pillar.practices.map((item) => (
                       <li key={item} className="flex items-start gap-2.5 text-sm leading-6 text-[#525866] sm:text-base">
                         <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1644D6]" aria-hidden="true" />
-                        <span>{item}</span>
+                        <span>
+                          <RichText text={item} />
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -186,7 +189,7 @@ export function ReputationOpsSection() {
                 <code className="rounded bg-[#12141A] px-1.5 py-0.5 font-mono text-xs text-[#6B96FF]">
                   reddit-source-layer
                 </code>
-                ) that shows which Reddit threads AI engines cite (26k+ citations, 2,500+ URLs, 90+ topics) and where the brand has no official answer. Every reply goes through a person and comes from a disclosed brand account.
+                ) mapping which Reddit threads AI engines cite (<strong className="font-semibold text-white">26k+ citations</strong>, <strong className="font-semibold text-white">2,500+ URLs</strong>, <strong className="font-semibold text-white">90+ topics</strong>) and where no official reply exists. Every reply is human-written from a <strong className="font-semibold text-white">disclosed brand account</strong>.
               </p>
             </div>
 

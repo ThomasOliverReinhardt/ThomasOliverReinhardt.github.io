@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { TIMELINE_ITEMS } from "../data/portfolio";
+import { RichText } from "./RichText";
 
 export function TimelineSection() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -23,7 +24,7 @@ export function TimelineSection() {
           <div className="lg:col-span-5">
             <p className="max-w-[52ch] text-base leading-7 text-[#525866]">
               From a German industrial electronics apprenticeship to seven years across TenX and Mimo Capital,
-              regulated fintech at M4Markets, and two solo software side projects.
+              regulated fintech at M4Markets, and two live solo software apps.
             </p>
           </div>
         </div>
@@ -56,12 +57,16 @@ export function TimelineSection() {
                 </div>
 
                 <div className="lg:col-span-8">
-                  <p className="max-w-[65ch] text-base leading-7 text-[#0E1117]">{item.summary}</p>
+                  <p className="max-w-[65ch] text-base leading-7 text-[#525866]">
+                    <RichText text={item.summary} />
+                  </p>
                   <ul className="mt-4 max-w-[68ch] space-y-2.5">
                     {item.bullets.map((bullet) => (
                       <li key={bullet} className="flex items-start gap-2.5 text-sm leading-7 text-[#525866] sm:text-base">
                         <span className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1644D6]" aria-hidden="true" />
-                        <span>{bullet}</span>
+                        <span>
+                          <RichText text={bullet} />
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -82,7 +87,7 @@ export function TimelineSection() {
                               </p>
                             </div>
                             <p className="max-w-[65ch] text-sm leading-6 text-[#525866] sm:col-span-8">
-                              {brand.detail}
+                              <RichText text={brand.detail} />
                             </p>
                           </div>
                         ))}

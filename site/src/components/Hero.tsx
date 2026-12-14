@@ -2,6 +2,7 @@ import { useRef, type MouseEvent } from "react";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { ArrowDownRight, FileText } from "lucide-react";
 import { EDITORIAL_ASSETS, HERO_CONTENT, SITE_META, type CaseStudyId } from "../data/portfolio";
+import { RichText } from "./RichText";
 
 interface HeroProps {
   onSelectStudy: (id: CaseStudyId) => void;
@@ -12,9 +13,9 @@ const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
 const LEDGER_LINKS: { id: CaseStudyId; title: string; metric: string }[] = [
   { id: "m4markets", title: "M4Markets", metric: "7-market APAC strategy & Mini App" },
+  { id: "covesight", title: "Covesight", metric: "Web/iOS/Android + Meta AI UGC ads" },
   { id: "mimo", title: "Parallel & Kuma", metric: "$80M peak DeFi TVL · 161.8k X followers" },
   { id: "mimo", title: "TenX", metric: "3.3 to 4.6 App Store lift in 2 wks" },
-  { id: "oneofus", title: "ONE OF US.fit", metric: "7,000+ IRL event participants (2025)" },
 ];
 
 export function Hero({ onSelectStudy, onNavigateTo }: HeroProps) {
@@ -108,7 +109,7 @@ export function Hero({ onSelectStudy, onNavigateTo }: HeroProps) {
               transition={{ duration: 0.38, delay: 0.14, ease: EASE_OUT }}
               className="mt-5 max-w-[54ch] text-base leading-7 text-[#B4BCCB] sm:mt-7 sm:text-lg sm:leading-8"
             >
-              {HERO_CONTENT.subhead}
+              <RichText text={HERO_CONTENT.subhead} strongClassName="font-semibold text-white" />
             </motion.p>
 
             <motion.div

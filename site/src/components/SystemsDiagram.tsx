@@ -1,116 +1,38 @@
-export function M4ArchitectureSchematic() {
+const CROSS_FUNCTIONAL_TEAMS = [
+  {
+    team: "Product & Engineering",
+    ownership: "Telegram bot & copy-trading Mini App MVP (pilot in 4 weeks), KOL partner entry flows, leaderboards, and share cards.",
+  },
+  {
+    team: "Compliance & Legal",
+    ownership: "Aligned regulated product wording across 8 locales and shipped automated no-advice checks before release.",
+  },
+  {
+    team: "Marketing, Data & CRM",
+    ownership: "United all three teams around one 3-layer attribution & UTM spec tying paid ads, web, and Telegram together.",
+  },
+  {
+    team: "External Agencies & Brand",
+    ownership: "Audited ORM & SEO vendors (2,044 URLs, 11 languages), moved replies in-house, advised on rebrand IA, and built Remotion video ops.",
+  },
+];
+
+export function M4CrossFunctionalMap() {
   return (
-    <div className="rounded-xl border border-white/10 bg-[#0A0B0E] p-5 text-white sm:p-6">
-      <div className="mb-4 flex items-center justify-end border-b border-white/10 pb-3">
-        <span className="font-mono text-[11px] text-[#34D399] tabular-nums">
-          8 locales · Internal rollout
-        </span>
+    <div className="flex h-full flex-col justify-between rounded-xl border border-white/10 bg-[#0A0B0E] p-6 text-white">
+      <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
+        <span className="text-xs font-semibold text-white">Cross-functional project ownership</span>
+        <span className="font-mono text-[11px] text-[#34D399]">APAC · 4 stakeholders aligned</span>
       </div>
 
-      {/* Mobile: unified container separated by rules rather than nested boxes */}
-      <div className="divide-y divide-white/10 border-t border-white/10 text-xs sm:hidden">
-        <div className="py-3">
-          <div className="font-semibold text-white">Telegram hub</div>
-          <div className="mt-0.5 text-[#9CA3B2]">Bot and Mini App</div>
-        </div>
-        <div className="py-3">
-          <div className="font-semibold text-[#9AB8FF]">Compliance gate</div>
-          <div className="mt-0.5 text-[#9CA3B2]">Release-blocking no-advice check</div>
-        </div>
-        <div className="py-3">
-          <div className="font-semibold text-[#6EE7B7]">Broker ops and rewards</div>
-          <div className="mt-0.5 text-[#9CA3B2]">Account link · Draws · Share cards</div>
-        </div>
-        <div className="py-3">
-          <div className="font-semibold text-white">Attribution and UTM spec</div>
-          <div className="mt-0.5 text-[#9CA3B2]">Paid, web, CRM, and Telegram under one client ID</div>
-        </div>
-        <div className="py-3">
-          <div className="font-semibold text-white">S1-S4 ORM and agency QA</div>
-          <div className="mt-0.5 text-[#9CA3B2]">26-page playbook and GEO compliance review</div>
-        </div>
-        <div className="py-3">
-          <div className="font-semibold text-white">Automated video and SEO</div>
-          <div className="mt-0.5 text-[#9CA3B2]">Remotion pipeline and 11-language audit</div>
-        </div>
+      <div className="divide-y divide-white/10">
+        {CROSS_FUNCTIONAL_TEAMS.map((row) => (
+          <div key={row.team} className="py-3.5 first:pt-4 last:pb-1">
+            <div className="text-xs font-semibold text-[#6B96FF]">{row.team}</div>
+            <p className="mt-1 text-sm leading-6 text-[#D1D5DB]">{row.ownership}</p>
+          </div>
+        ))}
       </div>
-
-      {/* Desktop: clean schematic with crisp Geist Mono labels and drawn vector paths */}
-      <svg
-        viewBox="0 0 420 220"
-        role="img"
-        aria-label="M4Markets attribution spec, compliance-gated Telegram Mini App, and ORM architecture"
-        className="hidden w-full sm:block"
-      >
-        <defs>
-          <marker
-            id="m4-arrow"
-            viewBox="0 0 10 10"
-            refX="8"
-            refY="5"
-            markerWidth="5"
-            markerHeight="5"
-            orient="auto-start-reverse"
-          >
-            <path d="M 1 1 L 8 5 L 1 9 z" fill="#6B96FF" />
-          </marker>
-        </defs>
-
-        <rect x="8" y="10" width="122" height="58" rx="8" fill="#12141A" stroke="#282E3D" />
-        <text x="69" y="33" textAnchor="middle" fill="#FFFFFF" fontSize="11" fontWeight="700">
-          Telegram hub
-        </text>
-        <text x="69" y="50" textAnchor="middle" fill="#9CA3B2" fontSize="9.5" fontFamily="var(--font-mono)">
-          Bot + Mini App
-        </text>
-
-        <rect x="149" y="10" width="122" height="58" rx="8" fill="#131C30" stroke="#6B96FF" />
-        <text x="210" y="33" textAnchor="middle" fill="#FFFFFF" fontSize="11" fontWeight="700">
-          Compliance gate
-        </text>
-        <text x="210" y="50" textAnchor="middle" fill="#9AB8FF" fontSize="9.5" fontFamily="var(--font-mono)">
-          CI no-advice check
-        </text>
-
-        <rect x="290" y="10" width="122" height="58" rx="8" fill="#0F1F1A" stroke="#34D399" />
-        <text x="351" y="33" textAnchor="middle" fill="#FFFFFF" fontSize="11" fontWeight="700">
-          Broker ops
-        </text>
-        <text x="351" y="50" textAnchor="middle" fill="#6EE7B7" fontSize="9.5" fontFamily="var(--font-mono)">
-          Link · Draws · Cards
-        </text>
-
-        <path d="M 130 39 L 146 39" stroke="#6B96FF" strokeWidth="1.5" markerEnd="url(#m4-arrow)" />
-        <path d="M 271 39 L 287 39" stroke="#6B96FF" strokeWidth="1.5" markerEnd="url(#m4-arrow)" />
-
-        <rect x="8" y="88" width="404" height="54" rx="8" fill="#12141A" stroke="#282E3D" />
-        <text x="22" y="110" fill="#FFFFFF" fontSize="11" fontWeight="700">
-          3-layer attribution &amp; global UTM spec (agreed in principle)
-        </text>
-        <text x="22" y="128" fill="#9CA3B2" fontSize="9.5" fontFamily="var(--font-mono)">
-          Paid + web + CRM / Telegram
-        </text>
-        <path d="M 188 125 L 210 125" stroke="#6B96FF" strokeWidth="1.4" markerEnd="url(#m4-arrow)" />
-        <text x="218" y="128" fill="#E5E7EE" fontSize="9.5" fontFamily="var(--font-mono)">
-          one client ID
-        </text>
-
-        <rect x="8" y="156" width="196" height="52" rx="8" fill="#12141A" stroke="#282E3D" />
-        <text x="22" y="177" fill="#FFFFFF" fontSize="10.5" fontWeight="600">
-          S1-S4 ORM &amp; agency QA
-        </text>
-        <text x="22" y="194" fill="#9CA3B2" fontSize="9" fontFamily="var(--font-mono)">
-          26-page playbook + GEO audit
-        </text>
-
-        <rect x="216" y="156" width="196" height="52" rx="8" fill="#12141A" stroke="#282E3D" />
-        <text x="230" y="177" fill="#FFFFFF" fontSize="10.5" fontWeight="600">
-          AI video &amp; 11-lang SEO
-        </text>
-        <text x="230" y="194" fill="#9CA3B2" fontSize="9" fontFamily="var(--font-mono)">
-          Remotion + 2,044 URLs
-        </text>
-      </svg>
     </div>
   );
 }

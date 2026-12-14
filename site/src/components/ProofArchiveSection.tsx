@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { ArrowUpRight, Maximize2 } from "lucide-react";
 import { PROOF_CARDS, PROOF_CATEGORIES, type ProofCard, type ProofCategory } from "../data/portfolio";
+import { RichText } from "./RichText";
 
 type ProofAspect = ProofCard["imageAspect"];
 
@@ -21,10 +22,11 @@ function getCopyColSpanClass(aspect: ProofAspect): string {
   return "sm:col-span-7 lg:col-span-7";
 }
 
-function getFrameAspectClass(aspect: ProofAspect): string {
-  if (aspect === "portrait") return "aspect-[4/5] max-w-[260px]";
-  if (aspect === "square") return "aspect-square max-w-[320px]";
-  return "aspect-[16/10]";
+function getFrameMaxWidthClass(aspect: ProofAspect, isTenx: boolean): string {
+  if (isTenx) return "max-w-[360px] bg-white";
+  if (aspect === "portrait") return "max-w-[230px] bg-[#12141A]";
+  if (aspect === "square") return "max-w-[320px] bg-[#12141A]";
+  return "bg-[#0E1117]";
 }
 
 export function ProofArchiveSection({ onOpenLightbox }: ProofArchiveSectionProps) {
@@ -49,7 +51,7 @@ export function ProofArchiveSection({ onOpenLightbox }: ProofArchiveSectionProps
           </div>
           <div className="lg:col-span-5">
             <p className="max-w-[52ch] text-base leading-7 text-[#9CA3B2]">
-              Each plate is real work: live apps, bots, playbooks, audits, and community numbers.
+              Each plate is real work: live apps, AI UGC reels, bots, playbooks, audits, and community numbers.
             </p>
           </div>
         </div>
@@ -98,9 +100,8 @@ export function ProofArchiveSection({ onOpenLightbox }: ProofArchiveSectionProps
               : card.imageAspect === "portrait"
                 ? "object-cover object-top"
                 : "object-cover";
-            const frameClass = isSmallPlayCard
-              ? "aspect-[4/3] max-w-[360px] bg-white"
-              : `${getFrameAspectClass(card.imageAspect)} bg-[#12141A]`;
+            const wrapperClass = getFrameMaxWidthClass(card.imageAspect, isSmallPlayCard);
+            const aspectRatioValue = isSmallPlayCard ? "4 / 3" : `${card.imageWidth} / ${card.imageHeight}`;
 
             return (
               <article
@@ -108,25 +109,44 @@ export function ProofArchiveSection({ onOpenLightbox }: ProofArchiveSectionProps
                 className="grid items-start gap-6 py-8 sm:grid-cols-12 sm:gap-8 sm:py-10"
               >
                 <div className={getMediaColSpanClass(card.imageAspect)}>
-                  <button
-                    type="button"
-                    onClick={() => onOpenLightbox(card.image, card.imageAlt)}
-                    className={`media-outline-dark group relative block w-full overflow-hidden rounded-xl text-left ${frameClass}`}
-                    aria-label={`Open full preview: ${card.imageAlt}`}
-                  >
-                    <img
-                      src={card.image}
-                      alt={card.imageAlt}
-                      width={card.imageWidth}
-                      height={card.imageHeight}
-                      loading="lazy"
-                      decoding="async"
-                      className={`h-full w-full ${imgObjectClass} transition-transform duration-300 group-hover:scale-[1.03]`}
-                    />
-                    <span className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#0A0B0E]/85 text-white transition-colors group-hover:bg-[#1644D6]">
-                      <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
-                    </span>
-                  </button>
+                  {card.videoSrc ? (
+                    <div
+                      style={{ aspectRatio: aspectRatioValue }}
+                      className={`media-outline-dark relative w-full overflow-hidden rounded-xl ${wrapperClass}`}
+                    >
+                      <video
+                        controls
+                        playsInline
+                        preload="metadata"
+                        poster={card.videoPoster ?? card.image}
+                        aria-label={card.imageAlt}
+                        className="h-full w-full object-cover"
+                      >
+                        <source src={card.videoSrc} type="video/mp4" />
+                      </video>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => onOpenLightbox(card.image, card.imageAlt)}
+                      style={{ aspectRatio: aspectRatioValue }}
+                      className={`media-outline-dark group relative block w-full overflow-hidden rounded-xl text-left ${wrapperClass}`}
+                      aria-label={`Open full preview: ${card.imageAlt}`}
+                    >
+                      <img
+                        src={card.image}
+                        alt={card.imageAlt}
+                        width={card.imageWidth}
+                        height={card.imageHeight}
+                        loading="lazy"
+                        decoding="async"
+                        className={`h-full w-full ${imgObjectClass} transition-transform duration-300 group-hover:scale-[1.03]`}
+                      />
+                      <span className="absolute bottom-3 right-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#0A0B0E]/85 text-white transition-colors group-hover:bg-[#1644D6]">
+                        <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      </span>
+                    </button>
+                  )}
                 </div>
 
                 <div className={`${getCopyColSpanClass(card.imageAspect)} flex flex-col`}>
@@ -138,7 +158,7 @@ export function ProofArchiveSection({ onOpenLightbox }: ProofArchiveSectionProps
                   </p>
 
                   <p className="mt-4 max-w-[65ch] text-sm leading-7 text-[#D1D5DB] sm:text-base">
-                    {card.detail}
+                    <RichText text={card.detail} strongClassName="font-semibold text-white" />
                   </p>
 
                   <div className="mt-5 flex flex-wrap gap-2">
