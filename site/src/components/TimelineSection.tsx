@@ -1,9 +1,15 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { ChevronDown, ChevronUp } from "lucide-react";
 import { TIMELINE_ITEMS } from "../data/portfolio";
 import { RichText } from "./RichText";
 
-export function TimelineSection() {
+interface TimelineSectionProps {
+  expanded: boolean;
+  onToggle: () => void;
+}
+
+export function TimelineSection({ expanded, onToggle }: TimelineSectionProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const prefersReduced = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -29,7 +35,13 @@ export function TimelineSection() {
           </div>
         </div>
 
-        <div ref={containerRef} className="relative mt-14 pl-6 sm:pl-10">
+        <div
+          id="timeline-entries"
+          ref={containerRef}
+          className={`relative mt-14 pl-6 sm:pl-10 ${
+            expanded ? "" : "max-h-[34rem] overflow-hidden sm:max-h-[31rem]"
+          }`}
+        >
           {/* Scroll-tracked vertical cobalt spine anchored with row ticks */}
           <div className="absolute bottom-0 left-0 top-0 w-px bg-black/10" aria-hidden="true" />
           <motion.div
@@ -98,6 +110,52 @@ export function TimelineSection() {
               </article>
             ))}
           </div>
+
+          {/* Progressive frosted blur + white veil when collapsed so crawler DOM stays 100% mounted */}
+          {!expanded ? (
+            <>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-44 backdrop-blur-[4px]"
+                style={{
+                  maskImage: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.85) 55%, black 100%)",
+                  WebkitMaskImage:
+                    "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.85) 55%, black 100%)",
+                }}
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-48 bg-gradient-to-t from-white via-white/90 to-transparent"
+              />
+            </>
+          ) : null}
+        </div>
+
+        <div className={`flex flex-col items-center gap-2 ${expanded ? "mt-8" : "relative z-30 mt-4"}`}>
+          <button
+            type="button"
+            aria-expanded={expanded}
+            aria-controls="timeline-entries"
+            onClick={onToggle}
+            className="tactile-press inline-flex items-center gap-2 rounded-md border border-[#0E1117] bg-white px-5 py-2.5 text-sm font-semibold text-[#0E1117] hover:bg-[#0E1117] hover:text-white"
+          >
+            {expanded ? (
+              <>
+                <span>Collapse chronology</span>
+                <ChevronUp className="h-4 w-4" aria-hidden="true" />
+              </>
+            ) : (
+              <>
+                <span>Show full chronology (2014 to 2026)</span>
+                <ChevronDown className="h-4 w-4" aria-hidden="true" />
+              </>
+            )}
+          </button>
+          {!expanded ? (
+            <p className="text-center text-xs text-[#525866]">
+              Includes Covesight Limited, Mimo Capital (Aya, ONE OF US.fit, Parallel, Kuma), TenX, and Bühler GmbH
+            </p>
+          ) : null}
         </div>
       </div>
     </section>

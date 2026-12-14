@@ -7,7 +7,6 @@ import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { LightboxModal } from "./components/LightboxModal";
 import { ProofArchiveSection } from "./components/ProofArchiveSection";
-import { ReputationOpsSection } from "./components/ReputationOpsSection";
 import { TimelineSection } from "./components/TimelineSection";
 import { ToolsAndContact } from "./components/ToolsAndContact";
 import type { CaseStudyId } from "./data/portfolio";
@@ -15,7 +14,20 @@ import type { CaseStudyId } from "./data/portfolio";
 export default function App() {
   const [activeStudy, setActiveStudy] = useState<CaseStudyId>("m4markets");
   const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
+  const [timelineExpanded, setTimelineExpanded] = useState(
+    () => typeof window !== "undefined" && window.location.hash === "#timeline",
+  );
   const lenisRef = useRef<Lenis | null>(null);
+
+  useEffect(() => {
+    function handleHashChange() {
+      if (window.location.hash === "#timeline") {
+        setTimelineExpanded(true);
+      }
+    }
+    window.addEventListener("hashchange", handleHashChange);
+    return () => window.removeEventListener("hashchange", handleHashChange);
+  }, []);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -52,15 +64,28 @@ export default function App() {
     }
   }, [lightbox]);
 
+  const syncLenisLayout = useCallback(() => {
+    window.setTimeout(() => {
+      lenisRef.current?.resize();
+    }, 360);
+  }, []);
+
   const navigateToSection = useCallback((sectionId: string) => {
-    const el = document.getElementById(sectionId);
-    if (!el) return;
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (lenisRef.current && !prefersReduced) {
-      lenisRef.current.scrollTo(el, { offset: -64 });
-    } else {
-      el.scrollIntoView({ behavior: "auto" });
+    if (sectionId === "timeline") {
+      setTimelineExpanded(true);
     }
+
+    window.requestAnimationFrame(() => {
+      lenisRef.current?.resize();
+      const el = document.getElementById(sectionId);
+      if (!el) return;
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (lenisRef.current && !prefersReduced) {
+        lenisRef.current.scrollTo(el, { offset: -64 });
+      } else {
+        el.scrollIntoView({ behavior: "auto" });
+      }
+    });
   }, []);
 
   return (
@@ -74,10 +99,19 @@ export default function App() {
             onSelect={setActiveStudy}
             onOpenLightbox={(src, alt) => setLightbox({ src, alt })}
           />
-          <CapabilityMatrix onSelectStudy={setActiveStudy} onNavigateTo={navigateToSection} />
-          <ReputationOpsSection />
+          <CapabilityMatrix
+            onSelectStudy={setActiveStudy}
+            onNavigateTo={navigateToSection}
+            onLayoutChange={syncLenisLayout}
+          />
           <ProofArchiveSection onOpenLightbox={(src, alt) => setLightbox({ src, alt })} />
-          <TimelineSection />
+          <TimelineSection
+            expanded={timelineExpanded}
+            onToggle={() => {
+              setTimelineExpanded((prev) => !prev);
+              syncLenisLayout();
+            }}
+          />
           <ToolsAndContact />
         </main>
         <AnimatePresence>

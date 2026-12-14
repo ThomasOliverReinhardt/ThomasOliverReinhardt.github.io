@@ -3,7 +3,6 @@ import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } 
 import { ArrowUpRight, Maximize2, Play } from "lucide-react";
 import { CASE_STUDIES, type CaseStudyId } from "../data/portfolio";
 import { RichText } from "./RichText";
-import { M4CrossFunctionalMap } from "./SystemsDiagram";
 
 interface CaseStudiesSectionProps {
   activeId: CaseStudyId;
@@ -166,13 +165,13 @@ export function CaseStudiesSection({ activeId, onSelect, onOpenLightbox }: CaseS
             </div>
 
             {/* Visual Showcase */}
-            <div className="my-10 grid gap-6 lg:grid-cols-12">
-              {study.diagramMode === "m4-crossfunctional" ? (
+            <div className="my-8 grid gap-6 lg:grid-cols-12">
+              {study.sideOutcomes ? (
                 <>
                   <button
                     type="button"
                     onClick={() => onOpenLightbox(study.primaryImage, study.primaryAlt)}
-                    className="tactile-press media-outline-light group relative flex flex-col overflow-hidden rounded-xl bg-[#0A0B0E] text-left lg:col-span-7"
+                    className="tactile-press media-outline-light group relative flex flex-col overflow-hidden rounded-xl bg-[#0A0B0E] text-left lg:col-span-8"
                     aria-label={`Open full preview: ${study.primaryAlt}`}
                   >
                     <img
@@ -191,8 +190,25 @@ export function CaseStudiesSection({ activeId, onSelect, onOpenLightbox }: CaseS
                       </div>
                     ) : null}
                   </button>
-                  <div className="lg:col-span-5">
-                    <M4CrossFunctionalMap />
+                  <div className="flex h-full flex-col justify-between rounded-xl border border-black/10 bg-[#0A0B0E] p-6 text-white lg:col-span-4">
+                    <div>
+                      <h4 className="text-xs font-semibold uppercase tracking-[0.06em] text-[#9CA3B2]">
+                        Key outcomes
+                      </h4>
+                      <ul className="mt-4 space-y-3">
+                        {study.sideOutcomes.map((outcome) => (
+                          <li key={outcome} className="flex items-start gap-2.5 text-sm leading-6 text-[#D1D5DB]">
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#34D399]" aria-hidden="true" />
+                            <span>
+                              <RichText text={outcome} strongClassName="font-semibold text-white" />
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <p className="font-editorial mt-6 border-t border-white/10 pt-4 text-xl leading-snug text-white">
+                      {study.lesson}
+                    </p>
                   </div>
                 </>
               ) : study.youtubeTrailer ? (
@@ -293,166 +309,195 @@ export function CaseStudiesSection({ activeId, onSelect, onOpenLightbox }: CaseS
                     decoding="async"
                     className={`h-80 w-full ${primaryFitClass} transition-transform duration-300 group-hover:scale-[1.02]`}
                   />
-                  <span className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#0A0B0E]/85 text-white">
+                  <span className="absolute bottom-3 right-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#0A0B0E]/85 text-white">
                     <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
                 </button>
               )}
             </div>
 
-            {/* M4Markets Clear Two-Track Split (Bot vs Cross-Functional Marketing/Agency Ops) */}
+            {/* Scannable Mandate Body */}
             {study.tracks && study.tracks.length > 0 ? (
-              <div className="mb-10 grid gap-6 border-y border-black/10 py-8 lg:grid-cols-12">
-                {study.tracks.map((track) => (
-                  <div
-                    key={track.title}
-                    className="rounded-xl border border-black/10 bg-[#F5F6F8] p-6 sm:p-7 lg:col-span-6"
-                  >
-                    <h4 className="text-lg font-bold text-[#0E1117]">{track.title}</h4>
-                    <p className="mt-1 text-xs font-medium text-[#525866]">{track.subtitle}</p>
-                    <ul className="mt-4 max-w-[68ch] space-y-3">
-                      {track.points.map((pt) => (
-                        <li key={pt} className="flex items-start gap-2.5 text-sm leading-6 text-[#525866] sm:text-base">
-                          <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1644D6]" aria-hidden="true" />
-                          <span>
-                            <RichText text={pt} />
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            ) : null}
-
-            {/* Milio Playable YouTube Launch Trailer + Project Breakdown */}
-            <div className="grid gap-10 lg:grid-cols-12">
-              <div className="space-y-8 lg:col-span-5">
-                <div>
-                  <h4 className="text-xs font-semibold uppercase tracking-[0.06em] text-[#525866]">
-                    The problem
-                  </h4>
-                  <p className="mt-3 max-w-[56ch] text-base leading-7 text-[#525866]">
-                    <RichText text={study.problem} />
-                  </p>
+              <div className="space-y-6">
+                <div className="grid gap-5 border-t border-black/10 pt-8 lg:grid-cols-12">
+                  {study.tracks.map((track) => (
+                    <div
+                      key={track.title}
+                      className="rounded-xl border border-black/10 bg-[#F5F6F8] p-6 lg:col-span-6"
+                    >
+                      <h4 className="text-lg font-bold text-[#0E1117]">{track.title}</h4>
+                      <p className="mt-1 text-xs font-medium text-[#525866]">{track.subtitle}</p>
+                      <ul className="mt-4 max-w-[68ch] space-y-2.5">
+                        {track.points.map((pt) => (
+                          <li key={pt} className="flex items-start gap-2.5 text-sm leading-6 text-[#525866]">
+                            <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1644D6]" aria-hidden="true" />
+                            <span>
+                              <RichText text={pt} />
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
                 </div>
 
-                <div className="border-t border-black/10 pt-6">
-                  <h4 className="text-xs font-semibold uppercase tracking-[0.06em] text-[#525866]">
-                    Outcomes
-                  </h4>
-                  <ul className="mt-3 max-w-[68ch] space-y-2.5">
-                    {study.outcomes.map((outcome) => (
-                      <li key={outcome} className="flex items-start gap-2.5 text-sm leading-7 text-[#525866] sm:text-base">
-                        <span className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0F6A51]" aria-hidden="true" />
+                {study.departments && study.departments.length > 0 ? (
+                  <div className="rounded-xl border border-black/10 bg-white p-6 sm:p-7">
+                    <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                      <h4 className="text-base font-bold text-[#0E1117]">
+                        Cross-functional teams coordinated
+                      </h4>
+                      <p className="text-xs text-[#525866] sm:text-sm">
+                        Direct day-to-day coordination across the Telegram bot, compliance, attribution, and marketing ops.
+                      </p>
+                    </div>
+                    <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                      {study.departments.map((dept) => (
+                        <div
+                          key={dept.name}
+                          className="rounded-lg border border-black/10 bg-[#F5F6F8] p-3.5"
+                        >
+                          <div className="flex items-center gap-2 text-xs font-bold text-[#0E1117]">
+                            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#1644D6]" aria-hidden="true" />
+                            <span>{dept.name}</span>
+                          </div>
+                          <p className="mt-1.5 text-xs leading-5 text-[#525866]">{dept.scope}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
+              </div>
+            ) : study.youtubeTrailer ? (
+              <div className="grid gap-8 border-t border-black/10 pt-8 lg:grid-cols-12 lg:items-start">
+                <div className="lg:col-span-5">
+                  <p className="max-w-[54ch] text-base leading-7 text-[#0E1117]">
+                    <RichText text={study.summary} />
+                  </p>
+                  <ul className="mt-5 max-w-[60ch] space-y-3">
+                    {study.highlights.map((bullet) => (
+                      <li key={bullet} className="flex items-start gap-2.5 text-sm leading-6 text-[#525866]">
+                        <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1644D6]" aria-hidden="true" />
                         <span>
-                          <RichText text={outcome} />
+                          <RichText text={bullet} />
                         </span>
                       </li>
                     ))}
                   </ul>
-                </div>
-
-                <div className="border-t border-black/10 pt-6">
-                  <h4 className="text-xs font-semibold uppercase tracking-[0.06em] text-[#525866]">
-                    Lesson
-                  </h4>
-                  <p className="font-editorial mt-2.5 text-2xl leading-snug text-[#0E1117]">
+                  <p className="font-editorial mt-5 border-t border-black/10 pt-4 text-lg leading-snug text-[#525866]">
                     {study.lesson}
                   </p>
-                </div>
-              </div>
-
-              <div className="flex flex-col justify-between border-t border-black/10 pt-6 lg:col-span-7 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
-                <div className="space-y-8">
-                  {study.youtubeTrailer ? (
-                    <div>
-                      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                        <h4 className="text-xs font-semibold uppercase tracking-[0.06em] text-[#525866]">
-                          Launch trailer (Blender + AI + ffmpeg)
-                        </h4>
+                  {study.links && study.links.length > 0 ? (
+                    <div className="mt-5 flex flex-wrap gap-3">
+                      {study.links.map((link) => (
                         <a
-                          href={study.youtubeTrailer.watchUrl}
+                          key={link.href}
+                          href={link.href}
                           target="_blank"
                           rel="noreferrer noopener"
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#1644D6] hover:underline"
+                          className="tactile-press inline-flex items-center gap-1.5 rounded-md border border-[#0E1117] bg-white px-4 py-2 text-xs font-semibold text-[#0E1117] hover:bg-[#0E1117] hover:text-white"
                         >
-                          Open on YouTube <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          {link.label}
+                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                         </a>
-                      </div>
-                      <div className="relative aspect-video overflow-hidden rounded-xl border border-black/10 bg-[#0A0B0E]">
-                        {playingTrailer ? (
-                          <iframe
-                            src={`https://www.youtube-nocookie.com/embed/${study.youtubeTrailer.videoId}?autoplay=1&rel=0`}
-                            title={study.youtubeTrailer.title}
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowFullScreen
-                            className="h-full w-full border-0"
-                          />
-                        ) : (
-                          <button
-                            type="button"
-                            onClick={() => setPlayingTrailer(true)}
-                            aria-label={`Play ${study.youtubeTrailer.title}`}
-                            className="group relative h-full w-full text-left"
-                          >
-                            <img
-                              src={study.youtubeTrailer.poster}
-                              alt={study.youtubeTrailer.title}
-                              width={1280}
-                              height={720}
-                              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                            />
-                            <span
-                              aria-hidden="true"
-                              className="absolute inset-0 flex items-center justify-center bg-black/25 transition-colors group-hover:bg-black/15"
-                            >
-                              <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-white text-[#0E1117] shadow-lg transition-transform duration-200 group-hover:scale-105">
-                                <Play className="ml-0.5 h-6 w-6 fill-current" />
-                              </span>
-                            </span>
-                            <span className="sr-only">{study.youtubeTrailer.title}</span>
-                          </button>
-                        )}
-                      </div>
+                      ))}
                     </div>
                   ) : null}
-
-                  <div>
-                    <h4 className="text-xs font-semibold uppercase tracking-[0.06em] text-[#525866]">
-                      {study.tracks ? "How I worked across teams" : "What I built and changed"}
-                    </h4>
-                    <ul className="mt-4 max-w-[68ch] space-y-3.5">
-                      {study.builtAndChanged.map((bullet) => (
-                        <li key={bullet} className="flex items-start gap-3 text-sm leading-7 text-[#525866] sm:text-base">
-                          <span className="mt-3 h-1.5 w-1.5 shrink-0 rounded-sm bg-[#1644D6]" aria-hidden="true" />
-                          <span>
-                            <RichText text={bullet} />
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
                 </div>
 
-                {study.links && study.links.length > 0 ? (
-                  <div className="mt-8 flex flex-wrap gap-3 border-t border-black/10 pt-6">
-                    {study.links.map((link) => (
-                      <a
-                        key={link.href}
-                        href={link.href}
-                        target="_blank"
-                        rel="noreferrer noopener"
-                        className="tactile-press inline-flex items-center gap-1.5 rounded-md border border-[#0E1117] bg-white px-4 py-2 text-xs font-semibold text-[#0E1117] hover:bg-[#0E1117] hover:text-white"
-                      >
-                        {link.label}
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </a>
-                    ))}
+                <div className="lg:col-span-7">
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                    <h4 className="text-xs font-semibold uppercase tracking-[0.06em] text-[#525866]">
+                      Launch trailer (Blender + AI + ffmpeg)
+                    </h4>
+                    <a
+                      href={study.youtubeTrailer.watchUrl}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#1644D6] hover:underline"
+                    >
+                      Open on YouTube <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
                   </div>
-                ) : null}
+                  <div className="relative aspect-video overflow-hidden rounded-xl border border-black/10 bg-[#0A0B0E]">
+                    {playingTrailer ? (
+                      <iframe
+                        src={`https://www.youtube-nocookie.com/embed/${study.youtubeTrailer.videoId}?autoplay=1&rel=0`}
+                        title={study.youtubeTrailer.title}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                        className="h-full w-full border-0"
+                      />
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setPlayingTrailer(true)}
+                        aria-label={`Play ${study.youtubeTrailer.title}`}
+                        className="group relative h-full w-full text-left"
+                      >
+                        <img
+                          src={study.youtubeTrailer.poster}
+                          alt={study.youtubeTrailer.title}
+                          width={1280}
+                          height={720}
+                          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-0 flex items-center justify-center bg-black/25 transition-colors group-hover:bg-black/15"
+                        >
+                          <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-white text-[#0E1117] shadow-lg transition-transform duration-200 group-hover:scale-105">
+                            <Play className="ml-0.5 h-6 w-6 fill-current" />
+                          </span>
+                        </span>
+                        <span className="sr-only">{study.youtubeTrailer.title}</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
               </div>
-            </div>
+            ) : (
+              <div className="grid gap-8 border-t border-black/10 pt-8 lg:grid-cols-12 lg:items-start">
+                <div className="lg:col-span-4">
+                  <p className="max-w-[46ch] text-base leading-7 text-[#0E1117]">
+                    <RichText text={study.summary} />
+                  </p>
+                  <p className="font-editorial mt-4 border-t border-black/10 pt-4 text-lg leading-snug text-[#525866]">
+                    {study.lesson}
+                  </p>
+                  {study.links && study.links.length > 0 ? (
+                    <div className="mt-5 flex flex-wrap gap-3">
+                      {study.links.map((link) => (
+                        <a
+                          key={link.href}
+                          href={link.href}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className="tactile-press inline-flex items-center gap-1.5 rounded-md border border-[#0E1117] bg-white px-4 py-2 text-xs font-semibold text-[#0E1117] hover:bg-[#0E1117] hover:text-white"
+                        >
+                          {link.label}
+                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </a>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-2 lg:col-span-8">
+                  {study.highlights.map((bullet) => (
+                    <div
+                      key={bullet}
+                      className="flex items-start gap-2.5 border-t border-black/10 pt-3.5 text-sm leading-6 text-[#525866]"
+                    >
+                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1644D6]" aria-hidden="true" />
+                      <span>
+                        <RichText text={bullet} />
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Covesight Dedicated Meta Ads & Playable AI UGC Creative Showcase */}
             {study.ugcShowcase ? (
