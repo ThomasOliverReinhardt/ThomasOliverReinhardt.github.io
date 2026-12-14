@@ -590,9 +590,9 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     highlights: [],
     campaignShowcase: {
-      title: "Festive Quest live campaign & 12-size banner system",
+      title: "Festive Quest visuals, landing page & 12-size banner kit",
       subtitle:
-        "Built end-to-end for **8 APAC markets**: interactive WordPress landing page, 12 recolored 3D brand assets, and a single-source **12-size / 13-placement** banner generator.",
+        "Stepped in to close visual, UX, and front-end delivery gaps for an **8-market APAC campaign**: 12 recolored 3D brand assets, responsive WordPress handoff, and a **12-size / 13-placement** banner generator.",
       image: "./images/m4markets-festive-quest.webp",
       imageAlt:
         "M4Markets Festive Quest landing page hero showing Trade the day. Open your gift., 3D Mystery Gift Box, live GMT+2 countdown, and Unlock your Mystery Gift Box call to action",
@@ -600,9 +600,9 @@ export const CASE_STUDIES: CaseStudy[] = [
       imageHeight: 1014,
       caption: "Festive Quest hero · Live GMT+2 countdown, 3D Mystery Gift Box & 8-language WordPress handoff",
       highlights: [
-        "**Interactive WordPress landing page:** Built the full handoff with live **GMT+2 countdown**, interactive **31-day Mystery Gift Box calendar**, daily & 7-platform social quests, **14-prize Lucky Draw**, and developer hooks for the client area.",
-        "**Localization & conversion UX:** Renamed Mystery Box to **Mystery Gift Box** for clean translation across **8 Asian languages**, reframed tier cards to **reward-first M4Coins (50 / 180 / 400)**, and caught a pre-launch daily reset timezone conflict.",
-        "**Programmatic 12-size banner kit:** Recolored **12 3D assets** to exact M4Markets brand blue and built an HTML banner system outputting **13 placements** (Reels, Feed, LinkedIn, Email, CRM pop-up, Sticky bar) from one copy block per language.",
+        "**Visuals & 12-size banner kit:** Recolored **12 3D brand assets** to exact M4Markets blue and built a single-source HTML banner generator outputting **13 placements** (Reels, Feed, LinkedIn, Email, CRM pop-up, Sticky bar) from one copy block per language.",
+        "**Responsive WordPress handoff:** Refined the HTML/CSS landing page with live **GMT+2 countdown**, interactive **31-day Mystery Gift Box calendar**, daily & 7-platform social quests, **14-prize Lucky Draw**, and clean developer hooks.",
+        "**Localization & conversion UX:** Renamed Mystery Box to **Mystery Gift Box** for clean translation across **8 Asian languages**, reframed tier cards to **reward-first M4Coins (50 / 180 / 400)**, and flagged a pre-launch daily reset timezone conflict.",
       ],
       liveUrl: "https://m4markets.com/promotions/festive-rewards/",
       liveLabel: "View live Festive Quest page",
@@ -752,7 +752,7 @@ export const PROOF_CARDS: ProofCard[] = [
   {
     id: "proof-m4-festive-quest",
     category: "Brand, SEO & video",
-    title: "M4Markets Festive Quest landing page & 12-size banner kit",
+    title: "M4Markets Festive Quest visuals, landing page & 12-size banner kit",
     subtitle: "Live on m4markets.com · 8 APAC markets · HTML landing page & 13 placements",
     image: "./images/m4markets-festive-banners.webp",
     imageAlt:
@@ -761,7 +761,7 @@ export const PROOF_CARDS: ProofCard[] = [
     imageWidth: 1600,
     imageHeight: 1000,
     detail:
-      "Built the **Festive Quest** campaign system end-to-end for **8 APAC markets**: interactive **31-day Mystery Gift Box** WordPress landing page with **reward-first M4Coins (50 / 180 / 400)** copy, **12 recolored 3D brand assets**, and a single-source HTML generator exporting all **12 banner sizes across 13 placements**.",
+      "Stepped in to close the visual, UX, and front-end delivery gaps for an **8-market APAC campaign**: recolored **12 3D brand assets**, built a single-source HTML generator exporting **12 banner sizes across 13 placements**, and refined the responsive **31-day Mystery Gift Box** WordPress landing page with **reward-first M4Coins (50 / 180 / 400)** copy.",
     metrics: ["Live on m4markets.com", "12 sizes · 13 placements", "8 APAC markets · HTML"],
     links: [{ label: "View Live Page", href: "https://m4markets.com/promotions/festive-rewards/" }],
   },
