@@ -55,7 +55,7 @@ export function CaseStudiesSection({ activeId, onSelect, onOpenLightbox }: CaseS
           </div>
           <div className="lg:col-span-5">
             <p className="max-w-[52ch] text-base leading-7 text-[#525866]">
-              Six operating roles and builds, start to finish. Select any mandate below to inspect the work and outcomes.
+              Strategy and daily execution, side by side. Select any build or operating role below to inspect the work.
             </p>
           </div>
         </div>

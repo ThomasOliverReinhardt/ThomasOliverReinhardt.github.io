@@ -56,8 +56,8 @@ export function CapabilityMatrix({ onSelectStudy, onNavigateTo, onLayoutChange }
               Pick the problem you need solved.
             </h2>
             <p className="mt-5 max-w-[50ch] text-base leading-7 text-[#9CA3B2]">
-              Community is where I started and still my sharpest instinct. Today I work across reputation governance,
-              paid and organic growth, agency reviews, product builds, and AI workflows.
+              I set the strategy and still do the frontline work myself: answering tough threads, running paid ad tests,
+              reviewing agencies, and shipping bots, apps, and AI workflows.
             </p>
 
             <div

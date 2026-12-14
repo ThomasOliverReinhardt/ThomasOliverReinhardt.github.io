@@ -12,7 +12,7 @@ import { ToolsAndContact } from "./components/ToolsAndContact";
 import type { CaseStudyId } from "./data/portfolio";
 
 export default function App() {
-  const [activeStudy, setActiveStudy] = useState<CaseStudyId>("m4markets");
+  const [activeStudy, setActiveStudy] = useState<CaseStudyId>("covesight");
   const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
   const [timelineExpanded, setTimelineExpanded] = useState(
     () => typeof window !== "undefined" && window.location.hash === "#timeline",

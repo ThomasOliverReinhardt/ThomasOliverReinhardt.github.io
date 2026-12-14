@@ -12,8 +12,8 @@ interface HeroProps {
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
 const LEDGER_LINKS: { id: CaseStudyId; title: string; metric: string }[] = [
-  { id: "m4markets", title: "M4Markets", metric: "7-market APAC strategy & Mini App" },
   { id: "covesight", title: "Covesight", metric: "Web/iOS/Android + Meta AI UGC ads" },
+  { id: "m4markets", title: "M4Markets", metric: "7-market APAC strategy & Mini App" },
   { id: "mimo", title: "Parallel & Kuma", metric: "$80M peak DeFi TVL · 161.8k X followers" },
   { id: "mimo", title: "TenX", metric: "3.3 to 4.6 App Store lift in 2 wks" },
 ];
@@ -88,7 +88,7 @@ export function Hero({ onSelectStudy, onNavigateTo }: HeroProps) {
                   transition={{ duration: 0.42, ease: EASE_OUT }}
                   className="block"
                 >
-                  Community and reputation lead.
+                  Strategy, community &amp; growth.
                 </motion.span>
               </span>
               <span className="block overflow-hidden pb-[0.12em] -mb-[0.12em]">
@@ -98,7 +98,7 @@ export function Hero({ onSelectStudy, onNavigateTo }: HeroProps) {
                   transition={{ duration: 0.46, delay: 0.08, ease: EASE_OUT }}
                   className="font-editorial block font-normal leading-[1.03] tracking-[-0.015em] text-[#E5E7EE]"
                 >
-                  I build my own tools.
+                  Built and run hands-on.
                 </motion.span>
               </span>
             </h1>

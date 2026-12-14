@@ -166,14 +166,14 @@ export const SITE_META = {
 
 export const HERO_CONTENT = {
   subhead:
-    "**8 years** leading crypto, fintech, and consumer communities. I held brands steady through a co-founder’s exit and a public rebrand, scaled **Aya to 292k+ users** pre-launch, and now build bots, apps, paid Meta campaigns, and **AI workflows** myself.",
+    "**8 years** across fintech, crypto, and consumer apps, working **both strategically and hands-on**. I set the strategy, playbooks, and attribution specs, then execute directly in **public threads, Meta Ads, Telegram bots, mobile apps, and AI workflows** (**292k+ Aya pre-launch users**, two live solo apps).",
 };
 
 export const ROLE_LENSES: RoleLens[] = [
   {
     id: "operator",
-    label: "Full-stack operator",
-    headline: "One operator across community, Online Reputation Management, attribution, agencies, and AI builds.",
+    label: "Hands-on & strategic",
+    headline: "Strategy when setting direction. Hands-on in threads, ads, data, and code.",
     summary:
       "At **M4Markets**, I started with a **7-market APAC community plan** and expanded into cross-functional marketing: scoping the **Telegram Mini App**, writing one **3-layer attribution spec**, auditing agencies, and automating video production.",
     whatIOwn: [
@@ -412,67 +412,6 @@ export const VOICE_STANDARD_EXAMPLE: VoiceStandardExample = {
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
-    id: "m4markets",
-    name: "M4Markets",
-    period: "Aug 2026 - Present",
-    shortScope: "Telegram Mini App, cross-functional marketing, agencies & ORM",
-    ledgerOutcome: "7 APAC markets · Mini App pilot in 4 wks · 2,044 URLs audited",
-    subtitle: "Regulated CFD broker · Community product build & cross-functional marketing",
-    statusTag: "Mini App in internal rollout · Attribution spec agreed in principle",
-    primaryImage: "./images/m4markets-miniapp-flow.webp",
-    primaryAlt: "M4Markets copy-trading Telegram Mini App design flow showing trader cards, worst drop explanations, and sample performance screens",
-    primaryFit: "cover",
-    primaryWidth: 1600,
-    primaryHeight: 889,
-    primaryCaption: "Copy-trading Mini App UX flow · Sample traders & figures shown",
-    stats: [
-      "**7-country** APAC strategy",
-      "Bot pilot in **4 weeks**",
-      "**26-page** S1-S4 ORM playbook",
-      "**2,044-URL / 11-language** SEO audit",
-    ],
-    summary:
-      "Split across building a **compliant Telegram Mini App for 7 APAC markets** and aligning **CRM, Compliance, Legal, IT, Data, and external agencies**.",
-    sideOutcomes: [
-      "**Bot pilot in 4 weeks:** Telegram bot and copy-trading Mini App in internal rollout.",
-      "**ORM brought in-house:** 26-page S1-S4 playbook replacing inconsistent agency replies.",
-      "**Unified tracking & video:** 3-layer attribution spec agreed plus automated Remotion ops.",
-    ],
-    tracks: [
-      {
-        title: "Track 01 · Telegram Bot & Copy-Trading Mini App",
-        subtitle: "Product direction, KOL entry paths & compliance UX",
-        points: [
-          "**MVP in 4 weeks:** Built the Telegram bot and copy-trading Mini App (**Python/FastAPI + React/Cloudflare Workers**) with AI coding agents.",
-          "**KOL & community loops:** Two entry doors (channel CTA + **influencer/KOL links**), trader cards, fee/drawdown sheets, account linking, leaderboards, and lucky draws.",
-          "**Compliance built in:** Cleared wording and automated **no-advice policy checks across 8 locales** with Legal and Compliance.",
-        ],
-      },
-      {
-        title: "Track 02 · Cross-Functional Marketing, ORM & Agency Ops",
-        subtitle: "Attribution, audits, rebrand direction & video automation",
-        points: [
-          "**7-market APAC & ORM:** Delivered the APAC launch plan, weekly competitions, and a **26-page S1-S4 Online Reputation Management playbook**.",
-          "**3-layer attribution spec:** Aligned Marketing, Data, and CRM around one shared **UTM and client-ID architecture** (paid, web, CRM, Telegram).",
-          "**Agency QA & video ops:** Audited **2,044 URLs across 11 languages** for SEO/GEO accuracy, advised on **rebrand IA**, and built a **Remotion + ElevenLabs** video workflow.",
-        ],
-      },
-    ],
-    departments: [
-      { name: "CRM", scope: "Account linking, deposit attribution & trader lifecycle triggers" },
-      { name: "Compliance", scope: "Regulated copy sign-off, risk disclaimers & 8-locale no-advice gates" },
-      { name: "Legal", scope: "Terms review, S1 crisis escalations & regional marketing rules" },
-      { name: "IT & Security", scope: "Telegram bot rollout, environment reviews & internal access checks" },
-      { name: "Data", scope: "3-layer attribution model uniting Paid, Web, CRM & Telegram IDs" },
-      { name: "Product & Brand", scope: "Copy-trading Mini App UX, KOL entry flows & rebrand site IA" },
-      { name: "External Agencies", scope: "ORM & technical SEO vendor audits (2,044 URLs, 11 languages)" },
-      { name: "Regional Marketing", scope: "7-market APAC plans, weekly draws & Remotion video automation" },
-    ],
-    highlights: [],
-    lesson:
-      "Traders open their tools every day. Meet them there with compliant copy-trading flows, then align every internal department behind the scenes.",
-  },
-  {
     id: "covesight",
     name: "Covesight",
     period: "Jun 2026 - Present",
@@ -579,6 +518,67 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     lesson: "Start with why users leave competitors 1-star reviews and fix those friction points first.",
     links: [{ label: "Visit getmilio.app", href: "https://getmilio.app" }],
+  },
+  {
+    id: "m4markets",
+    name: "M4Markets",
+    period: "Aug 2026 - Present",
+    shortScope: "Telegram Mini App, cross-functional marketing, agencies & ORM",
+    ledgerOutcome: "7 APAC markets · Mini App pilot in 4 wks · 2,044 URLs audited",
+    subtitle: "Regulated CFD broker · Community product build & cross-functional marketing",
+    statusTag: "Mini App in internal rollout · Attribution spec agreed in principle",
+    primaryImage: "./images/m4markets-miniapp-flow.webp",
+    primaryAlt: "M4Markets copy-trading Telegram Mini App design flow showing trader cards, worst drop explanations, and sample performance screens",
+    primaryFit: "cover",
+    primaryWidth: 1600,
+    primaryHeight: 889,
+    primaryCaption: "Copy-trading Mini App UX flow · Sample traders & figures shown",
+    stats: [
+      "**7-country** APAC strategy",
+      "Bot pilot in **4 weeks**",
+      "**26-page** S1-S4 ORM playbook",
+      "**2,044-URL / 11-language** SEO audit",
+    ],
+    summary:
+      "Split across building a **compliant Telegram Mini App for 7 APAC markets** and aligning **CRM, Compliance, Legal, IT, Data, and external agencies**.",
+    sideOutcomes: [
+      "**Bot pilot in 4 weeks:** Telegram bot and copy-trading Mini App in internal rollout.",
+      "**ORM brought in-house:** 26-page S1-S4 playbook replacing inconsistent agency replies.",
+      "**Unified tracking & video:** 3-layer attribution spec agreed plus automated Remotion ops.",
+    ],
+    tracks: [
+      {
+        title: "Track 01 · Telegram Bot & Copy-Trading Mini App",
+        subtitle: "Product direction, KOL entry paths & compliance UX",
+        points: [
+          "**MVP in 4 weeks:** Built the Telegram bot and copy-trading Mini App (**Python/FastAPI + React/Cloudflare Workers**) with AI coding agents.",
+          "**KOL & community loops:** Two entry doors (channel CTA + **influencer/KOL links**), trader cards, fee/drawdown sheets, account linking, leaderboards, and lucky draws.",
+          "**Compliance built in:** Cleared wording and automated **no-advice policy checks across 8 locales** with Legal and Compliance.",
+        ],
+      },
+      {
+        title: "Track 02 · Cross-Functional Marketing, ORM & Agency Ops",
+        subtitle: "Attribution, audits, rebrand direction & video automation",
+        points: [
+          "**7-market APAC & ORM:** Delivered the APAC launch plan, weekly competitions, and a **26-page S1-S4 Online Reputation Management playbook**.",
+          "**3-layer attribution spec:** Aligned Marketing, Data, and CRM around one shared **UTM and client-ID architecture** (paid, web, CRM, Telegram).",
+          "**Agency QA & video ops:** Audited **2,044 URLs across 11 languages** for SEO/GEO accuracy, advised on **rebrand IA**, and built a **Remotion + ElevenLabs** video workflow.",
+        ],
+      },
+    ],
+    departments: [
+      { name: "CRM", scope: "Account linking, deposit attribution & trader lifecycle triggers" },
+      { name: "Compliance", scope: "Regulated copy sign-off, risk disclaimers & 8-locale no-advice gates" },
+      { name: "Legal", scope: "Terms review, S1 crisis escalations & regional marketing rules" },
+      { name: "IT & Security", scope: "Telegram bot rollout, environment reviews & internal access checks" },
+      { name: "Data", scope: "3-layer attribution model uniting Paid, Web, CRM & Telegram IDs" },
+      { name: "Product & Brand", scope: "Copy-trading Mini App UX, KOL entry flows & rebrand site IA" },
+      { name: "External Agencies", scope: "ORM & technical SEO vendor audits (2,044 URLs, 11 languages)" },
+      { name: "Regional Marketing", scope: "7-market APAC plans, weekly draws & Remotion video automation" },
+    ],
+    highlights: [],
+    lesson:
+      "Traders open their tools every day. Meet them there with compliant copy-trading flows, then align every internal department behind the scenes.",
   },
   {
     id: "aya",
