@@ -232,7 +232,7 @@ export const ROLE_LENSES: RoleLens[] = [
       "Wrote M4Markets’ **3-layer attribution and UTM spec** uniting Paid, Web, CRM, and Telegram under one client ID.",
       "Ran Covesight Meta Ads tests hitting **$2.89 per Meta registration** (**20.8% US/Canada signup rate**) using Testing vs Scaling creative sets.",
       "Built an **8-source local Ops Dashboard** and stripped **~1,000 scrapers out of ~1,700 PostHog visitors (3.5x inflation)**.",
-      "Delivered **100+ X campaigns (+400% interactions)**, a **2,044-URL 11-language SEO audit**, and **14-language ASO**.",
+      "Delivered **100+ X campaigns (+400% interactions)**, **SEO/GEO agency reviews**, **14-language ASO**, and **AI-accelerated marketing workflows**.",
     ],
     toolsUsed: [
       "Meta Ads & Conversions API",
@@ -524,7 +524,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     name: "M4Markets",
     period: "Aug 2026 - Present",
     shortScope: "Telegram Mini App, cross-functional marketing, agencies & ORM",
-    ledgerOutcome: "7 APAC markets · Mini App pilot in 4 wks · 2,044 URLs audited",
+    ledgerOutcome: "7 APAC markets · Mini App pilot in 4 wks · AI marketing ops",
     subtitle: "Regulated CFD broker · Community product build & cross-functional marketing",
     statusTag: "Mini App in internal rollout · Attribution spec agreed in principle",
     primaryImage: "./images/m4markets-miniapp-flow.webp",
@@ -537,7 +537,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "**7-country** APAC strategy",
       "Bot pilot in **4 weeks**",
       "**26-page** S1-S4 ORM playbook",
-      "**2,044-URL / 11-language** SEO audit",
+      "**AI-accelerated** marketing & video ops",
     ],
     summary:
       "Split across building a **compliant Telegram Mini App for 7 APAC markets** and aligning **CRM, Compliance, Legal, IT, Data, and external agencies**.",
@@ -562,7 +562,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         points: [
           "**7-market APAC & ORM:** Delivered the APAC launch plan, weekly competitions, and a **26-page S1-S4 Online Reputation Management playbook**.",
           "**3-layer attribution spec:** Aligned Marketing, Data, and CRM around one shared **UTM and client-ID architecture** (paid, web, CRM, Telegram).",
-          "**Agency QA & video ops:** Audited **2,044 URLs across 11 languages** for SEO/GEO accuracy, advised on **rebrand IA**, and built a **Remotion + ElevenLabs** video workflow.",
+          "**AI workflows, agencies & rebrand:** Reviewed external **ORM and SEO agencies**, supported **rebrand direction and 11-language site structure**, and integrated **AI + Remotion video workflows** for faster execution.",
         ],
       },
     ],
@@ -573,7 +573,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       { name: "IT & Security", scope: "Telegram bot rollout, environment reviews & internal access checks" },
       { name: "Data", scope: "3-layer attribution model uniting Paid, Web, CRM & Telegram IDs" },
       { name: "Product & Brand", scope: "Copy-trading Mini App UX, KOL entry flows & rebrand site IA" },
-      { name: "External Agencies", scope: "ORM & technical SEO vendor audits (2,044 URLs, 11 languages)" },
+      { name: "External Agencies", scope: "ORM & SEO vendor reviews, compliance QA & agency feedback" },
       { name: "Regional Marketing", scope: "7-market APAC plans, weekly draws & Remotion video automation" },
     ],
     highlights: [],
@@ -872,16 +872,16 @@ export const PROOF_CARDS: ProofCard[] = [
   {
     id: "proof-seo-video",
     category: "Brand, SEO & video",
-    title: "Technical SEO, Aya docs & Remotion video pipelines",
-    subtitle: "2,044-URL SEO audit · 11 languages · Remotion + ElevenLabs",
+    title: "AI marketing workflows, agency SEO reviews & docs",
+    subtitle: "Agency SEO & GEO reviews · Rebrand direction · Remotion + ElevenLabs",
     image: "./images/parallel-kuma-docs.png",
     imageAlt: "Protocol documentation portal maintained during the Mimo Capital ecosystem tenure",
     imageAspect: "landscape",
     imageWidth: 1428,
     imageHeight: 900,
     detail:
-      "Audited **2,044 URLs across 11 languages** alongside GEO compliance checks, authored Aya **GitBook onboarding docs**, and shipped an unattended **Remotion + ElevenLabs + ffmpeg** video pipeline.",
-    metrics: ["2,044 URLs audited", "11 languages", "Remotion + ffmpeg"],
+      "Reviewed external **SEO and ORM agencies** for compliance and GEO accuracy, supported **rebrand direction across 11 languages**, authored Aya **GitBook onboarding docs**, and integrated an unattended **Remotion + ElevenLabs + ffmpeg** video pipeline to move faster.",
+    metrics: ["AI marketing workflows", "SEO & agency reviews", "Remotion + ffmpeg"],
     links: [
       { label: "Parallel Docs", href: "https://docs.parallel.best/" },
       { label: "Mimo Labs", href: "https://www.mimo.capital/" },
@@ -900,7 +900,7 @@ export const TIMELINE_ITEMS: TimelineEntry[] = [
       "Split across building a **compliant Telegram Mini App for 7 APAC markets** and driving **cross-functional marketing, Online Reputation Management, attribution, and agency reviews**.",
     bullets: [
       "**Telegram Bot & Copy-Trading Mini App:** Shipped pilot in **4 weeks** with account linking, KOL entry paths, leaderboards, draws, and **Legal/Compliance** checks across **8 locales**.",
-      "**Cross-Functional & Agency Ops:** Aligned Marketing, Data, and CRM on a **3-layer attribution spec**, wrote the **26-page S1-S4 ORM playbook**, audited **2,044 SEO URLs (11 languages)**, and built a **Remotion** video pipeline.",
+      "**Cross-Functional, Agencies & AI Ops:** Aligned Marketing, Data, and CRM on a **3-layer attribution spec**, set up the **S1-S4 ORM playbook**, reviewed external **SEO/ORM agencies**, supported **rebrand direction**, and integrated **AI + Remotion** workflows to speed up execution.",
     ],
   },
   {
