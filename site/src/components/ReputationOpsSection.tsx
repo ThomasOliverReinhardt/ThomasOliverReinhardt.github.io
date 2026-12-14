@@ -1,117 +1,196 @@
-import { ShieldCheck } from "lucide-react";
-import { REPUTATION_SYSTEM, VOICE_STANDARD_EXAMPLE } from "../data/portfolio";
+import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { ORM_TIERS, REPUTATION_SYSTEM, VOICE_STANDARD_EXAMPLE } from "../data/portfolio";
 import { ProofSchematic } from "./SystemsDiagram";
 
+const EASE_OUT = [0.23, 1, 0.32, 1] as const;
+
 export function ReputationOpsSection() {
+  const [voiceMode, setVoiceMode] = useState<"human" | "corporate">("human");
+
   return (
-    <section id="reputation" className="border-b border-[#E2DDD3] bg-[#EFECE5] py-16 sm:py-24">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <p className="font-mono text-xs uppercase tracking-wider text-[#BE381B]">
-              Reputation, crisis &amp; Voice of Customer
-            </p>
-            <h2 className="mt-3 text-3xl font-bold leading-tight text-[#111315] sm:text-4xl lg:text-5xl">
-              How I run community presence when brand trust is on the line.
+    <section id="reputation" className="border-b border-black/10 bg-[#F5F6F8] py-20 text-[#0E1117] sm:py-28">
+      <div className="mx-auto max-w-[88rem] px-5 sm:px-10">
+        {/* Top 12-col sticky editorial spread + redacted S1-S4 governance artifact */}
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:sticky lg:top-24 lg:col-span-5 lg:self-start">
+            <h2 className="text-3xl font-bold leading-[1.03] text-[#0E1117] sm:text-5xl lg:text-[3.5rem]">
+              When brand trust is on the line.
             </h2>
-          </div>
-          <div className="lg:col-span-5">
-            <p className="text-sm leading-6 text-[#4C5258] sm:text-base sm:leading-7">
-              Early-warning monitoring across Reddit, Discord, app reviews, and AI search, paired with S1-S4
-              escalation playbooks, direct replies, and closed loops back into Product.
+            <p className="mt-5 max-w-[50ch] text-base leading-7 text-[#525866]">
+              Early-warning monitoring across Reddit, Discord, app reviews, and AI search, paired with S1-S4 escalation rules, plain human replies, and closed loops back into Product.
             </p>
-          </div>
-        </div>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {REPUTATION_SYSTEM.map((pillar) => (
-            <article
-              key={pillar.index}
-              className="flex flex-col rounded-lg border border-[#DCD6CA] bg-white p-6 transition-transform hover:-translate-y-0.5"
-            >
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-xs font-semibold text-[#BE381B]">{pillar.index}</span>
-                <span className="font-mono text-[10px] text-[#5C636A]">
-                  Stage {pillar.index}
-                </span>
+            <div className="mt-8 overflow-hidden rounded-xl border border-black/10 bg-[#0A0B0E] text-white">
+              <div className="flex items-center justify-between border-b border-white/10 px-5 py-3">
+                <span className="text-xs font-semibold text-white">Escalation matrix</span>
+                <span className="font-mono text-[11px] text-[#9CA3B2]">26-page ORM playbook</span>
               </div>
-              <h3 className="mt-4 text-xl font-bold text-[#111315]">{pillar.title}</h3>
-              <p className="mt-1.5 font-mono text-[11px] text-[#1C6B52]">{pillar.tag}</p>
-              <p className="mt-3 text-sm leading-6 text-[#4C5258]">{pillar.description}</p>
-              <ul className="mt-5 space-y-2.5 border-t border-[#ECE7DD] pt-4">
-                {pillar.practices.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-xs leading-5 text-[#2F3439]">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1C6B52]" aria-hidden="true" />
-                    <span>{item}</span>
-                  </li>
+              <div className="divide-y divide-white/10">
+                {ORM_TIERS.map((row) => (
+                  <div key={row.tier} className="grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-3 px-5 py-3.5">
+                    <span className="font-mono text-xs font-semibold text-[#6B96FF] tabular-nums">
+                      {row.tier}
+                    </span>
+                    <div>
+                      <div className="text-sm font-medium text-white">{row.scope}</div>
+                      <div className="mt-0.5 text-xs text-[#9CA3B2]">{row.owners}</div>
+                    </div>
+                    <span className="font-mono text-[11px] text-[#D1D5DB] tabular-nums">{row.sla}</span>
+                  </div>
                 ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-
-        <div className="mt-8 rounded-lg border border-[#DCD6CA] bg-white p-6 sm:p-8">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E2DDD3] pb-4">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-wider text-[#BE381B]">
-                {VOICE_STANDARD_EXAMPLE.eyebrow}
-              </p>
-              <p className="mt-1 text-sm text-[#4C5258]">{VOICE_STANDARD_EXAMPLE.scenario}</p>
-            </div>
-          </div>
-
-          <div className="mt-5 grid gap-4 lg:grid-cols-2">
-            <div className="rounded-lg border border-[#E2DDD3] bg-[#FAF8F4] p-5">
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#5C636A]">
-                {VOICE_STANDARD_EXAMPLE.templateLabel}
-              </span>
-              <p className="mt-2.5 text-sm leading-6 text-[#4C5258]">
-                "{VOICE_STANDARD_EXAMPLE.templateCopy}"
-              </p>
-            </div>
-            <div className="rounded-lg border border-[#1C6B52]/40 bg-[#F3FAF7] p-5">
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#1C6B52]">
-                {VOICE_STANDARD_EXAMPLE.humanLabel}
-              </span>
-              <p className="mt-2.5 text-sm font-medium leading-6 text-[#111315]">
-                "{VOICE_STANDARD_EXAMPLE.humanCopy}"
-              </p>
-              <p className="mt-3 border-t border-[#1C6B52]/20 pt-2.5 font-mono text-[11px] text-[#1C6B52]">
-                {VOICE_STANDARD_EXAMPLE.why}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-8 overflow-hidden rounded-lg border border-[#2A3036] bg-[#111315] text-[#F7F5F0]">
-          <div className="grid items-stretch gap-6 lg:grid-cols-12">
-            <div className="p-6 sm:p-8 lg:col-span-6">
-              <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#34D399]">
-                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                Advisory &amp; tooling · Reddit AI source-layer
               </div>
-              <h3 className="mt-3 text-2xl font-bold text-white sm:text-3xl">
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="divide-y divide-black/10 border-t border-black/15">
+              {REPUTATION_SYSTEM.map((pillar) => (
+                <article key={pillar.index} className="py-8 first:pt-6">
+                  <div className="flex items-baseline gap-3">
+                    <span className="font-mono text-xs font-medium text-[#1644D6] tabular-nums">
+                      {pillar.index}
+                    </span>
+                    <h3 className="text-2xl font-bold text-[#0E1117]">{pillar.title}</h3>
+                  </div>
+
+                  <p className="mt-3 max-w-[62ch] text-base font-medium leading-7 text-[#0E1117]">
+                    {pillar.description}
+                  </p>
+
+                  <ul className="mt-5 max-w-[68ch] space-y-2.5">
+                    {pillar.practices.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5 text-sm leading-6 text-[#525866] sm:text-base">
+                        <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1644D6]" aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Interactive Voice Standard Switcher (Motion layoutId toggle) */}
+        <div className="mt-16 border-t border-black/15 pt-12">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-5">
+              <h3 className="text-2xl font-bold text-[#0E1117] sm:text-3xl">Response standard</h3>
+              <p className="mt-3 max-w-[48ch] text-sm leading-6 text-[#525866] sm:text-base">
+                {VOICE_STANDARD_EXAMPLE.scenario}
+              </p>
+
+              <div
+                role="group"
+                aria-label="Compare corporate template reply against plain-spoken response standard"
+                className="mt-6 inline-flex rounded-[10px] border border-black/10 bg-white p-1"
+              >
+                <button
+                  type="button"
+                  aria-pressed={voiceMode === "human"}
+                  onClick={() => setVoiceMode("human")}
+                  className={`relative rounded-[6px] px-3.5 py-2 text-xs font-semibold transition-colors ${
+                    voiceMode === "human" ? "text-white" : "text-[#525866] hover:text-[#0E1117]"
+                  }`}
+                >
+                  {voiceMode === "human" ? (
+                    <motion.span
+                      layoutId="voice-mode-pill"
+                      transition={{ type: "spring", duration: 0.35, bounce: 0 }}
+                      className="absolute inset-0 rounded-[6px] bg-[#0F6A51]"
+                      aria-hidden="true"
+                    />
+                  ) : null}
+                  <span className="relative z-10">{VOICE_STANDARD_EXAMPLE.humanLabel}</span>
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={voiceMode === "corporate"}
+                  onClick={() => setVoiceMode("corporate")}
+                  className={`relative rounded-[6px] px-3.5 py-2 text-xs font-semibold transition-colors ${
+                    voiceMode === "corporate" ? "text-white" : "text-[#525866] hover:text-[#0E1117]"
+                  }`}
+                >
+                  {voiceMode === "corporate" ? (
+                    <motion.span
+                      layoutId="voice-mode-pill"
+                      transition={{ type: "spring", duration: 0.35, bounce: 0 }}
+                      className="absolute inset-0 rounded-[6px] bg-[#0E1117]"
+                      aria-hidden="true"
+                    />
+                  ) : null}
+                  <span className="relative z-10">{VOICE_STANDARD_EXAMPLE.templateLabel}</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7">
+              <AnimatePresence mode="wait">
+                {voiceMode === "human" ? (
+                  <motion.div
+                    key="human"
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.2, ease: EASE_OUT }}
+                    className="rounded-xl border border-[#0F6A51]/30 bg-white p-6 sm:p-8"
+                  >
+                    <p className="text-xs font-semibold text-[#0F6A51]">
+                      {VOICE_STANDARD_EXAMPLE.humanLabel}
+                    </p>
+                    <p className="mt-4 text-lg font-medium leading-8 text-[#0E1117]">
+                      &ldquo;{VOICE_STANDARD_EXAMPLE.humanCopy}&rdquo;
+                    </p>
+                    <p className="mt-5 border-t border-black/10 pt-4 text-sm text-[#525866]">
+                      {VOICE_STANDARD_EXAMPLE.why}
+                    </p>
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="corporate"
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.2, ease: EASE_OUT }}
+                    className="rounded-xl border border-black/10 bg-white p-6 sm:p-8"
+                  >
+                    <p className="text-xs font-semibold text-[#525866]">
+                      {VOICE_STANDARD_EXAMPLE.templateLabel}
+                    </p>
+                    <p className="mt-4 text-lg leading-8 text-[#525866]">
+                      &ldquo;{VOICE_STANDARD_EXAMPLE.templateCopy}&rdquo;
+                    </p>
+                    <p className="mt-5 border-t border-black/10 pt-4 text-sm text-[#525866]">
+                      Vague apology, no timeframe, pushes the user into an unowned inbox.
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
+        </div>
+
+        {/* Reddit Source-Layer Architectural Band */}
+        <div className="mt-14 overflow-hidden rounded-2xl border border-black/10 bg-[#0A0B0E] text-white">
+          <div className="grid items-stretch lg:grid-cols-12">
+            <div className="p-7 sm:p-10 lg:col-span-6">
+              <h3 className="text-2xl font-bold leading-snug text-white sm:text-3xl">
                 A Reddit citation map for AI search, run with disclosed accounts only.
               </h3>
-              <p className="mt-4 text-sm leading-7 text-[#C4CCD4]">
-                For a financial services client, I built a TypeScript MCP server
-                (<code className="rounded bg-[#1E2329] px-1.5 py-0.5 font-mono text-xs text-[#F2A18E]">reddit-source-layer</code>)
-                that shows which Reddit threads AI engines cite (26k+ citations, 2,500+ URLs, 90+ topics) and where
-                the brand has no official answer. Every reply goes through a person and comes from a disclosed brand account.
+              <p className="mt-2 text-sm text-[#9CA3B2]">
+                Advisory and tooling for a financial services client
               </p>
-              <div className="mt-5 flex flex-wrap gap-2 font-mono text-[11px]">
-                <span className="rounded border border-[#2A3036] bg-[#191D21] px-2.5 py-1 text-white">
-                  26k+ AI citations audited
-                </span>
-                <span className="rounded border border-[#2A3036] bg-[#191D21] px-2.5 py-1 text-white">
-                  90+ topic clusters
-                </span>
-                <span className="rounded border border-[#1C6B52] bg-[#13221D] px-2.5 py-1 text-[#6EE7B7]">
-                  Disclosed accounts only
-                </span>
-              </div>
+              <p className="mt-5 max-w-[58ch] text-sm leading-7 text-[#D1D5DB] sm:text-base">
+                I built a TypeScript MCP server (
+                <code className="rounded bg-[#12141A] px-1.5 py-0.5 font-mono text-xs text-[#6B96FF]">
+                  reddit-source-layer
+                </code>
+                ) that shows which Reddit threads AI engines cite (26k+ citations, 2,500+ URLs, 90+ topics) and where the brand has no official answer. Every reply goes through a person and comes from a disclosed brand account.
+              </p>
             </div>
-            <div className="h-full border-t border-[#2A3036] lg:col-span-6 lg:border-l lg:border-t-0">
+
+            <div className="border-t border-white/10 lg:col-span-6 lg:border-l lg:border-t-0">
               <ProofSchematic kind="reddit-mcp" />
             </div>
           </div>

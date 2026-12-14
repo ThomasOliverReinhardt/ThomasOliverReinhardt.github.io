@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="12" fill="#111315" />
-  <text x="11" y="42" fill="#F7F5F0" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700" letter-spacing="-1">TR</text>
-  <circle cx="51" cy="40" r="4.5" fill="#D94625" />
+  <rect width="64" height="64" rx="12" fill="#0A0B0E"/>
+  <rect x="3" y="3" width="58" height="58" rx="9" stroke="#252A34" stroke-width="1.5"/>
+  <path d="M16 20H32V25H26.5V45H21.5V25H16V20Z" fill="#FFFFFF"/>
+  <path d="M34 20H43.5C47.5 20 50 22.4 50 26.2C50 29.1 48.4 31.2 45.7 32L50.5 45H45.2L41 32.8H39V45H34V20ZM39 24.5V28.8H43.1C44.5 28.8 45.3 27.9 45.3 26.6C45.3 25.3 44.5 24.5 43.1 24.5H39Z" fill="#6B96FF"/>
 </svg>

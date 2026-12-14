@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Check, Copy, FileText, Mail } from "lucide-react";
 import { SITE_META, TOOL_GROUPS } from "../data/portfolio";
 
@@ -16,27 +17,35 @@ export function ToolsAndContact() {
   }
 
   return (
-    <div className="bg-[#111315] text-[#F7F5F0]">
-      <section aria-labelledby="stack-heading" className="border-b border-[#2A3036] py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="max-w-3xl">
-            <p className="font-mono text-xs uppercase tracking-wider text-[#34D399]">
-              Tools &amp; operating stack
-            </p>
-            <h2 id="stack-heading" className="mt-3 text-3xl font-bold text-white sm:text-4xl">
-              Tools I&apos;ve used on real work.
-            </h2>
+    <div>
+      {/* Operating Stack Typography Index (Ice band) */}
+      <section aria-labelledby="stack-heading" className="border-b border-black/10 bg-[#F5F6F8] py-20 text-[#0E1117] sm:py-24">
+        <div className="mx-auto max-w-[88rem] px-5 sm:px-10">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <h2
+                id="stack-heading"
+                className="text-3xl font-bold leading-[1.03] text-[#0E1117] sm:text-5xl lg:text-[3.5rem]"
+              >
+                Tools I’ve used on real work.
+              </h2>
+            </div>
+            <div className="lg:col-span-5">
+              <p className="max-w-[52ch] text-base leading-7 text-[#525866]">
+                Production channels, analytics databases, compliance pipelines, and creative software across eight years.
+              </p>
+            </div>
           </div>
 
-          <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-8 border-t border-black/15 pt-8 sm:grid-cols-2 lg:grid-cols-4">
             {TOOL_GROUPS.map((group) => (
-              <div key={group.category} className="rounded-lg border border-[#2A3036] bg-[#191D21] p-5">
-                <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-[#F07B60]">
+              <div key={group.category}>
+                <h3 className="text-sm font-semibold text-[#0E1117]">
                   {group.category}
                 </h3>
-                <ul className="mt-4 space-y-2.5">
+                <ul className="mt-4 divide-y divide-black/10 border-t border-black/10">
                   {group.items.map((item) => (
-                    <li key={item} className="text-sm text-[#D1D5DB]">
+                    <li key={item} className="py-2.5 text-sm text-[#525866]">
                       {item}
                     </li>
                   ))}
@@ -47,165 +56,126 @@ export function ToolsAndContact() {
         </div>
       </section>
 
-      <section id="contact" className="py-16 sm:py-24">
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <p className="font-mono text-xs uppercase tracking-wider text-[#F07B60]">Contact</p>
-            <h2 className="mt-3 text-3xl font-bold leading-tight text-white sm:text-4xl">
-              Need someone who can step into the threads and build the system behind them?
-            </h2>
-            <p className="mt-4 text-sm leading-7 text-[#A7B0B9] sm:text-base">
-              Full EU and APAC coverage, splitting time between Germany and Manila. Open to senior remote
-              Community, Reputation, Growth, and Marketing Systems roles.
-            </p>
+      {/* Monumental Obsidian Closing Masthead */}
+      <section id="contact" className="bg-[#0A0B0E] py-20 text-white sm:py-28">
+        <div className="mx-auto max-w-[88rem] px-5 sm:px-10">
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <h2 className="font-editorial text-6xl leading-[0.95] text-white sm:text-8xl">
+                Let’s talk.
+              </h2>
+              <p className="mt-6 max-w-[54ch] text-base leading-7 text-[#9CA3B2] sm:text-lg">
+                Need someone who can step directly into tough public threads and also build the bots, analytics,
+                and compliance workflows behind them? Full EU and APAC coverage between Germany and Manila.
+              </p>
+            </div>
+
+            <div className="flex flex-col items-start gap-3 lg:col-span-5 lg:items-end">
+              <a
+                href={SITE_META.calendly}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="tactile-press inline-flex items-center gap-2 rounded-md bg-[#1644D6] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#1E52F0]"
+              >
+                Book a 30-minute call
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <span className="text-xs text-[#9CA3B2]">
+                EU &amp; APAC time slots · {SITE_META.languages}
+              </span>
+            </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
-            <div className="flex flex-col justify-between rounded-lg border border-[#2A3036] bg-[#191D21] p-5">
-              <div>
-                <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#34D399]">
-                  Direct email
-                </span>
-                <a
-                  href={`mailto:${SITE_META.email}`}
-                  className="mt-2.5 flex items-center gap-2 text-lg font-bold text-white hover:text-[#F07B60]"
-                >
-                  <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  Email me
-                </a>
-                <p className="mt-1 break-all font-mono text-xs text-[#A7B0B9]">{SITE_META.email}</p>
-              </div>
+          <div className="mt-14 grid divide-y divide-white/10 border-y border-white/10 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+            <div className="flex flex-col justify-end py-6 lg:col-span-5 lg:pr-8">
+              <a
+                href={`mailto:${SITE_META.email}`}
+                className="flex items-center gap-2 break-all text-lg font-semibold text-white transition-colors hover:text-[#6B96FF] sm:text-xl"
+              >
+                <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+                {SITE_META.email}
+              </a>
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="mt-4 inline-flex w-fit items-center gap-1.5 rounded border border-[#343B43] bg-[#111315] px-3 py-1.5 font-mono text-xs text-white transition-colors hover:border-[#F07B60]"
+                className="tactile-press mt-4 inline-flex w-fit items-center gap-2 rounded-md border border-white/15 bg-[#12141A] px-3.5 py-2 text-xs font-medium text-white hover:border-[#6B96FF]"
               >
-                {copied ? (
-                  <>
-                    <Check className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />
-                    Copied
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                    Copy address
-                  </>
-                )}
+                <AnimatePresence mode="wait" initial={false}>
+                  {copied ? (
+                    <motion.span
+                      key="copied"
+                      initial={{ opacity: 0, scale: 0.7 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.7 }}
+                      transition={{ duration: 0.18 }}
+                      className="inline-flex items-center gap-1.5 text-[#34D399]"
+                    >
+                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                      Copied
+                    </motion.span>
+                  ) : (
+                    <motion.span
+                      key="copy"
+                      initial={{ opacity: 0, scale: 0.7 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.7 }}
+                      transition={{ duration: 0.18 }}
+                      className="inline-flex items-center gap-1.5"
+                    >
+                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                      Copy address
+                    </motion.span>
+                  )}
+                </AnimatePresence>
               </button>
             </div>
 
             <a
-              href={SITE_META.calendly}
+              href={SITE_META.linkedin}
               target="_blank"
               rel="noreferrer noopener"
-              className="group flex flex-col justify-between rounded-lg border border-[#2A3036] bg-[#191D21] p-5 transition-colors hover:border-[#F07B60]"
+              className="group flex items-end py-6 lg:col-span-2 lg:px-6"
             >
-              <div>
-                <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#34D399]">
-                  Calendly
-                </span>
-                <span className="mt-2.5 block text-lg font-bold text-white group-hover:text-[#F07B60]">
-                  Book a 30-minute call
-                </span>
-                <span className="mt-1 block text-xs text-[#A7B0B9]">EU &amp; APAC time slots available</span>
-              </div>
-              <span className="mt-4 inline-flex items-center gap-1 font-mono text-xs text-white">
-                Open scheduler <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 text-base font-semibold text-white transition-colors group-hover:text-[#6B96FF]">
+                LinkedIn <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </span>
             </a>
 
-            <div className="flex flex-col justify-between rounded-lg border border-[#2A3036] bg-[#191D21] p-5">
-              <div>
-                <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#34D399]">
-                  LinkedIn &amp; GitHub
-                </span>
-                <a
-                  href={SITE_META.linkedin}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="mt-2.5 block text-lg font-bold text-white hover:text-[#F07B60]"
-                >
-                  View full profiles
-                </a>
-                <p className="mt-1 font-mono text-xs text-[#A7B0B9]">
-                  linkedin.com/in/thomasoliverreinhardt
-                </p>
-              </div>
-              <div className="mt-4 flex flex-wrap gap-2">
-                <a
-                  href={SITE_META.linkedin}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="inline-flex items-center gap-1 rounded border border-[#343B43] bg-[#111315] px-3 py-1.5 font-mono text-xs text-white transition-colors hover:border-[#F07B60]"
-                >
-                  LinkedIn <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-                <a
-                  href={SITE_META.github}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="inline-flex items-center gap-1 rounded border border-[#343B43] bg-[#111315] px-3 py-1.5 font-mono text-xs text-white transition-colors hover:border-[#F07B60]"
-                >
-                  GitHub <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-
-            <a
-              href={SITE_META.resumeHref}
-              className="group flex flex-col justify-between rounded-lg border border-[#2A3036] bg-[#191D21] p-5 transition-colors hover:border-[#F07B60]"
-            >
-              <div>
-                <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#34D399]">
-                  Resume
-                </span>
-                <span className="mt-2.5 flex items-center gap-2 text-lg font-bold text-white group-hover:text-[#F07B60]">
-                  <FileText className="h-4 w-4" aria-hidden="true" />
-                  Download CV PDF
-                </span>
-                <span className="mt-1 block text-xs text-[#A7B0B9]">
-                  Full role history, metrics, and deliverables
-                </span>
-              </div>
-              <span className="mt-4 inline-flex items-center gap-1 font-mono text-xs text-white">
-                Open PDF <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <footer className="border-t border-[#2A3036] py-8">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-5 text-xs text-[#8B9299] sm:flex-row sm:items-center sm:px-8">
-          <div className="flex items-center gap-3">
-            <span className="font-semibold text-white">{SITE_META.fullName}</span>
-            <span>·</span>
-            <span>Built with AI coding agents</span>
-          </div>
-          <div className="flex flex-wrap items-center gap-5 font-mono">
-            <a href={`mailto:${SITE_META.email}`} className="hover:text-white">
-              {SITE_META.email}
-            </a>
             <a
               href={SITE_META.github}
               target="_blank"
               rel="noreferrer noopener"
-              className="hover:text-white"
+              className="group flex items-end py-6 lg:col-span-2 lg:px-6"
             >
-              GitHub
+              <span className="inline-flex items-center gap-1.5 text-base font-semibold text-white transition-colors group-hover:text-[#6B96FF]">
+                GitHub <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </span>
             </a>
+
             <a
-              href={SITE_META.linkedin}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="hover:text-white"
+              href={SITE_META.resumeHref}
+              className="group flex items-end py-6 lg:col-span-3 lg:pl-6"
             >
-              LinkedIn
+              <span className="inline-flex items-center gap-2 text-base font-semibold text-white transition-colors group-hover:text-[#6B96FF]">
+                <FileText className="h-4 w-4" aria-hidden="true" />
+                Download CV PDF
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </span>
             </a>
-            <span>© 2026 {SITE_META.name}</span>
           </div>
+
+          <footer className="mt-10 flex flex-col items-start justify-between gap-4 text-xs text-[#9CA3B2] sm:flex-row sm:items-center">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+              <span className="font-semibold text-white">{SITE_META.fullName}</span>
+              <span aria-hidden="true">·</span>
+              <span>Germany &amp; Manila</span>
+              <span aria-hidden="true" className="hidden sm:inline">·</span>
+              <span className="w-full sm:w-auto">Built with AI coding agents</span>
+            </div>
+            <span>© 2026 {SITE_META.fullName}</span>
+          </footer>
         </div>
-      </footer>
+      </section>
     </div>
   );
 }

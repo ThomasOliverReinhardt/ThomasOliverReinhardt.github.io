@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import Lenis from "lenis";
+import { AnimatePresence, MotionConfig } from "motion/react";
 import { CapabilityMatrix } from "./components/CapabilityMatrix";
 import { CaseStudiesSection } from "./components/CaseStudiesSection";
 import { Header } from "./components/Header";
@@ -13,30 +15,82 @@ import type { CaseStudyId } from "./data/portfolio";
 export default function App() {
   const [activeStudy, setActiveStudy] = useState<CaseStudyId>("m4markets");
   const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
+  const lenisRef = useRef<Lenis | null>(null);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    const lenis = new Lenis({
+      duration: 1.05,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+    lenisRef.current = lenis;
+
+    let rafId = 0;
+    function raf(time: number) {
+      lenis.raf(time);
+      rafId = window.requestAnimationFrame(raf);
+    }
+    rafId = window.requestAnimationFrame(raf);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!lenisRef.current) return;
+    if (lightbox) {
+      lenisRef.current.stop();
+    } else {
+      lenisRef.current.start();
+    }
+  }, [lightbox]);
+
+  const navigateToSection = useCallback((sectionId: string) => {
+    const el = document.getElementById(sectionId);
+    if (!el) return;
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (lenisRef.current && !prefersReduced) {
+      lenisRef.current.scrollTo(el, { offset: -64 });
+    } else {
+      el.scrollIntoView({ behavior: "auto" });
+    }
+  }, []);
 
   return (
-    <div className="min-h-screen bg-[#F7F5F0] text-[#111315]">
-      <Header />
-      <main>
-        <Hero onSelectStudy={setActiveStudy} />
-        <CapabilityMatrix onSelectStudy={setActiveStudy} />
-        <ReputationOpsSection />
-        <CaseStudiesSection
-          activeId={activeStudy}
-          onSelect={setActiveStudy}
-          onOpenLightbox={(src, alt) => setLightbox({ src, alt })}
-        />
-        <ProofArchiveSection onOpenLightbox={(src, alt) => setLightbox({ src, alt })} />
-        <TimelineSection />
-        <ToolsAndContact />
-      </main>
-      {lightbox ? (
-        <LightboxModal
-          src={lightbox.src}
-          alt={lightbox.alt}
-          onClose={() => setLightbox(null)}
-        />
-      ) : null}
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-[#0A0B0E] text-[#0E1117]">
+        <Header onNavigateTo={navigateToSection} />
+        <main>
+          <Hero onSelectStudy={setActiveStudy} onNavigateTo={navigateToSection} />
+          <CaseStudiesSection
+            activeId={activeStudy}
+            onSelect={setActiveStudy}
+            onOpenLightbox={(src, alt) => setLightbox({ src, alt })}
+          />
+          <CapabilityMatrix onSelectStudy={setActiveStudy} onNavigateTo={navigateToSection} />
+          <ReputationOpsSection />
+          <ProofArchiveSection onOpenLightbox={(src, alt) => setLightbox({ src, alt })} />
+          <TimelineSection />
+          <ToolsAndContact />
+        </main>
+        <AnimatePresence>
+          {lightbox ? (
+            <LightboxModal
+              key={lightbox.src}
+              src={lightbox.src}
+              alt={lightbox.alt}
+              onClose={() => setLightbox(null)}
+            />
+          ) : null}
+        </AnimatePresence>
+      </div>
+    </MotionConfig>
   );
 }

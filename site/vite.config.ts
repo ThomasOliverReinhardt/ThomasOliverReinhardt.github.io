@@ -15,6 +15,7 @@ const mimeTypes: Record<string, string> = {
   ".webp": "image/webp",
   ".svg": "image/svg+xml",
   ".pdf": "application/pdf",
+  ".woff2": "font/woff2",
 };
 
 function serveRootStaticAssets(): Plugin {
@@ -25,6 +26,7 @@ function serveRootStaticAssets(): Plugin {
         const cleanUrl = (req.url ?? "").split("?")[0];
         if (
           cleanUrl.startsWith("/images/") ||
+          cleanUrl.startsWith("/fonts/") ||
           cleanUrl === "/favicon.svg" ||
           cleanUrl === "/Thomas-Reinhardt-Resume.pdf"
         ) {
@@ -51,5 +53,10 @@ export default defineConfig({
     outDir: "dist",
     emptyOutDir: true,
     sourcemap: false,
+    rollupOptions: {
+      output: {
+        inlineDynamicImports: true,
+      },
+    },
   },
 });
