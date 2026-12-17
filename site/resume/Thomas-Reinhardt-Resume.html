@@ -6,7 +6,7 @@
     <style>
       @page {
         size: letter;
-        margin: 0.48in 0.78in 0.5in 0.78in;
+        margin: 0.76in 0.84in 0.62in 0.84in;
       }
 
       * {
@@ -20,27 +20,27 @@
         background: #ffffff;
         color: #000000;
         font-family: "Times New Roman", "Liberation Serif", Times, serif;
-        font-size: 10.1pt;
-        line-height: 1.25;
+        font-size: 10.5pt;
+        line-height: 1.28;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
 
       .doc-header {
         text-align: center;
-        margin-bottom: 11pt;
+        margin-bottom: 14pt;
       }
 
       .doc-name {
         font-size: 14pt;
         font-weight: 700;
         line-height: 1.2;
-        margin: 0 0 1pt 0;
+        margin: 0 0 3pt 0;
       }
 
       .doc-meta {
-        font-size: 10.6pt;
-        line-height: 1.24;
+        font-size: 10.5pt;
+        line-height: 1.32;
         margin: 0;
       }
 
@@ -52,11 +52,11 @@
       }
 
       h2.section-heading {
-        font-size: 10.6pt;
+        font-size: 10.5pt;
         font-weight: 700;
         color: #2e5697;
         letter-spacing: 0.015em;
-        margin: 10pt 0 3pt 0;
+        margin: 15pt 0 4pt 0;
         text-transform: uppercase;
       }
 
@@ -65,11 +65,15 @@
       }
 
       .summary-text {
-        margin-bottom: 8pt;
+        margin-bottom: 10pt;
       }
 
       .role-block {
-        margin-bottom: 22pt;
+        margin-bottom: 50pt;
+      }
+
+      .role-block:last-child {
+        margin-bottom: 0;
       }
 
       .role-header {
@@ -77,76 +81,92 @@
         justify-content: space-between;
         align-items: baseline;
         gap: 12pt;
-        margin-bottom: 2pt;
+        margin-bottom: 2.5pt;
       }
 
       .role-title {
-        font-size: 10.3pt;
-        line-height: 1.24;
+        font-size: 10.5pt;
+        line-height: 1.26;
       }
 
       .role-date {
         white-space: nowrap;
-        font-size: 10.1pt;
+        font-size: 10.5pt;
       }
 
       .role-lead {
-        margin-bottom: 3pt;
+        margin-bottom: 4pt;
       }
 
       ul.bullets {
-        margin: 1.5pt 0 0 0;
-        padding-left: 22pt;
+        margin: 2pt 0 0 0;
+        padding-left: 28pt;
         list-style-type: disc;
       }
 
       ul.bullets li {
-        margin: 0 0 2.5pt 0;
-        padding-left: 2.5pt;
+        margin: 0 0 3.5pt 0;
+        padding-left: 8pt;
       }
 
       .page-two-start {
         break-before: page;
         page-break-before: always;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 9.4in;
       }
 
-      .page-two-start ul.bullets li {
-        margin-bottom: 1.8pt;
+      .page-two-group h2.section-heading {
+        margin-top: 0;
+      }
+
+      .page-two-group .tenx-block {
+        margin: 12pt 0 0 0;
+      }
+
+      .page-two-group .product-block:last-child {
+        margin-bottom: 0;
       }
 
       .sub-group-title {
-        font-size: 10.6pt;
+        font-size: 10.5pt;
         font-weight: 700;
-        margin: 0 0 4pt 0;
+        margin: 0 0 8pt 0;
         padding-left: 0;
       }
 
       .sub-role {
-        padding-left: 16pt;
-        margin-bottom: 6pt;
+        padding-left: 18pt;
+        margin-bottom: 11pt;
       }
 
       .sub-role-title {
-        font-size: 10.3pt;
+        font-size: 10.5pt;
         font-weight: 700;
-        margin: 0 0 2pt 0;
+        margin: 0 0 3pt 0;
       }
 
       .sub-role ul.bullets {
-        padding-left: 18pt;
+        padding-left: 24pt;
+      }
+
+      .sub-role ul.bullets li {
+        margin-bottom: 3pt;
       }
 
       .tenx-block {
-        margin: 7pt 0 7pt 0;
+        margin: 13pt 0 14pt 0;
       }
 
       .product-block {
-        margin-bottom: 6pt;
+        margin-bottom: 10pt;
       }
 
       .competencies-text {
-        font-size: 9.8pt;
-        line-height: 1.28;
+        font-size: 10pt;
+        line-height: 1.32;
       }
     </style>
   </head>
@@ -155,8 +175,7 @@
       <h1 class="doc-name">Thomas Oliver Reinhardt</h1>
       <p class="doc-meta">German National | Manila, Philippines &amp; Windeck, Germany</p>
       <p class="doc-meta">
-        <a href="mailto:thomasoliverreinhardt@gmail.com">thomasoliverreinhardt@gmail.com</a>
-        <span> | </span>
+        <a href="mailto:thomasoliverreinhardt@gmail.com">thomasoliverreinhardt@gmail.com</a> |
         <a href="https://www.linkedin.com/in/thomasoliverreinhardt/">linkedin.com/in/thomasoliverreinhardt/</a>
       </p>
       <p class="doc-meta">
@@ -167,15 +186,13 @@
     <section>
       <h2 class="section-heading">SUMMARY</h2>
       <p class="summary-text">
-        <strong>AI-native community &amp; growth operator</strong> for skeptical, technical audiences,
-        in <strong>fintech, consumer apps &amp; Web3 since 2017</strong>. I build from a standing start:
-        a <strong>292k-user channel before product launch</strong>, <strong>161.8k X followers</strong>,
-        and bots, points, and leaderboards from scratch. Now spanning
-        <strong>cross-functional marketing, ORM, attribution, and agency reviews</strong> at a global
-        multi-asset broker. <strong>AI-fluent hands-on:</strong> I ship live apps, Telegram bots, ops
-        dashboards, and AI video pipelines myself with AI coding agents. I came up in the chats and on
-        official brand accounts: I know what makes users show up, stay, and come back, and I carry what
-        they say <strong>back to Product</strong>. German and English, remote.
+        <strong>Trust, partnerships, and growth lead</strong> with
+        <strong>8 years across regulated fintech, crypto, and consumer apps (EU + APAC)</strong>. I own
+        reputation and crisis comms, scale creator, KOL, and regional partner networks (<strong>292k+ pre-launch users</strong>,
+        <strong>7,000+ in-person event participants</strong>, <strong>161.8k X followers</strong>), and align Marketing, Data,
+        CRM, and agencies around clean attribution. <strong>AI-native, hands-on:</strong> I build AI workflows,
+        Telegram bots, and video pipelines myself, carrying <strong>Voice of Customer</strong> feedback from the chats
+        back to Product. Native German &amp; fluent English, remote.
       </p>
     </section>
 
@@ -188,44 +205,31 @@
           <div class="role-date">Aug 2026 - Present</div>
         </div>
         <p class="role-lead">
-          Hired to lead <strong>7-market APAC community strategy</strong> for a global multi-asset CFD broker,
-          expanding into a hands-on cross-functional marketing, product, and AI workflows role across
-          <strong>Marketing, CRM, Compliance, Legal, IT, Data, and external agencies</strong>.
+          Hired to lead <strong>7-market APAC community strategy</strong> for a regulated multi-asset CFD broker,
+          expanding across <strong>Marketing, CRM, Compliance, Legal, IT, Data, and external agencies</strong>.
         </p>
         <ul class="bullets">
           <li>
-            <strong>Telegram Bot &amp; Copy-Trading Mini App:</strong> Built a compliant
-            <strong>Telegram bot and social copy-trading Mini App pilot in 4 weeks</strong>
-            (<strong>Python/FastAPI + React/Cloudflare Workers</strong>) featuring
-            <strong>KOL/influencer entry paths</strong>, account linking, trader cards, competition
-            leaderboards, and provably fair draws (internal rollout).
+            Authored a <strong>26-page S1-S4 Online Reputation Management playbook</strong> bringing review-site
+            monitoring, escalation SLAs, and plain-spoken replies in-house with Legal and Compliance.
           </li>
           <li>
-            <strong>Campaign Visuals, Landing Page &amp; Banner Kit (Festive Quest):</strong> Stepped in
-            to close visual, UX, and front-end delivery gaps for an <strong>8-market APAC campaign</strong>:
-            recolored <strong>12 3D brand assets</strong>, built a single-source HTML generator outputting
-            <strong>12 banner sizes across 13 placements</strong>, refined the responsive WordPress
-            landing page (<strong>reward-first M4Coins copy</strong> and <strong>Mystery Gift Box</strong>
-            localization), and flagged a pre-launch timezone conflict.
+            Aligned <strong>Marketing, Data, and CRM</strong> on a unified <strong>3-layer attribution and UTM spec</strong>
+            connecting Paid, Web, CRM, and Telegram under one client ID, alongside a <strong>7-market APAC rollout strategy</strong>.
           </li>
           <li>
-            <strong>Online Reputation &amp; Crisis Ops:</strong> Authored a
-            <strong>26-page S1-S4 Online Reputation Management playbook</strong> to bring core monitoring,
-            review-site responses, and escalation SLAs in-house, keeping public replies clear, human, and
-            aligned with Legal &amp; Compliance.
+            Audited external <strong>ORM and SEO/GEO agencies</strong> for quality and accuracy, supported the
+            <strong>11-language rebrand structure</strong>, and built an automated <strong>AI + Remotion video pipeline</strong>.
           </li>
           <li>
-            <strong>Attribution &amp; Cross-Functional Alignment:</strong> Aligned
-            <strong>Marketing, Data, and CRM</strong> on a unified
-            <strong>3-layer attribution and UTM architecture</strong> connecting Paid, Web, CRM, and
-            Telegram under one client ID, alongside a <strong>7-market APAC rollout strategy</strong> and
-            weekly trader competitions.
+            Built a compliant <strong>Telegram bot and copy-trading Mini App pilot in 4 weeks</strong>
+            (<strong>FastAPI + React/Cloudflare Workers</strong>) with <strong>KOL entry paths</strong>, account
+            linking, and leaderboards (internal rollout).
           </li>
           <li>
-            <strong>AI Workflows, Rebrand &amp; Agency Reviews:</strong> Audited external
-            <strong>ORM and SEO/GEO agencies</strong> for quality and message accuracy, supported
-            <strong>rebrand direction and 11-language site structure</strong>, and integrated
-            <strong>AI + Remotion video automation</strong> to accelerate campaign execution.
+            Stepped in on an <strong>8-market APAC Festive Quest campaign</strong>, delivering
+            <strong>12 recolored 3D assets</strong>, a <strong>12-size / 13-placement banner generator</strong>,
+            and responsive WordPress landing page refinements.
           </li>
         </ul>
       </div>
@@ -233,165 +237,152 @@
       <div class="role-block">
         <div class="role-header">
           <div class="role-title"><strong>Growth &amp; Community Lead, Mimo Capital</strong> - Global Remote</div>
-          <div class="role-date">Sep 2019 &ndash; May 2026</div>
+          <div class="role-date">Sep 2019 - May 2026</div>
         </div>
         <p class="role-lead">
-          Grew from junior community manager to reporting directly to the VP of Growth, owning growth
-          across a multi-brand DeFi, RWA, and non-custodial wallet ecosystem.
+          Grew from junior community manager to reporting directly to the VP of Growth, owning trust, growth,
+          and community across a multi-brand DeFi, RWA, and wallet ecosystem.
         </p>
         <ul class="bullets">
           <li>
-            <strong>Closed the loop with Product:</strong> turned user feedback into actionable
-            <strong>Figma specs</strong>, directing developers and designers to ship critical UI/UX
-            improvements for live and pre-launch products. Grew ecosystem reach to
-            <strong>161.8k X followers</strong>, <strong>20k+ Telegram members</strong> at peak, and
-            supported products that reached an <strong>$80M TVL peak</strong>.
+            <strong>Led crisis communication</strong> through the TenX-to-Mimo rebrand, holding the community
+            together under public scrutiny while coordinating PR, Legal, and Support.
           </li>
           <li>
-            <strong>Led crisis communication</strong> efforts during the TenX-to-Mimo rebrand, holding a
-            brand-new community together under public scrutiny while managing
-            <strong>sentiment, retention and trust</strong>.
+            <strong>Managed a distributed team of 6</strong> (four local Community Managers, a Social Media Manager, and
+            a Designer) owning every official channel across X, Instagram, YouTube, Telegram, Discord, and Reddit.
           </li>
           <li>
-            <strong>Managed a distributed team of 6</strong> across all brands, owning every acquisition
-            and community channel: X, Instagram, YouTube, Telegram, Discord, and Reddit. The team
-            included four local Community Managers, a Social Media Manager, and a Designer.
+            Ran the loop from <strong>Voice of Customer to Product</strong>: reported on sentiment and engagement,
+            turning recurring user friction into actionable <strong>Figma specs</strong> for developers and designers to ship.
+          </li>
+          <li>
+            Grew ecosystem reach to <strong>161.8k X followers</strong> and <strong>20k+ Telegram members</strong> at
+            peak, and supported products that reached <strong>$80M in peak DeFi TVL</strong>.
           </li>
         </ul>
       </div>
     </section>
 
     <section class="page-two-start">
-      <div class="sub-group-title">Projects &amp; Brands Managed Under Mimo Capital</div>
+      <div class="page-two-group">
+        <div class="sub-group-title">Projects &amp; Brands Managed Under Mimo Capital</div>
 
-      <div class="sub-role">
-        <div class="sub-role-title">Growth &amp; Community, Aya (Pre-Launch)</div>
-        <ul class="bullets">
-          <li>
-            Built a <strong>292k-user acquisition channel</strong> from zero before product launch. Scoped
-            the build, hired and managed the developer, and shipped a Telegram mini-game collection that
-            hit 292k users and 15k active players pre-launch.
-          </li>
-          <li>
-            Built AyaCommunity as a separate <strong>growth engine</strong> with local communities,
-            managers, and events across India, Indonesia, Vietnam, and the Philippines.
-          </li>
-        </ul>
-      </div>
-
-      <div class="sub-role">
-        <div class="sub-role-title">Partnerships, Events &amp; Community ONE OF US .fit</div>
-        <ul class="bullets">
-          <li>
-            Built and ran <strong>community, social, and ops</strong> for a global fitness-crypto brand.
-            Drove <strong>7,000+ event participants</strong> in 2025 and maintained a Telegram community
-            of <strong>2,500+ active members</strong>.
-          </li>
-          <li>
-            Kept conversations with <strong>partners</strong> and <strong>KOLs</strong> going and managed
-            communication with them for social media and media assets.
-          </li>
-        </ul>
-      </div>
-
-      <div class="sub-role">
-        <div class="sub-role-title">Growth, Community &amp; Support, Parallel &amp; Kuma (RWA)</div>
-        <ul class="bullets">
-          <li>
-            Scoped and shipped a <strong>Discord raffle and points bot</strong> end-to-end with no
-            existing playbook. Ran over <strong>100 engagement raids</strong> across
-            <strong>multiple brand accounts</strong>, increasing per-post interactions by more than
-            <strong>400%</strong> across both social media accounts.
-          </li>
-          <li>
-            <strong>Led growth, community, and support</strong> across Discord, Telegram, governance
-            forums, and social channels for two DeFi protocols.
-          </li>
-          <li>
-            Built governance forums and supported proposal management for both <strong>DAO</strong>s.
-          </li>
-          <li>
-            Built, grew and moderated communities at scale, including Kuma
-            (<strong>111.3k X followers, 5.3k Discord</strong>) and Parallel
-            (<strong>1.5k Discord, 3,079 Telegram</strong>).
-          </li>
-        </ul>
-      </div>
-
-      <div class="tenx-block">
-        <div class="role-header">
-          <div class="role-title"><strong>Junior Community Manager, TenX (later rebranded to Mimo)</strong> - Remote</div>
-          <div class="role-date">Feb 2019 - Aug 2019</div>
+        <div class="sub-role">
+          <div class="sub-role-title">Aya (Pre-Launch) - Ecosystem Growth &amp; APAC Partnerships</div>
+          <ul class="bullets">
+            <li>
+              Built a <strong>292k-user acquisition channel</strong> before launch: scoped the build, managed the
+              developer, and turned BD partnerships into a Telegram mini-game collection with <strong>15k active players</strong>.
+            </li>
+            <li>
+              Built <strong>AyaCommunity</strong> across India, Indonesia, Vietnam, and the Philippines, recruiting and
+              managing local community leads and running ground ops in Manila.
+            </li>
+          </ul>
         </div>
-        <ul class="bullets">
-          <li>
-            Drove the TenX <strong>App Store rating from 3.3 to 4.6 in 2 weeks</strong> through a targeted
-            <strong>power-user campaign</strong>, tying five-star reviews to priority on the debit-card
-            waitlist.
-          </li>
-          <li>
-            Managed the international community for a crypto payments and wallet product, with
-            <strong>ownership</strong> of German-speaking users and localization across the app, website,
-            blog, FAQs, Onfido flows, and compliance content.
-          </li>
-        </ul>
-      </div>
 
-      <h2 class="section-heading">INDEPENDENT PRODUCTS (SOLO BUILDS)</h2>
+        <div class="sub-role">
+          <div class="sub-role-title">ONE OF US.fit - Partnerships, Creator/KOL Network &amp; In-Person Events</div>
+          <ul class="bullets">
+            <li>
+              Built and scaled <strong>in-person fitness activations, social, and Telegram</strong> for a global brand:
+              <strong>7,000+ event participants</strong> in 2025 and <strong>2,500+ active Telegram members</strong>.
+            </li>
+            <li>
+              Managed ongoing <strong>creator, KOL, and partner relationships</strong> across global Web3 conferences and
+              Philippines activations, owning social and media-asset coordination.
+            </li>
+          </ul>
+        </div>
 
-      <div class="product-block">
-        <div class="role-header">
-          <div class="role-title">
-            <strong>Founder &amp; Builder, Covesight</strong> (<a href="https://covesight.com">covesight.com</a>) - Web, iOS &amp; Android
+        <div class="sub-role">
+          <div class="sub-role-title">Parallel &amp; Kuma (DeFi &amp; RWA Protocols) - Trust, Governance &amp; Support</div>
+          <ul class="bullets">
+            <li>
+              Sole owner of public communications, DAO governance forums, and user support for ~5 years across
+              <strong>Kuma (111.3k X followers, 5.3k Discord)</strong> and <strong>Parallel (1.5k Discord, 3,079 Telegram)</strong>.
+            </li>
+            <li>
+              Traced stuck on-chain user transactions on block explorers for engineers, scoped and shipped a custom
+              <strong>Discord raffle and points bot</strong>, and led <strong>100+ campaigns</strong> lifting per-post interactions by <strong>400%+</strong>.
+            </li>
+          </ul>
+        </div>
+
+        <div class="tenx-block">
+          <div class="role-header">
+            <div class="role-title"><strong>Junior Community Manager, TenX (later rebranded to Mimo)</strong> - Remote</div>
+            <div class="role-date">Feb 2019 - Aug 2019</div>
           </div>
-          <div class="role-date">Jun 2026 - Present</div>
+          <ul class="bullets">
+            <li>
+              Drove the TenX App Store rating from 3.3 to 4.6 in 2 weeks through a targeted power-user campaign, tying five-star reviews to priority on the debit-card waitlist.
+            </li>
+            <li>
+              Led frontline crisis comms during a co-founder departure with PR and Legal (<strong>Sprinklr &amp; Hootsuite</strong>)
+              and owned German users and localization across app, web, FAQs, Onfido KYC, and compliance.
+            </li>
+          </ul>
         </div>
-        <ul class="bullets">
-          <li>
-            Built a live <strong>remote-job eligibility platform</strong> solo across <strong>Web, iOS, and Android</strong>,
-            running a Linux VPS pipeline scanning <strong>100k+ monthly jobs across 3,300+ hiring systems</strong>
-            with Cloudflare Workers/D1, Neon Postgres, and AI resume matching.
-          </li>
-          <li>
-            Ran structured <strong>Meta Ads AI UGC creative tests</strong> hitting <strong>$2.89 per Meta registration</strong>
-            (<strong>20.8% US/Canada signup rate</strong>), wired Meta CAPI &amp; Apple Search Ads, built an
-            <strong>8-source Ops Dashboard</strong> catching <strong>3.5x PostHog scraper inflation</strong>, and reached
-            <strong>8.5% AI search citations</strong> through technical SEO/AEO.
-          </li>
-        </ul>
       </div>
 
-      <div class="product-block">
-        <div class="role-header">
-          <div class="role-title">
-            <strong>Founder &amp; Builder, Milio</strong> (<a href="https://getmilio.app">getmilio.app</a>) - iOS App Store
+      <div class="page-two-group">
+        <h2 class="section-heading">SIDE PROJECTS</h2>
+
+        <div class="product-block">
+          <div class="role-header">
+            <div class="role-title">
+              <strong>Covesight</strong> (<a href="https://covesight.com">covesight.com</a>) - Solo side project
+            </div>
+            <div class="role-date">Jun 2026 - Present</div>
           </div>
-          <div class="role-date">Nov 2026 - Present</div>
+          <ul class="bullets">
+            <li>
+              Built solo across <strong>Web, iOS, and Android</strong> with AI coding agents to test paid growth, clean
+              analytics, and shipping end-to-end (scanning <strong>100k+ monthly jobs across 3,300+ hiring systems</strong>).
+            </li>
+            <li>
+              Built an <strong>8-source Ops Dashboard</strong> catching <strong>3.5x PostHog scraper inflation</strong>, ran
+              <strong>Meta Ads AI UGC tests</strong> (<strong>$2.89/reg</strong>, <strong>20.8% US/CA signup</strong>),
+              wired Meta CAPI &amp; Apple Search Ads, and hit <strong>8.5% AI citations</strong>.
+            </li>
+          </ul>
         </div>
-        <ul class="bullets">
-          <li>
-            Shipped a live encrypted <strong>iOS consumer app</strong> from concept to App Store in
-            <strong>under 1 month</strong>, guided by a <strong>65,010-review competitor study</strong> across
-            <strong>138 apps</strong> to remove surprise paywalls and guilt-driven streaks.
-          </li>
-          <li>
-            Localized App Store metadata across <strong>14 languages</strong>, produced a
-            <strong>73-second Blender + AI launch trailer</strong>, and built a custom Discord bot while
-            streamlining server channels from <strong>54 to 19</strong>.
-          </li>
-        </ul>
+
+        <div class="product-block">
+          <div class="role-header">
+            <div class="role-title">
+              <strong>Milio</strong> (<a href="https://getmilio.app">getmilio.app</a>) - Solo side project
+            </div>
+            <div class="role-date">Nov 2026 - Present</div>
+          </div>
+          <ul class="bullets">
+            <li>
+              Built a live encrypted <strong>iOS app</strong> solo in <strong>under 1 month</strong> to test review-driven
+              product research, analyzing <strong>65,010 competitor reviews</strong> across <strong>138 apps</strong> to
+              remove surprise paywalls and guilt streaks.
+            </li>
+            <li>
+              Localized App Store metadata across <strong>14 languages</strong>, produced a
+              <strong>73-second Blender + AI launch trailer</strong>, and built a custom Discord bot streamlining server
+              channels from <strong>54 to 19</strong>.
+            </li>
+          </ul>
+        </div>
       </div>
 
-      <h2 class="section-heading">CORE COMPETENCIES</h2>
-      <p class="competencies-text">
-        Online Reputation Management (ORM) &amp; Crisis Ops | Community Strategy &amp; Multi-Market Ops |
-        Voice of Customer &amp; Product Feedback Loops | Meta Ads (AI UGC Creative Testing &amp; CAPI) |
-        Apple Search Ads &amp; 14-Language ASO | Technical SEO, AEO/GEO &amp; Agency Audits | Marketing
-        Attribution &amp; PostHog Analytics (SQL) | Cross-Functional Alignment | Telegram Bots, Mini Apps
-        &amp; Web/iOS/Android Builds | AI Coding Agents &amp; Remotion Video Pipelines | Discord, Telegram,
-        X, Reddit &amp; App Store Ops | KOL Partnerships &amp; IRL Events | Team Leadership | Fintech, CFDs,
-        Consumer Apps &amp; Web3 | Native German &amp; Fluent English
-      </p>
+      <div class="page-two-group">
+        <h2 class="section-heading">CORE COMPETENCIES</h2>
+        <p class="competencies-text">
+          Online Reputation Management (ORM) &amp; S1-S4 Crisis Ops | Legal, Compliance &amp; PR Alignment |
+          Creator, KOL &amp; Regional Partnerships | In-Person Events &amp; APAC Hubs (EU + APAC) |
+          3-Layer Attribution &amp; PostHog SQL | External Agency Audits &amp; In-Housing |
+          AI Workflows &amp; Automation (Claude Code, Remotion, MCPs) | Voice of Customer to Product (Figma) |
+          Meta Ads (AI UGC &amp; CAPI), Apple Search Ads, 14-Language ASO &amp; SEO/AEO | Distributed Team Leadership |
+          Regulated Fintech, Crypto &amp; Consumer Apps | Native German &amp; Fluent English
+        </p>
+      </div>
     </section>
   </body>
 </html>

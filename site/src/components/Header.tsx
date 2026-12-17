@@ -7,8 +7,9 @@ interface HeaderProps {
 }
 
 const NAV_LINKS = [
+  { id: "capabilities", label: "Mandates" },
+  { id: "reputation", label: "Playbook" },
   { id: "work", label: "Work" },
-  { id: "capabilities", label: "Capabilities" },
   { id: "proof", label: "Proof" },
   { id: "timeline", label: "Chronology" },
 ];

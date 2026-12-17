@@ -12,7 +12,7 @@ import { ToolsAndContact } from "./components/ToolsAndContact";
 import type { CaseStudyId } from "./data/portfolio";
 
 export default function App() {
-  const [activeStudy, setActiveStudy] = useState<CaseStudyId>("covesight");
+  const [activeStudy, setActiveStudy] = useState<CaseStudyId>("m4markets");
   const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
   const [timelineExpanded, setTimelineExpanded] = useState(
     () => typeof window !== "undefined" && window.location.hash === "#timeline",
@@ -94,15 +94,15 @@ export default function App() {
         <Header onNavigateTo={navigateToSection} />
         <main>
           <Hero onSelectStudy={setActiveStudy} onNavigateTo={navigateToSection} />
-          <CaseStudiesSection
-            activeId={activeStudy}
-            onSelect={setActiveStudy}
-            onOpenLightbox={(src, alt) => setLightbox({ src, alt })}
-          />
           <CapabilityMatrix
             onSelectStudy={setActiveStudy}
             onNavigateTo={navigateToSection}
             onLayoutChange={syncLenisLayout}
+          />
+          <CaseStudiesSection
+            activeId={activeStudy}
+            onSelect={setActiveStudy}
+            onOpenLightbox={(src, alt) => setLightbox({ src, alt })}
           />
           <ProofArchiveSection onOpenLightbox={(src, alt) => setLightbox({ src, alt })} />
           <TimelineSection

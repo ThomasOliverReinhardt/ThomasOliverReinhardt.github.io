@@ -27,12 +27,13 @@ export function ToolsAndContact() {
                 id="stack-heading"
                 className="text-3xl font-bold leading-[1.03] text-[#0E1117] sm:text-5xl lg:text-[3.5rem]"
               >
-                Tools I’ve used on real work.
+                Systems &amp; tools used on real work.
               </h2>
             </div>
             <div className="lg:col-span-5">
               <p className="max-w-[52ch] text-base leading-7 text-[#525866]">
-                Production channels, analytics databases, compliance pipelines, and creative software across eight years.
+                Four pillars spanning trust governance, human distribution networks, measurement integrity, and
+                compliance-gated AI workflows.
               </p>
             </div>
           </div>
@@ -64,9 +65,12 @@ export function ToolsAndContact() {
               <h2 className="font-editorial text-6xl leading-[0.95] text-white sm:text-8xl">
                 Let’s talk.
               </h2>
-              <p className="mt-6 max-w-[54ch] text-base leading-7 text-[#9CA3B2] sm:text-lg">
-                Need someone who can step directly into tough public threads and also build the bots, analytics,
-                and compliance workflows behind them? Full EU and APAC coverage between Germany and Manila.
+              <p className="mt-6 max-w-[56ch] text-base leading-7 text-[#9CA3B2] sm:text-lg">
+                Looking for a senior lead across{" "}
+                <strong className="font-semibold text-white">Trust &amp; Reputation</strong>,{" "}
+                <strong className="font-semibold text-white">Partner &amp; Creator Growth</strong>, or{" "}
+                <strong className="font-semibold text-white">Cross-Functional Growth &amp; AI Ops</strong>? German
+                national with live EU and APAC coverage from Germany and Manila.
               </p>
             </div>
 
@@ -81,7 +85,7 @@ export function ToolsAndContact() {
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <span className="text-xs text-[#9CA3B2]">
-                EU &amp; APAC time slots · {SITE_META.languages}
+                EU &amp; APAC time slots · {SITE_META.languages} · German National
               </span>
             </div>
           </div>
@@ -170,7 +174,7 @@ export function ToolsAndContact() {
               <span aria-hidden="true">·</span>
               <span>Germany &amp; Manila</span>
               <span aria-hidden="true" className="hidden sm:inline">·</span>
-              <span className="w-full sm:w-auto">Built with AI coding agents</span>
+              <span className="w-full sm:w-auto">German National</span>
             </div>
             <span>© 2026 {SITE_META.fullName}</span>
           </footer>

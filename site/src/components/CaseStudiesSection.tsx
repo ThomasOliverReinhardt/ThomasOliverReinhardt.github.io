@@ -55,7 +55,8 @@ export function CaseStudiesSection({ activeId, onSelect, onOpenLightbox }: CaseS
           </div>
           <div className="lg:col-span-5">
             <p className="max-w-[52ch] text-base leading-7 text-[#525866]">
-              Strategy and daily execution, side by side. Select any build or operating role below to inspect the work.
+              Ordered by leadership leverage: regulated trust and attribution first, human distribution networks next,
+              and solo measurement labs as proof of execution.
             </p>
           </div>
         </div>
@@ -414,7 +415,7 @@ export function CaseStudiesSection({ activeId, onSelect, onOpenLightbox }: CaseS
                         Cross-functional teams coordinated
                       </h4>
                       <p className="text-xs text-[#525866] sm:text-sm">
-                        Direct day-to-day coordination across the Telegram bot, compliance, attribution, and marketing ops.
+                        Direct day-to-day coordination across ORM, attribution, agencies, compliance, and product.
                       </p>
                     </div>
                     <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

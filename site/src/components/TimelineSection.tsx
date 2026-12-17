@@ -29,8 +29,8 @@ export function TimelineSection({ expanded, onToggle }: TimelineSectionProps) {
           </div>
           <div className="lg:col-span-5">
             <p className="max-w-[52ch] text-base leading-7 text-[#525866]">
-              From a German industrial electronics apprenticeship to seven years across TenX and Mimo Capital,
-              regulated fintech at M4Markets, and two live solo software apps.
+              From a German industrial electronics apprenticeship to seven years leading trust and growth across TenX
+              and Mimo Capital, regulated fintech at M4Markets, and two measurement and Voice of Customer labs.
             </p>
           </div>
         </div>

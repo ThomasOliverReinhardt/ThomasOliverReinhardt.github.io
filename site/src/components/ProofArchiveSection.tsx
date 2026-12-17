@@ -10,18 +10,6 @@ interface ProofArchiveSectionProps {
   onOpenLightbox: (src: string, alt: string) => void;
 }
 
-function getMediaColSpanClass(aspect: ProofAspect): string {
-  if (aspect === "portrait") return "sm:col-span-4 lg:col-span-3";
-  if (aspect === "square") return "sm:col-span-4 lg:col-span-4";
-  return "sm:col-span-5 lg:col-span-5";
-}
-
-function getCopyColSpanClass(aspect: ProofAspect): string {
-  if (aspect === "portrait") return "sm:col-span-8 lg:col-span-9";
-  if (aspect === "square") return "sm:col-span-8 lg:col-span-8";
-  return "sm:col-span-7 lg:col-span-7";
-}
-
 function getFrameMaxWidthClass(aspect: ProofAspect, isTenx: boolean): string {
   if (isTenx) return "max-w-[360px] bg-white";
   if (aspect === "portrait") return "max-w-[230px] bg-[#12141A]";
@@ -108,7 +96,7 @@ export function ProofArchiveSection({ onOpenLightbox }: ProofArchiveSectionProps
                 key={card.id}
                 className="grid items-start gap-6 py-7 sm:grid-cols-12 sm:gap-8 sm:py-8"
               >
-                <div className={getMediaColSpanClass(card.imageAspect)}>
+                <div className="sm:col-span-5 lg:col-span-5">
                   {card.videos && card.videos.length > 0 ? (
                     <div className="grid grid-cols-2 gap-3">
                       {card.videos.map((vid) => (
@@ -158,7 +146,7 @@ export function ProofArchiveSection({ onOpenLightbox }: ProofArchiveSectionProps
                   )}
                 </div>
 
-                <div className={`${getCopyColSpanClass(card.imageAspect)} flex flex-col`}>
+                <div className="flex flex-col sm:col-span-7 lg:col-span-7">
                   <h3 className="text-xl font-bold leading-snug text-[#0E1117] sm:text-2xl">
                     {card.title}
                   </h3>

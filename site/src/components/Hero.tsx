@@ -12,10 +12,10 @@ interface HeroProps {
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
 const LEDGER_LINKS: { id: CaseStudyId; title: string; metric: string }[] = [
-  { id: "covesight", title: "Covesight", metric: "Web/iOS/Android + Meta AI UGC ads" },
-  { id: "m4markets", title: "M4Markets", metric: "7-market APAC strategy & Mini App" },
-  { id: "mimo", title: "Parallel & Kuma", metric: "$80M peak DeFi TVL · 161.8k X followers" },
-  { id: "mimo", title: "TenX", metric: "3.3 to 4.6 App Store lift in 2 wks" },
+  { id: "m4markets", title: "M4Markets", metric: "In-house ORM, attribution & AI ops" },
+  { id: "mimo", title: "Mimo & TenX", metric: "Crisis comms, $80M TVL & 3.3 to 4.6" },
+  { id: "aya", title: "Aya & ONE OF US.fit", metric: "292k users · 4 APAC hubs · 7,000+ live" },
+  { id: "mimo", title: "Parallel & Kuma", metric: "Technical audiences · DeFi & support" },
 ];
 
 export function Hero({ onSelectStudy, onNavigateTo }: HeroProps) {
@@ -28,12 +28,12 @@ export function Hero({ onSelectStudy, onNavigateTo }: HeroProps) {
   });
 
   // Multi-plane scroll parallax gated properly under reduced motion
-  const watermarkX = useTransform(scrollYProgress, [0, 1], [0, prefersReduced ? 0 : -32]);
-  const watermarkY = useTransform(scrollYProgress, [0, 1], [0, prefersReduced ? 0 : 60]);
+  const watermarkX = useTransform(scrollYProgress, [0, 1], [0, prefersReduced ? 0 : -24]);
+  const watermarkY = useTransform(scrollYProgress, [0, 1], [0, prefersReduced ? 0 : 48]);
   const portraitY = useTransform(scrollYProgress, [0, 1], [0, prefersReduced ? 0 : 24]);
   const portraitScale = useTransform(scrollYProgress, [0, 1], [1, prefersReduced ? 1 : 1.03]);
 
-  // Subtle fine-pointer displacement on subject only (no static radial gradient glow)
+  // Subtle fine-pointer displacement on subject only
   const pointerX = useMotionValue(0.5);
   const pointerY = useMotionValue(0.5);
   const smoothX = useSpring(pointerX, { stiffness: 90, damping: 24 });
@@ -62,25 +62,27 @@ export function Hero({ onSelectStudy, onNavigateTo }: HeroProps) {
       onMouseMove={handlePointerMove}
       className="relative flex min-h-[calc(100dvh-var(--header-h))] flex-col justify-between overflow-hidden border-b border-white/10 bg-[#0A0B0E] text-white"
     >
-      {/* Plane 2 (Desktop): Monumental watermark cropping cleanly behind Thomas & above bottom ledger */}
+      {/* Plane 2 (Desktop): Left-anchored watermark sized cleanly clear of Thomas's cutout */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-[4.75rem] hidden overflow-hidden select-none lg:block"
+        className="pointer-events-none absolute inset-x-0 bottom-[5.15rem] hidden overflow-hidden select-none lg:block"
       >
-        <motion.div
-          style={{ x: watermarkX, y: watermarkY }}
-          className="whitespace-nowrap pl-10 font-sans text-[clamp(6rem,12.2vw,11rem)] font-bold leading-[0.82] tracking-[-0.04em] text-white/[0.045]"
-        >
-          REINHARDT
-        </motion.div>
+        <div className="mx-auto max-w-[88rem] px-10">
+          <motion.div
+            style={{ x: watermarkX, y: watermarkY }}
+            className="whitespace-nowrap font-sans text-[clamp(2.9rem,4.7vw,4.35rem)] font-bold leading-[0.88] tracking-[-0.035em] text-white/[0.06]"
+          >
+            REINHARDT
+          </motion.div>
+        </div>
       </div>
 
       {/* Main compositional stage */}
       <div className="relative mx-auto flex w-full max-w-[88rem] flex-1 flex-col justify-between px-5 pt-8 sm:px-10 sm:pt-12 lg:pt-14">
         <div className="grid flex-1 items-end gap-8 lg:grid-cols-12 lg:gap-8">
-          {/* Plane 4: Editorial Typography & CTAs (First on both Desktop & Mobile so CTA sits above 390px fold) */}
-          <div className="relative z-20 pb-6 lg:col-span-7 lg:self-center lg:pb-14">
-            <h1 className="text-[clamp(2.55rem,5.2vw,5.1rem)] font-bold leading-[1.05] tracking-[-0.035em] text-white">
+          {/* Plane 4: Editorial Typography & CTAs */}
+          <div className="relative z-20 pb-6 lg:col-span-7 lg:self-center lg:pb-16">
+            <h1 className="text-[clamp(1.95rem,3.8vw,3.65rem)] font-bold leading-[1.06] tracking-[-0.035em] text-white">
               <span className="block overflow-hidden pb-[0.12em] -mb-[0.12em]">
                 <motion.span
                   initial={prefersReduced ? false : { y: "100%", opacity: 0 }}
@@ -88,7 +90,7 @@ export function Hero({ onSelectStudy, onNavigateTo }: HeroProps) {
                   transition={{ duration: 0.42, ease: EASE_OUT }}
                   className="block"
                 >
-                  Strategy, community &amp; growth.
+                  Trust, partnerships &amp; growth.
                 </motion.span>
               </span>
               <span className="block overflow-hidden pb-[0.12em] -mb-[0.12em]">
@@ -98,7 +100,7 @@ export function Hero({ onSelectStudy, onNavigateTo }: HeroProps) {
                   transition={{ duration: 0.46, delay: 0.08, ease: EASE_OUT }}
                   className="font-editorial block font-normal leading-[1.03] tracking-[-0.015em] text-[#E5E7EE]"
                 >
-                  Built and run hands-on.
+                  Owned when the stakes are real.
                 </motion.span>
               </span>
             </h1>
@@ -107,16 +109,25 @@ export function Hero({ onSelectStudy, onNavigateTo }: HeroProps) {
               initial={prefersReduced ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.38, delay: 0.14, ease: EASE_OUT }}
-              className="mt-5 max-w-[54ch] text-base leading-7 text-[#B4BCCB] sm:mt-7 sm:text-lg sm:leading-8"
+              className="mt-5 max-w-[56ch] text-base leading-7 text-[#B4BCCB] sm:mt-6 sm:text-lg sm:leading-8"
             >
               <RichText text={HERO_CONTENT.subhead} strongClassName="font-semibold text-white" />
+            </motion.p>
+
+            <motion.p
+              initial={prefersReduced ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.38, delay: 0.17, ease: EASE_OUT }}
+              className="mt-4 inline-block border-l-2 border-[#6B96FF] pl-3 font-mono text-xs leading-6 text-[#9CA3B2]"
+            >
+              {HERO_CONTENT.availability}
             </motion.p>
 
             <motion.div
               initial={prefersReduced ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.38, delay: 0.2, ease: EASE_OUT }}
-              className="mt-7 flex flex-wrap items-center gap-6"
+              className="mt-7 flex flex-wrap items-center gap-4 sm:gap-5"
             >
               <a
                 href="#work"
@@ -151,7 +162,7 @@ export function Hero({ onSelectStudy, onNavigateTo }: HeroProps) {
             </div>
           </div>
 
-          {/* Plane 3: Desktop Transparent Cutout (outer entrance wrapper separated from scroll/pointer inner motion) */}
+          {/* Plane 3: Desktop Transparent Cutout */}
           <motion.div
             initial={prefersReduced ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -169,7 +180,7 @@ export function Hero({ onSelectStudy, onNavigateTo }: HeroProps) {
             >
               <img
                 src={EDITORIAL_ASSETS.heroCutout}
-                alt="Thomas Oliver Reinhardt, Community Engagement Lead and builder"
+                alt="Thomas Oliver Reinhardt, Trust, Partnerships and Cross-Functional Growth Lead"
                 width={1050}
                 height={1400}
                 decoding="async"
@@ -183,7 +194,7 @@ export function Hero({ onSelectStudy, onNavigateTo }: HeroProps) {
           </motion.div>
         </div>
 
-        {/* Architectural Bottom Index Strip (solid obsidian masks watermark foot cleanly) */}
+        {/* Architectural Bottom Index Strip */}
         <div className="relative z-20 border-t border-white/10 bg-[#0A0B0E] py-5">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
             {LEDGER_LINKS.map((item) => (
