@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { CAREER, LINKS } from "../content";
+import { CAREER, HIRE, LINKS } from "../content";
 
 export function Quote() {
   return (
@@ -20,13 +20,39 @@ export function Quote() {
   );
 }
 
+export function Hire() {
+  return (
+    <section className="hire" aria-labelledby="hire-title">
+      <div className="hire-head">
+        <div>
+          <h2 id="hire-title">
+            What you’d <span className="serif">hire me for</span>
+          </h2>
+          <p>I’m the best fit where community sits close to growth and product, not off in its own lane.</p>
+        </div>
+        <a className="btn" href={LINKS.calendly}>
+          Book 30 minutes
+        </a>
+      </div>
+      <ul className="hire-list">
+        {HIRE.map(([title, text]) => (
+          <li key={title}>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export function Career() {
   return (
     <section id="career" className="career" aria-labelledby="career-title">
       <div className="head">
         <h2 id="career-title">Career</h2>
         <p>
-          I trained as an electronics technician and came to tech through a group chat.{" "}
+          I trained as an electronics technician and came to tech through a group chat. My titles say community, but the work was growth.{" "}
           <a className="line-link" style={{ color: "#fff" }} href={LINKS.cv}>
             Download the full CV
           </a>
@@ -58,11 +84,11 @@ export function Contact() {
       <div className="contact-in">
         <div>
           <h2 id="contact-title">
-            What do your users <span className="serif">keep asking for?</span>
+            What are you <span className="serif">trying to grow?</span>
           </h2>
           <p className="contact-lead">Tell me in a few lines. I’ll write back with how I’d start.</p>
           <div className="row">
-            <a className="btn" href={`mailto:${LINKS.email}?subject=What%20our%20users%20keep%20asking%20for`}>
+            <a className="btn" href={`mailto:${LINKS.email}?subject=What%20we%E2%80%99re%20trying%20to%20grow`}>
               Email me
             </a>
             <a className="btn btn-ghost" href={LINKS.calendly}>

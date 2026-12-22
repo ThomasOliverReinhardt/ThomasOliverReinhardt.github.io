@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef } from "react";
 import Lenis from "lenis";
 import { MotionConfig } from "motion/react";
 import { Cover } from "./components/Cover";
-import { Career, Contact, Quote } from "./components/Closing";
+import { Career, Contact, Hire, Quote } from "./components/Closing";
 import { Header } from "./components/Header";
 import { InPerson } from "./components/InPerson";
 import { Stages } from "./components/Stages";
@@ -50,6 +50,7 @@ export default function App() {
         <Stages />
         <InPerson />
         <Quote />
+        <Hire />
         <Career />
         <Contact />
       </main>

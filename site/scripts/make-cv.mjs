@@ -20,5 +20,6 @@ const work = fs.mkdtempSync(path.join(os.tmpdir(), "cv-"));
 const pdf = path.join(work, "cv.pdf");
 execFileSync(browser, ["--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--allow-file-access-from-files", "--virtual-time-budget=4000", `--user-data-dir=${path.join(work, "profile")}`, `--print-to-pdf=${pdf}`, pathToFileURL(path.join(site, "resume", "Thomas-Reinhardt-CV.html")).href], { stdio: "ignore", timeout: 60000 });
 for (const name of ["Thomas-Reinhardt-CV.pdf", "Thomas-Reinhardt-Resume.pdf"]) fs.copyFileSync(pdf, path.join(root, name));
-fs.rmSync(work, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+/* Chrome can hold its profile for a moment longer; a leftover temp folder is no reason to fail. */
+try { fs.rmSync(work, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch {}
 console.log("CV written:", Math.round(fs.statSync(path.join(root, "Thomas-Reinhardt-CV.pdf")).size / 1024), "KB");

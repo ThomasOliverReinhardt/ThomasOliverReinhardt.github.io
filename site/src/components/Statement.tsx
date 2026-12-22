@@ -36,7 +36,8 @@ function Count({ value, suffix }: { value: number; suffix: string }) {
 
   useEffect(() => {
     if (still || !window.matchMedia("(min-width: 64rem)").matches) return;
-    setShown(10 ** (String(value).length - 1));
+    const low = 10 ** (String(value).length - 1);
+    setShown(value === low ? low / 10 : low);
     setArmed(true);
   }, [still]);
   useEffect(() => {

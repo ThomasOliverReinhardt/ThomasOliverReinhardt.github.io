@@ -98,6 +98,41 @@ function NightLoop() {
   );
 }
 
+/* The bot as a loop: link the accounts once, then campaign, points and raffle, week after week. */
+function Loop() {
+  const ref = useRef<HTMLDivElement>(null);
+  const seen = useInView(ref, { amount: 0.2 });
+  return (
+    <div
+      ref={ref}
+      className={seen ? "loop on" : "loop"}
+      role="img"
+      aria-label="How the bot worked. People linked Discord, X and their wallet once. After that it went in a circle: join a 24-hour campaign, earn points, win tokens in the raffle. Below it is one of my messages from May 2025 with the names hidden: Congrats on winning the weekly raffles! Just sent you the reward of 20$ of $MIMO."
+    >
+      <span className="loop-in">Link Discord, X and wallet</span>
+      <div className="loop-ring">
+        <i className="loop-tail" />
+        <span className="loop-step">Join a 24-hour campaign</span>
+        <span className="loop-step">Earn points</span>
+        <span className="loop-step">Win tokens in the raffle</span>
+        <b className="serif">
+          and again
+          <br />
+          next week
+        </b>
+        <div className="loop-note">
+          <img src="./images/hero-thomas-cutout.webp" width={1050} height={1400} alt="" loading="lazy" decoding="async" />
+          <p>
+            <strong>thomas.mimo</strong> <small>13 May 2025</small>
+            <br />
+            Congrats <i /> and <i /> winning the weekly raffles! Just sent you the reward of 20$ of $MIMO
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const ART: Record<string, ReactNode> = {
   aya: (
     <>
@@ -115,6 +150,7 @@ const ART: Record<string, ReactNode> = {
       <Browser src="./images/m4markets-festive-quest.webp" width={1600} height={1014} alt="M4Markets year-end campaign page with a glowing gift box full of coins" />
     </>
   ),
+  kuma: <Loop />,
   mimo: (
     <>
       <Score />
@@ -151,7 +187,9 @@ function Stage({ stage, index, count, progress }: { stage: StageContent; index: 
       <motion.div className={`panel ${stage.id}`} style={{ scale }}>
         <div className="panel-copy">
           <p className="panel-top">
-            <b>{stage.who}</b>
+            <b>
+              {stage.who} <em>{stage.job}</em>
+            </b>
             <span>{stage.role}</span>
           </p>
           <div className="panel-mid">
@@ -192,7 +230,7 @@ export function Stages() {
         <h2 id="work-title">
           Selected <span className="serif">work</span>
         </h2>
-        <p>Three companies and two products of my own. Each one started with something people kept asking for.</p>
+        <p>How I’ve brought users in, kept them, and built what was missing. Four times for companies, twice for products of my own.</p>
       </div>
       <div className="stages-stack" ref={ref}>
         {STAGES.map((stage, i) => (

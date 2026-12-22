@@ -48,14 +48,14 @@ export function Cover({ onNavigate }: { onNavigate: (id: string) => void }) {
       <motion.div className="cover-copy" style={{ y: copyY }}>
         <h1>
           <span className="late" style={{ "--d": "380ms" } as CSSProperties}>
-            I run communities
+            Growth operator
           </span>{" "}
           <span className="serif late" style={{ "--d": "460ms" } as CSSProperties}>
-            and build what they ask for.
+            with a community edge.
           </span>
         </h1>
         <div className="cover-side late" style={{ "--d": "580ms" } as CSSProperties}>
-          <p>Community and growth lead. Eight years in fintech, crypto and consumer apps, across Europe and Asia.</p>
+          <p>I grow products through people. Eight years in fintech, crypto and consumer apps, across Europe and Asia.</p>
           <div className="row">
             <a
               className="btn"

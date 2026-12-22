@@ -129,6 +129,7 @@
 .panel-copy { position: relative; z-index: 3; display: flex; flex-direction: column; width: 100%; padding: clamp(1.5rem, 3.4vw, 3.5rem); }
 .panel-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.15rem 2rem; font-size: 1.0625rem; letter-spacing: -0.012em; }
 .panel-top b { font-weight: 600; }
+.panel-top em { margin-left: 0.55rem; font-style: normal; font-weight: 400; color: var(--panel-soft, rgb(255 255 255 / 0.84)); }
 .panel-top span { color: var(--panel-mute, rgb(255 255 255 / 0.7)); }
 .panel h3 { max-width: 11.8em; font-size: clamp(2.3rem, 4.9vw, 6rem); font-weight: 600; line-height: 1; letter-spacing: -0.034em; }
 .panel-text { margin-top: 1.5rem; max-width: 30em; text-wrap: balance; font-size: clamp(1.0625rem, 1.22vw, 1.5rem); line-height: 1.5; color: var(--panel-soft, rgb(255 255 255 / 0.84)); }
@@ -146,6 +147,7 @@
 .aya .panel-art { background: radial-gradient(60% 85% at 78% 38%, #0b6d86 0%, #0a3352 38%, transparent 74%); }
 .m4markets { --panel: #050a1d; }
 .m4markets .panel-art { background: radial-gradient(58% 90% at 84% 34%, #1b3fc4 0%, #0b1a5c 42%, transparent 78%); }
+.kuma { --panel: #3a1fa8; }
 .mimo { --panel: var(--paper); --panel-ink: var(--ink); --panel-soft: #363b45; --panel-mute: #5a606c; }
 .covesight { --panel: #ffeedf; --panel-ink: #1f1b16; --panel-soft: #4b4238; --panel-mute: #6b6055; }
 .covesight .panel-art { background: radial-gradient(56% 80% at 82% 60%, #ffb088 0%, #ffd9bf 44%, transparent 78%); }
@@ -161,6 +163,27 @@
 .covesight .browser { --bar: #1d1613; }
 .browser-bar i { width: 10px; height: 10px; border-radius: 50%; background: rgb(255 255 255 / 0.22); }
 .browser img { width: 100%; }
+
+.loop { --turn: 9s; --step: clamp(1rem, 1.32vw, 1.75rem); position: absolute; z-index: 2; display: flex; flex-direction: column; align-items: center; color: #fff; }
+.loop-in { position: relative; padding: 0.7em 1.1em; border-radius: 0.7em; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.55); font-size: var(--step); font-weight: 500; line-height: 1.2; letter-spacing: -0.015em; white-space: nowrap; }
+.loop-in::after { content: ""; position: absolute; top: 100%; left: 50%; width: 1.5px; height: var(--drop); background: rgb(255 255 255 / 0.55); }
+.loop-ring { position: relative; width: var(--ring); aspect-ratio: 1; margin-top: var(--drop); border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.32); }
+.loop-tail { position: absolute; inset: -1px; border-radius: 50%; background: conic-gradient(transparent 55%, #fff); mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px)); animation: turn var(--turn) linear infinite; }
+.loop-step { position: absolute; translate: -50% -50%; padding: 0.75em 1.15em; border-radius: 0.7em; background: #5a3fd0; font-size: var(--step); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; text-align: center; white-space: nowrap; animation: pass var(--turn) linear infinite; }
+.loop-step:nth-of-type(1) { left: 50%; top: 0; }
+/* 112 and 248 degrees on the ring; the delays match the moment the light gets there. */
+.loop-step:nth-of-type(2) { left: 96.4%; top: 68.7%; animation-delay: calc(var(--turn) * -0.689); }
+.loop-step:nth-of-type(3) { left: 3.6%; top: 68.7%; animation-delay: calc(var(--turn) * -0.311); }
+.loop-ring b { position: absolute; inset: 0 0 20%; display: grid; place-content: center; font-size: calc(var(--ring) * 0.15); line-height: 0.96; text-align: center; }
+.loop:not(.on) * { animation-play-state: paused; }
+@keyframes turn { to { transform: rotate(1turn); } }
+.loop-note { position: absolute; left: 50%; top: 100%; translate: -50% -42%; display: flex; gap: 0.8em; width: max(86%, 21.5rem); padding: 0.95em 1.1em 1.05em; border-radius: 0.8em; background: #16171c; color: #d9dce4; box-shadow: 0 30px 60px -18px rgb(9 3 45 / 0.75); font-size: clamp(0.9375rem, 1.02vw, 1.3rem); line-height: 1.45; letter-spacing: -0.008em; }
+.loop-note img { flex: none; width: 2.6em; height: 2.6em; border-radius: 50%; background: var(--blue); object-fit: cover; object-position: 50% 6%; }
+.loop-note strong { font-weight: 600; color: #fff; }
+.loop-note small { margin-left: 0.4em; font-size: 0.86em; color: #9aa0ad; }
+.loop-note i { display: inline-block; width: 4.2em; height: 1.05em; border-radius: 0.3em; background: #454ba3; vertical-align: -0.16em; }
+/* Two percent of a turn is 180 ms, so the label is never caught between two colors. */
+@keyframes pass { 0%, 15% { background: #fff; color: var(--ink); } 17%, 98% { background: #5a3fd0; color: #fff; } 100% { background: #fff; color: var(--ink); } }
 
 .score { position: absolute; z-index: 2; color: var(--ink); }
 .score-edge { position: absolute; left: 0; bottom: -0.13em; width: 1px; height: 1px; }
@@ -194,6 +217,20 @@
 .quote-lead { margin-bottom: 1.75rem; color: var(--mute); }
 .quote-by { margin-top: 2.25rem; }
 .quote-by span { color: var(--mute); }
+
+/* ---------- what you'd hire me for ---------- */
+
+.hire { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2.5rem, 7vw, 4rem); margin: 0 var(--stage-gap) clamp(8rem, 20vh, 14rem); padding: clamp(1.5rem, 3.4vw, 3.5rem); border-radius: var(--stage-r); background: var(--paper); color: var(--ink); }
+.hire h2 { font-size: clamp(3.1rem, 7.1vw, 8rem); font-weight: 600; line-height: 0.93; letter-spacing: -0.042em; }
+.hire h2 .serif { display: block; margin-top: 0.05em; }
+.hire-head { display: flex; flex-direction: column; align-items: flex-start; gap: 2rem; }
+.hire .btn { background: var(--ink); color: #fff; }
+.hire :focus-visible { outline-color: var(--blue); }
+@media (hover: hover) and (pointer: fine) { .hire .btn:hover { background: #2a2e38; } }
+.hire-head p { margin-top: clamp(1.25rem, 2.2vw, 2.25rem); max-width: 22em; font-size: clamp(1.0625rem, 1.22vw, 1.5rem); line-height: 1.5; color: #363b45; }
+.hire-list li { padding-block: clamp(1.25rem, 1.9vw, 2rem); border-top: 1px solid rgb(11 12 15 / 0.18); }
+.hire-list h3 { font-size: clamp(1.6rem, 2.5vw, 3rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.034em; }
+.hire-list p { margin-top: 0.55rem; max-width: 33em; color: #4b515d; font-size: clamp(1.0625rem, 1.13vw, 1.375rem); line-height: 1.5; }
 
 /* ---------- career ---------- */
 
@@ -237,6 +274,8 @@
   .aya .phone:nth-child(3) { left: 30.8vw; top: 24%; width: 14.6vw; }
   .m4markets .browser { right: 3.4vw; top: 19%; width: 47.5vw; }
   .m4markets .panel-mid { max-width: 44%; }
+  .kuma .panel-mid { max-width: 46%; }
+  .kuma .loop { --ring: min(31vw, 50svh); --drop: clamp(2.6rem, 7.4svh, 5.5rem); right: calc(3.4vw + 4.4vw); top: 51.5%; transform: translateY(-50%); }
   .mimo .score { right: 3.4vw; top: 50%; transform: translateY(-54%); display: flex; flex-direction: column; align-items: flex-end; gap: 3.4svh; }
   .mimo .score-num { font-size: min(35vw, 62svh); }
   .mimo .stars { order: -1; width: min(17vw, 30svh); }
@@ -247,6 +286,11 @@
   .milio .phone { left: 0; top: 17%; width: 20vw; --bezel: 0.66vw; }
   .night video { transform: translateX(16%) scale(1.12); transform-origin: 50% 100%; }
 
+  .hire { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr); gap: 4vw; }
+  .hire-head { justify-content: space-between; }
+  .hire-list li:first-child { padding-top: 0; border-top: 0; }
+  .hire-list li:last-child { padding-bottom: 0; }
+
   .rooms-pin { position: sticky; top: 0; padding-top: calc(var(--header-h) - 1.25rem); display: flex; flex-direction: column; justify-content: center; height: 100svh; overflow: hidden; }
   .rooms-pin .head { padding-bottom: clamp(1.75rem, 4.5vh, 3rem); }
   .rooms-pin .head h2 { font-size: clamp(3.25rem, 7.6vw, 8.5rem); }
@@ -254,11 +298,15 @@
 }
 
 /* short laptop screens */
+@media (min-width: 64rem) and (max-height: 50rem) {
+  .kuma .loop { --ring: min(31vw, 45svh); --drop: 6svh; top: 50.5%; }
+}
 @media (min-width: 64rem) and (max-height: 44rem) {
   .panel h3 { font-size: clamp(2.3rem, min(4.4vw, 8.2svh), 6rem); }
   .panel-text { margin-top: 1rem; }
   .panel-links { margin-top: 0.5rem; }
   .mimo .score-num { font-size: min(33vw, 56svh); }
+  .kuma .loop { --ring: 42svh; --drop: 2.3rem; top: 50%; }
 }
 
 @media (max-width: 78rem) {
@@ -278,7 +326,7 @@
   .cover-face img { height: auto; width: 104vw; }
   .cover-floor { height: auto; inset: calc(var(--header-h) + 52vw) 0 0; background: linear-gradient(to bottom, transparent, rgb(8 9 11 / 0.9) 34vw, var(--bg) 60vw); }
   .cover-copy { position: relative; inset: auto; grid-template-columns: 1fr; gap: 1.5rem; padding: 0 var(--pad) 2.25rem; }
-  .cover h1 { font-size: clamp(2.1rem, 11.4vw, 5rem); }
+  .cover h1 { font-size: clamp(2.1rem, 10.8vw, 5rem); }
 
   .numbers { grid-template-columns: 1fr 1fr; row-gap: 3rem; }
   .number dt { font-size: clamp(2.35rem, 10.6vw, 5rem); }
@@ -302,6 +350,11 @@
   .duo .phone { width: 41%; margin: -19vw 0 0 auto; --bezel: 1.35vw; }
   .browser-bar { height: 1.5rem; }
   .browser-bar i { width: 7px; height: 7px; }
+  .loop { --ring: min(62vw, 30rem); --drop: 3.1rem; --step: clamp(0.9rem, 4.1vw, 1.25rem); position: relative; order: 3; align-self: center; padding: 0.5rem 0 12rem; }
+  .loop-ring b { inset: 0 0 27%; }
+  .loop-note { top: calc(100% + 0.75rem); translate: -50% 0; width: min(80vw, 34rem); }
+  .loop-step { white-space: normal; width: max-content; max-width: 8.4em; padding: 0.7em 0.95em; text-wrap: balance; }
+  .loop-step:nth-of-type(1) { max-width: none; white-space: nowrap; }
   .score { position: relative; order: 3; padding: 0 1.5rem 2rem; }
   .score-num { font-size: 63vw; margin-left: -0.02em; }
   .stars { width: 78vw; margin-top: 14.5vw; }
@@ -324,9 +377,12 @@
 @media (max-width: 30rem) {
   .cover { padding-top: calc(var(--header-h) + min(74vw, 37svh)); }
   .cover-face img { width: min(104vw, 52svh); }
+  @media (max-width: 21rem) { .cover-face img { width: 88vw; } .loop { --step: 0.82rem; padding-bottom: 14rem; } }
   .btn { flex: 1 1 auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .loop-tail { display: none; }
+  .loop-step { animation: none; background: #fff; color: var(--ink); }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; }
 }

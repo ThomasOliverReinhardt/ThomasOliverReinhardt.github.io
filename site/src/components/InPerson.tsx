@@ -44,8 +44,8 @@ export function InPerson() {
               And then <span className="serif">we met</span>
             </h2>
             <p>
-              Workouts around the big crypto conferences with ONE OF US.fit, and AyaCommunity meetups in India, Indonesia, Vietnam and the
-              Philippines. I ran the Manila evenings myself.
+              The part no dashboard shows. Workouts around the major crypto conferences with ONE OF US.fit, and AyaCommunity meetups in
+              India, Indonesia, Vietnam and the Philippines. I ran the Manila evenings myself.
             </p>
           </div>
           <motion.div className="rooms-track" ref={track} style={{ x }} tabIndex={travel ? undefined : 0}>
