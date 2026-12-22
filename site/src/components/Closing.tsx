@@ -6,7 +6,8 @@ export function Quote() {
   return (
     <section className="quote" aria-label="Recommendation">
       <figure>
-        <blockquote>“I never had to worry about whether things were getting done, they always were.”</blockquote>
+        <p className="quote-lead">On leading the community and shaping the product at the same time</p>
+        <blockquote>“It’s rare to find someone who can operate so effectively across those two areas.”</blockquote>
         <figcaption className="quote-by">
           <b>Rafik Fellal</b>
           <span>, Growth at Mimo Capital, my manager for four years.</span>{" "}

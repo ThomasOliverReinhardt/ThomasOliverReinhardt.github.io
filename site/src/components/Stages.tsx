@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import NumberFlow from "@number-flow/react";
 import { STAGES, type StageContent } from "../content";
@@ -26,19 +26,37 @@ function Browser({ src, width, height, alt }: { src: string; width: number; heig
   );
 }
 
+/* True once the element has been on screen. */
+function useSeen(ref: RefObject<HTMLElement | null>) {
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const watch = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      setSeen(true);
+      watch.disconnect();
+    });
+    watch.observe(el);
+    return () => watch.disconnect();
+  }, [ref]);
+  return seen;
+}
+
 function Score() {
-  const ref = useRef<HTMLDivElement>(null);
-  const seen = useInView(ref, { once: true, amount: 0.5 });
+  const edge = useRef<HTMLElement>(null);
+  const arrived = useSeen(edge);
   const still = useReducedMotion();
   const [value, setValue] = useState(4.8);
   useEffect(() => {
     if (!still) setValue(3.3);
   }, [still]);
   useEffect(() => {
-    if (!seen || still) return;
-    const timer = window.setTimeout(() => setValue(4.8), 350);
+    if (!arrived || still) return;
+    /* The marker sits on the lower edge of the digits: once it shows, the whole 3.3 has been visible. */
+    const timer = window.setTimeout(() => setValue(4.8), 150);
     return () => window.clearTimeout(timer);
-  }, [seen, still]);
+  }, [arrived, still]);
   const row = (
     <svg viewBox="0 0 520 100" fill="currentColor" aria-hidden="true">
       {[0, 1, 2, 3, 4].map((i) => (
@@ -47,13 +65,14 @@ function Score() {
     </svg>
   );
   return (
-    <div className="score" ref={ref} role="img" aria-label="Google Play rating rising from 3.3 to 4.8 out of 5">
+    <div className="score" role="img" aria-label="Google Play rating rising from 3.3 to 4.8 out of 5">
       <span className="score-num">
-        <NumberFlow value={value} locales="en-US" format={{ minimumFractionDigits: 1 }} transformTiming={{ duration: 1500, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }} />
+        <NumberFlow value={value} animated={arrived} locales="en-US" format={{ minimumFractionDigits: 1 }} transformTiming={{ duration: 800, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }} />
+        <i ref={edge} className="score-edge" aria-hidden="true" />
       </span>
       <div className="stars">
         {row}
-        <div className="stars-on" style={{ clipPath: `inset(0 ${100 - (value / 5) * 100}% 0 0)`, transition: "clip-path 1500ms cubic-bezier(0.23, 1, 0.32, 1)" }}>
+        <div className="stars-on" style={{ clipPath: `inset(0 ${100 - (value / 5) * 100}% 0 0)`, transition: arrived ? "clip-path 800ms cubic-bezier(0.23, 1, 0.32, 1)" : "none" }}>
           {row}
         </div>
       </div>
@@ -99,7 +118,6 @@ const ART: Record<string, ReactNode> = {
   mimo: (
     <>
       <Score />
-      <p className="bubble">Hi, did everything work out? Do you have your card, and are you happy with it?</p>
     </>
   ),
   covesight: (
@@ -107,7 +125,7 @@ const ART: Record<string, ReactNode> = {
       <div className="panel-art" />
       <div className="duo">
         <Browser src="./images/v5/covesight-web.webp" width={1600} height={1000} alt="Covesight homepage: a rocky cove at dusk behind two ways to start, a resume or seven quick questions" />
-        <Phone src="./images/v5/covesight-country.webp" alt="Covesight Country Check: 2,989 remote jobs are open to people in Germany right now" />
+        <Phone src="./images/v5/covesight-app.webp" alt="First screen of the Covesight app: Remote jobs you can actually get, with three sample matches" />
       </div>
     </>
   ),

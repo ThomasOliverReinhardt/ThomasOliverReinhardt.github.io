@@ -17,12 +17,12 @@ export const NAV = [
 ];
 
 export const STATEMENT =
-  "For eight years I have worked between the people who use a product and the people who make it. I answer in the chat, take the problem into the product meeting, and get the fix built.";
+  "I came up in the chats and on official brand accounts. I know what makes users show up, stay and come back, and I carry what they say back to the product team.";
 
 export const NUMBERS = [
   { value: 292439, suffix: "", label: "sign-ups for Aya while the wallet was still being built" },
   { value: 7000, suffix: "+", label: "people at ONE OF US.fit events in 2025" },
-  { value: 8, suffix: " years", label: "with the same community, from TenX to Mimo" },
+  { value: 8, suffix: " years", label: "from part-time moderator to leading a team of six" },
   { value: 5, suffix: " weeks", label: "from first commit to the App Store, for Milio" },
 ];
 
@@ -65,8 +65,8 @@ export const STAGES: StageContent[] = [
     id: "mimo",
     who: "TenX, later Mimo",
     role: "Community Lead, 2018 to 2026",
-    title: "First ask if the card works. Then ask for a rating.",
-    text: "In March 2020 I wrote to TenX cardholders one by one. In about two weeks our Google Play score went from 3.3 to 4.8. When the company became Mimo, I opened the new community from zero and took it through a token swap. From 2021 I led a team of six.",
+    title: "The campaign that fixed our app rating",
+    text: "In early 2020 I started a campaign with Ops and engineering. People from our community got the new TenX card first, and once it worked, we asked them for a rating. In about two weeks we went from 3.3 to 4.8 on Google Play. When TenX became Mimo, I built up the new community from zero and later led a team of six.",
     facts: [
       ["3.3 to 4.8", "on Google Play"],
       ["6", "on the team"],
@@ -80,7 +80,7 @@ export const STAGES: StageContent[] = [
     title: "A job board that reads the fine print",
     text: "Too many listings say remote in the title and US only in paragraph seven. Covesight reads every posting to the end and shows you the ones open to where you live. I designed it, built it with AI coding agents, and run it alone.",
     facts: [
-      ["100,000+", "postings a day"],
+      ["100,000+", "postings checked"],
       ["6,500+", "hiring systems"],
       ["Free", "web and mobile"],
     ],
@@ -95,7 +95,7 @@ export const STAGES: StageContent[] = [
     facts: [
       ["65,010", "reviews studied"],
       ["5 weeks", "to the App Store"],
-      ["73 seconds", "launch trailer"],
+      ["Just me", "design, code and launch"],
     ],
     links: [
       { label: "getmilio.app", href: "https://getmilio.app" },

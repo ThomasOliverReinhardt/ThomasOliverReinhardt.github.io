@@ -163,12 +163,13 @@
 .browser img { width: 100%; }
 
 .score { position: absolute; z-index: 2; color: var(--ink); }
-.score-num { display: block; height: 0.74em; font-weight: 700; line-height: 0.74; margin-top: -0.15em; --number-flow-mask-height: 0.02em; letter-spacing: -0.075em; font-variant-numeric: tabular-nums; }
+.score-edge { position: absolute; left: 0; bottom: -0.13em; width: 1px; height: 1px; }
+/* The clip matches the height of the digits, so a rolling digit never covers the text or the stars. */
+.score-num { position: relative; clip-path: inset(0.135em -0.08em -0.155em -0.08em); display: block; height: 0.74em; font-weight: 700; line-height: 0.74; margin-top: -0.15em; --number-flow-mask-height: 0.02em; letter-spacing: -0.075em; font-variant-numeric: tabular-nums; }
 .stars { position: relative; display: inline-block; color: #d3d7de; }
 .stars svg { display: block; width: 100%; height: auto; }
 .stars-on { position: absolute; inset: 0; overflow: hidden; color: var(--blue); }
 .stars-on svg { width: var(--w); max-width: none; }
-.bubble { position: absolute; z-index: 3; max-width: 19em; padding: 1rem 1.25rem; border-radius: 1.35rem 1.35rem 0.35rem 1.35rem; background: var(--blue); color: #fff; font-size: 1.0625rem; line-height: 1.4; }
 
 .night { position: absolute; inset: 0; z-index: 1; }
 .night video { width: 100%; height: 100%; object-fit: cover; }
@@ -190,6 +191,7 @@
 
 .quote { padding: clamp(9rem, 24vh, 16rem) var(--pad); }
 .quote blockquote { max-width: 14.5em; font-family: var(--serif); font-size: clamp(2.8rem, 7.4vw, 8rem); line-height: 0.98; letter-spacing: -0.028em; text-wrap: balance; }
+.quote-lead { margin-bottom: 1.75rem; color: var(--mute); }
 .quote-by { margin-top: 2.25rem; }
 .quote-by span { color: var(--mute); }
 
@@ -235,10 +237,9 @@
   .aya .phone:nth-child(3) { left: 30.8vw; top: 24%; width: 14.6vw; }
   .m4markets .browser { right: 3.4vw; top: 19%; width: 47.5vw; }
   .m4markets .panel-mid { max-width: 44%; }
-  .mimo .score { right: 3.4vw; top: 13%; display: flex; flex-direction: column; align-items: flex-end; gap: 3.4svh; }
-  .mimo .score-num { font-size: min(33vw, 58svh); }
+  .mimo .score { right: 3.4vw; top: 50%; transform: translateY(-54%); display: flex; flex-direction: column; align-items: flex-end; gap: 3.4svh; }
+  .mimo .score-num { font-size: min(35vw, 62svh); }
   .mimo .stars { order: -1; width: min(17vw, 30svh); }
-  .mimo .bubble { right: 3.4vw; bottom: 3.4vw; }
   .covesight .panel-mid { max-width: 43%; }
   .covesight .browser { right: 7.6vw; top: 14.5%; width: 44vw; }
   .covesight .phone { position: absolute; right: 3.4vw; top: 35%; width: 15.8vw; --bezel: 0.54vw; }
@@ -257,8 +258,7 @@
   .panel h3 { font-size: clamp(2.3rem, min(4.4vw, 8.2svh), 6rem); }
   .panel-text { margin-top: 1rem; }
   .panel-links { margin-top: 0.5rem; }
-  .mimo .score { top: 16%; }
-  .mimo .score-num { font-size: min(33vw, 48svh); }
+  .mimo .score-num { font-size: min(33vw, 56svh); }
 }
 
 @media (max-width: 78rem) {
@@ -305,7 +305,6 @@
   .score { position: relative; order: 3; padding: 0 1.5rem 2rem; }
   .score-num { font-size: 63vw; margin-left: -0.02em; }
   .stars { width: 78vw; margin-top: 14.5vw; }
-  .bubble { position: relative; order: 4; margin: 0 1.5rem 1.75rem; }
   .milio .trio .phone { width: 62%; --bezel: 2vw; }
   .night { inset: auto 0 0; height: 58%; }
   .night::after { background: linear-gradient(to bottom, #000, transparent 45%); }
