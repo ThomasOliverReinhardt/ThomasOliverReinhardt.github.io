@@ -1,130 +1,58 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import Lenis from "lenis";
-import { AnimatePresence, MotionConfig } from "motion/react";
-import { CapabilityMatrix } from "./components/CapabilityMatrix";
-import { CaseStudiesSection } from "./components/CaseStudiesSection";
+import { MotionConfig } from "motion/react";
+import { Cover } from "./components/Cover";
+import { Career, Contact, Quote } from "./components/Closing";
 import { Header } from "./components/Header";
-import { Hero } from "./components/Hero";
-import { LightboxModal } from "./components/LightboxModal";
-import { ProofArchiveSection } from "./components/ProofArchiveSection";
-import { TimelineSection } from "./components/TimelineSection";
-import { ToolsAndContact } from "./components/ToolsAndContact";
-import type { CaseStudyId } from "./data/portfolio";
+import { InPerson } from "./components/InPerson";
+import { Stages } from "./components/Stages";
+import { Numbers, Statement } from "./components/Statement";
 
 export default function App() {
-  const [activeStudy, setActiveStudy] = useState<CaseStudyId>("m4markets");
-  const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
-  const [timelineExpanded, setTimelineExpanded] = useState(
-    () => typeof window !== "undefined" && window.location.hash === "#timeline",
-  );
-  const lenisRef = useRef<Lenis | null>(null);
+  const lenis = useRef<Lenis | null>(null);
 
   useEffect(() => {
-    function handleHashChange() {
-      if (window.location.hash === "#timeline") {
-        setTimelineExpanded(true);
-      }
-    }
-    window.addEventListener("hashchange", handleHashChange);
-    return () => window.removeEventListener("hashchange", handleHashChange);
-  }, []);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
-
-    const lenis = new Lenis({
-      duration: 1.05,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const instance = new Lenis({ duration: 1.1, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+    lenis.current = instance;
+    let frame = requestAnimationFrame(function loop(now) {
+      instance.raf(now);
+      frame = requestAnimationFrame(loop);
     });
-    lenisRef.current = lenis;
-
-    let rafId = 0;
-    function raf(time: number) {
-      lenis.raf(time);
-      rafId = window.requestAnimationFrame(raf);
-    }
-    rafId = window.requestAnimationFrame(raf);
-
     return () => {
-      window.cancelAnimationFrame(rafId);
-      lenis.destroy();
-      lenisRef.current = null;
+      cancelAnimationFrame(frame);
+      instance.destroy();
+      lenis.current = null;
     };
   }, []);
 
-  useEffect(() => {
-    if (!lenisRef.current) return;
-    if (lightbox) {
-      lenisRef.current.stop();
-    } else {
-      lenisRef.current.start();
-    }
-  }, [lightbox]);
-
-  const syncLenisLayout = useCallback(() => {
-    window.setTimeout(() => {
-      lenisRef.current?.resize();
-    }, 360);
-  }, []);
-
-  const navigateToSection = useCallback((sectionId: string) => {
-    if (sectionId === "timeline") {
-      setTimelineExpanded(true);
-    }
-
-    window.requestAnimationFrame(() => {
-      lenisRef.current?.resize();
-      const el = document.getElementById(sectionId);
-      if (!el) return;
-      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (lenisRef.current && !prefersReduced) {
-        lenisRef.current.scrollTo(el, { offset: -64 });
-      } else {
-        el.scrollIntoView({ behavior: "auto" });
-      }
-    });
+  const navigate = useCallback((id: string) => {
+    const target = document.getElementById(id);
+    if (!target) return;
+    history.replaceState(null, "", id === "top" ? location.pathname : `#${id}`);
+    const offset = id === "work" || id === "career" ? -110 : id === "contact" ? -68 : 0;
+    if (lenis.current) lenis.current.scrollTo(target, { offset });
+    else window.scrollTo(0, target.getBoundingClientRect().top + window.scrollY + offset);
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
   }, []);
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#0A0B0E] text-[#0E1117]">
-        <Header onNavigateTo={navigateToSection} />
-        <main>
-          <Hero onSelectStudy={setActiveStudy} onNavigateTo={navigateToSection} />
-          <CapabilityMatrix
-            onSelectStudy={setActiveStudy}
-            onNavigateTo={navigateToSection}
-            onLayoutChange={syncLenisLayout}
-          />
-          <CaseStudiesSection
-            activeId={activeStudy}
-            onSelect={setActiveStudy}
-            onOpenLightbox={(src, alt) => setLightbox({ src, alt })}
-          />
-          <ProofArchiveSection onOpenLightbox={(src, alt) => setLightbox({ src, alt })} />
-          <TimelineSection
-            expanded={timelineExpanded}
-            onToggle={() => {
-              setTimelineExpanded((prev) => !prev);
-              syncLenisLayout();
-            }}
-          />
-          <ToolsAndContact />
-        </main>
-        <AnimatePresence>
-          {lightbox ? (
-            <LightboxModal
-              key={lightbox.src}
-              src={lightbox.src}
-              alt={lightbox.alt}
-              onClose={() => setLightbox(null)}
-            />
-          ) : null}
-        </AnimatePresence>
-      </div>
+      <a className="skip" href="#work">
+        Skip to the work
+      </a>
+      <Header onNavigate={navigate} />
+      <main>
+        <Cover onNavigate={navigate} />
+        <Statement />
+        <Numbers />
+        <Stages />
+        <InPerson />
+        <Quote />
+        <Career />
+        <Contact />
+      </main>
     </MotionConfig>
   );
 }

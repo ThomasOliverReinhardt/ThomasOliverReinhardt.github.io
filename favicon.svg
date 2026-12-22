@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="12" fill="#0A0B0E"/>
-  <rect x="3" y="3" width="58" height="58" rx="9" stroke="#252A34" stroke-width="1.5"/>
-  <path d="M16 20H32V25H26.5V45H21.5V25H16V20Z" fill="#FFFFFF"/>
-  <path d="M34 20H43.5C47.5 20 50 22.4 50 26.2C50 29.1 48.4 31.2 45.7 32L50.5 45H45.2L41 32.8H39V45H34V20ZM39 24.5V28.8H43.1C44.5 28.8 45.3 27.9 45.3 26.6C45.3 25.3 44.5 24.5 43.1 24.5H39Z" fill="#6B96FF"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1644d6"/><path fill="#fff" transform="translate(17.57 12.76) scale(0.052)" d="M0 720V20H293Q377 20 432 48Q487 77 514 125Q541 174 541 236Q541 285 520 326Q498 367 461 396Q501 422 522 463Q542 505 545 559L553 720H425L415 561Q413 523 401 499Q389 474 363 463Q337 451 293 451H130V720ZM130 346H284Q350 346 380 316Q409 286 409 236Q409 184 380 155Q350 126 284 126H130Z"/></svg>

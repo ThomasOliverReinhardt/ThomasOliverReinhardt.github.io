@@ -45,7 +45,7 @@ if (fs.existsSync(legacyVite)) {
 }
 
 // Verify root assets exist
-for (const reqFile of ["index.html", ".nojekyll", "favicon.svg", "Thomas-Reinhardt-Resume.pdf"]) {
+for (const reqFile of ["index.html", ".nojekyll", "favicon.svg", "Thomas-Reinhardt-CV.pdf", "Thomas-Reinhardt-Resume.pdf"]) {
   if (!fs.existsSync(path.join(repoRoot, reqFile))) {
     throw new Error(`Missing required GitHub Pages root file: ${reqFile}`);
   }

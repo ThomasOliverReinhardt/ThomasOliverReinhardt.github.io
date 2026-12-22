@@ -30,7 +30,7 @@ function serveRootStaticAssets(): Plugin {
           cleanUrl.startsWith("/fonts/") ||
           cleanUrl.startsWith("/videos/") ||
           cleanUrl === "/favicon.svg" ||
-          cleanUrl === "/Thomas-Reinhardt-Resume.pdf"
+          cleanUrl.endsWith(".pdf")
         ) {
           const targetPath = path.join(repoRoot, cleanUrl.replace(/^\//, ""));
           const normalized = path.normalize(targetPath);
@@ -55,10 +55,5 @@ export default defineConfig({
     outDir: "dist",
     emptyOutDir: true,
     sourcemap: false,
-    rollupOptions: {
-      output: {
-        inlineDynamicImports: true,
-      },
-    },
   },
 });
